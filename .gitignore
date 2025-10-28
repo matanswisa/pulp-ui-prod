@@ -1,0 +1,12 @@
+.*.sw[po]
+.DS_Store
+.idea/
+.vscode/
+coverage/
+cypress/downloads/*
+cypress/fixtures/example.json
+cypress/screenshots/*
+cypress/videos/*
+dist/
+node_modules/
+npm-debug.log*

@@ -1,0 +1,10 @@
+*.md
+*.mp4
+*.png
+*.po
+*.sh
+*.xml
+.*.sw[po]
+.DS_Store
+cypress/fixtures/
+locale/
