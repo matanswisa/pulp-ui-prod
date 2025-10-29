@@ -1,6 +1,6 @@
 kind: pipeline
 type: docker
-name: pulp-ui
+name: pulp-ui-october
 
 # keep Drone from doing the default HTTPS clone (self-signed cert issues)
 clone:
@@ -31,7 +31,7 @@ steps:
       - test -n "$DOCKER_PASSWORD" || (echo "DOCKER_PASSWORD missing" && exit 1)
       - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
 
-  - name: clone-pulp-ui
+  - name: clone-pulp-ui-october
     image: alpine:3.20
     volumes:
       - name: ssh
@@ -43,7 +43,7 @@ steps:
       - git config --global --add safe.directory /drone/src
       - |
         GIT_SSH_COMMAND="ssh -i /root/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -p 2222" \
-          git clone git@172.16.111.190:cyber-sbs/pulp-ui.git .
+          git clone git@172.16.111.190:cyber-sbs/pulp-ui-october.git .
 
   - name: debug-dir
     image: alpine:3.20
@@ -62,7 +62,7 @@ steps:
         - /drone/src/node_modules
         - /root/.npm
 
-  # --- deps / build with Node 22 (pulp-ui requires >=20) ---
+  # --- deps / build with Node 22 (pulp-ui-october requires >=20) ---
   - name: deps-and-build
     image: node:22-bookworm-slim   # ← not alpine
     volumes:
@@ -108,7 +108,7 @@ steps:
     image: plugins/docker:20
     settings:
       registry: 172.16.111.190
-      repo: 172.16.111.190/cyber-sbs/pulp-ui
+      repo: 172.16.111.190/cyber-sbs/pulp-ui-october
       insecure: true
       tags:
         - latest
@@ -134,7 +134,7 @@ steps:
     image: plugins/docker:20
     settings:
       registry: 172.16.111.190
-      repo: 172.16.111.190/cyber-sbs/pulp-ui
+      repo: 172.16.111.190/cyber-sbs/pulp-ui-october
       insecure: true
       tags:
         - latest
