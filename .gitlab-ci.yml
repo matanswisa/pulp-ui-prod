@@ -407,8 +407,8 @@ publish_wikijs:
       artifacts: true
   variables:
     WIKI_TITLE: "Pulp UI Security Report (Latest)"
-    WIKI_DESCRIPTION: "Security report for pulp-ui (auto-generated)"
-    WIKI_TAGS: "security,report,pulp-ui"
+    WIKI_DESCRIPTION: "Security report for pulp-ui-october (auto-generated)"
+    WIKI_TAGS: "security,report,pulp-ui-october"
     WIKI_LOCALE: "en"
   before_script:
     - set -euo pipefail
