@@ -84,3 +84,6 @@ The UI builds produced by `npm run build` can be further configured by serving a
 * `UI_BASE_PATH` - defaults to `/ui/` - change when only serving index in a subdirectory, or want different browser path prefix
 * `UI_EXTERNAL_LOGIN_URI` - defaults to nothing - set to something like `/login/` when using an SSO
 * `EXTRA_VERSION` - an extra version string to display in about modal
+
+
+## JUST A TEST LINE
