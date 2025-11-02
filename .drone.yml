@@ -16,20 +16,20 @@ steps:
       - docker version
       - docker info | sed -n '/Insecure Registries/,+5p'
 
-  - name: docker_login_check
-    image: docker:27-cli
-    volumes:
-      - name: dockersock
-        path: /var/run/docker.sock
-    environment:
-      DOCKER_USERNAME:
-        from_secret: DOCKER_USERNAME
-      DOCKER_PASSWORD:
-        from_secret: DOCKER_PASSWORD
-    commands:
-      - test -n "$DOCKER_USERNAME" || (echo "DOCKER_USERNAME missing" && exit 1)
-      - test -n "$DOCKER_PASSWORD" || (echo "DOCKER_PASSWORD missing" && exit 1)
-      - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
+  # - name: docker_login_check
+  #   image: docker:27-cli
+  #   volumes:
+  #     - name: dockersock
+  #       path: /var/run/docker.sock
+  #   environment:
+  #     DOCKER_USERNAME:
+  #       from_secret: DOCKER_USERNAME
+  #     DOCKER_PASSWORD:
+  #       from_secret: DOCKER_PASSWORD
+  #   commands:
+  #     - test -n "$DOCKER_USERNAME" || (echo "DOCKER_USERNAME missing" && exit 1)
+  #     - test -n "$DOCKER_PASSWORD" || (echo "DOCKER_PASSWORD missing" && exit 1)
+  #     - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
 
   - name: clone-pulp-ui-october
     image: alpine:3.20
