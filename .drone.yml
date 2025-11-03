@@ -73,8 +73,8 @@ steps:
   - name: docker_publish_sha
     image: plugins/docker:20
     settings:
-      registry: 172.16.111.5:5050
-      repo: 172.16.111.5:5050/cyberdev/pulp-ui-october
+      registry: 172.16.111.5
+      repo: 172.16.111.5/cyberdev/pulp-ui-october
       insecure: true
       tags:
         - latest
@@ -96,8 +96,8 @@ steps:
   - name: docker_publish_latest
     image: plugins/docker:20
     settings:
-      registry: 172.16.111.5:5050
-      repo: 172.16.111.5:5050/cyberdev/pulp-ui-october
+      registry: 172.16.111.5
+      repo: 172.16.111.5/cyberdev/pulp-ui-october
       insecure: true
       tags:
         - latest
