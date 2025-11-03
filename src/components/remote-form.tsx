@@ -14,14 +14,14 @@ import {
   InputGroup,
   InputGroupItem,
   Modal,
-  Spinner,
   Switch,
   TextInput,
 } from '@patternfly/react-core';
+import { Spinner } from 'src/components';
 import DownloadIcon from '@patternfly/react-icons/dist/esm/icons/download-icon';
 import ExclamationTriangleIcon from '@patternfly/react-icons/dist/esm/icons/exclamation-triangle-icon';
 import { Component, type ReactNode } from 'react';
-import { type RemoteType, type DebianRemoteType } from '../api';
+import { type DebianRemoteType, type RemoteType } from '../api';
 import { AppContext, type IAppContextType } from '../app-context';
 import {
   Alert,
@@ -33,10 +33,10 @@ import {
 import {
   type ErrorMessagesType,
   downloadString,
-  validateURLHelper,
-  getDistributions,
-  getComponents,
   getArchitectures,
+  getComponents,
+  getDistributions,
+  validateURLHelper,
 } from '../utilities';
 
 interface IProps {
@@ -90,7 +90,7 @@ function isHidden(name: string, hidden_fields: HiddenFieldType[]) {
 
 function isFieldSet(name: string, hidden_fields: HiddenFieldType[]) {
   const field = hidden_fields.find((el) => el.name === name);
-  console.log(hidden_fields)
+  console.log(hidden_fields);
   if (field) {
     return field.is_set;
   } else {
@@ -176,7 +176,7 @@ export class RemoteForm extends Component<IProps, IState> {
       this.props.plugin !== 'container' &&
       this.props.remote.download_concurrency === null
     ) {
-      //Default value is 10 for Download Concurrency. 
+      //Default value is 10 for Download Concurrency.
       this.updateRemote(10, 'download_concurrency');
     }
   }
@@ -200,8 +200,7 @@ export class RemoteForm extends Component<IProps, IState> {
         components: [],
         architectures: [],
         isLoadingDistributions: true,
-       
-      }
+      },
     });
 
     try {
@@ -211,9 +210,8 @@ export class RemoteForm extends Component<IProps, IState> {
           ...this.state.repoMetadata,
           distributions,
           isLoadingDistributions: false,
-        }
+        },
       });
-
     } catch (error) {
       console.error('Failed to fetch distributions:', error);
       this.setState({
@@ -221,15 +219,15 @@ export class RemoteForm extends Component<IProps, IState> {
           ...this.state.repoMetadata,
           distributions: [],
           isLoadingDistributions: false,
-        }
+        },
       });
     }
-  }
+  };
 
   private handleDistributionChange = async (distribution: string) => {
-    console.log("distributions",distribution)
+    console.log('distributions', distribution);
     this.updateRemote(distribution, 'distributions');
-    
+
     if (!distribution || !this.props.remote.url) {
       return;
     }
@@ -239,17 +237,20 @@ export class RemoteForm extends Component<IProps, IState> {
       repoMetadata: {
         ...this.state.repoMetadata,
         isLoadingComponents: true,
-      }
+      },
     });
 
     try {
-      const components = await getComponents(this.props.remote.url, distribution);
+      const components = await getComponents(
+        this.props.remote.url,
+        distribution,
+      );
       this.setState({
         repoMetadata: {
           ...this.state.repoMetadata,
           components,
           isLoadingComponents: false,
-        }
+        },
       });
     } catch (error) {
       console.error('Failed to fetch components:', error);
@@ -258,19 +259,18 @@ export class RemoteForm extends Component<IProps, IState> {
           ...this.state.repoMetadata,
           components: [],
           isLoadingComponents: false,
-        }
+        },
       });
     }
-  }
+  };
 
   private handleComponentChange = async (component: string) => {
     this.updateRemote(component, 'components');
-    
+
     const remote = this.props.remote;
-    if (!component || !remote.url ||  !remote.distributions) {
+    if (!component || !remote.url || !remote.distributions) {
       return;
     }
-
 
     // Clear dependent data
     this.setState({
@@ -278,17 +278,21 @@ export class RemoteForm extends Component<IProps, IState> {
         ...this.state.repoMetadata,
         architectures: [],
         isLoadingArchitectures: true,
-      }
+      },
     });
 
     try {
-      const architectures = await getArchitectures(remote.url, remote.distributions, component);
+      const architectures = await getArchitectures(
+        remote.url,
+        remote.distributions,
+        component,
+      );
       this.setState({
         repoMetadata: {
           ...this.state.repoMetadata,
           architectures,
           isLoadingArchitectures: false,
-        }
+        },
       });
     } catch (error) {
       console.error('Failed to fetch architectures:', error);
@@ -297,10 +301,10 @@ export class RemoteForm extends Component<IProps, IState> {
           ...this.state.repoMetadata,
           architectures: [],
           isLoadingArchitectures: false,
-        }
+        },
       });
     }
-  }
+  };
 
   render() {
     const {
@@ -318,7 +322,10 @@ export class RemoteForm extends Component<IProps, IState> {
       return null;
     }
 
-    const requiredFields = plugin === 'debian' ? ['name', 'url', 'distributions', 'components', 'architectures'] : ['name', 'url'];
+    const requiredFields =
+      plugin === 'debian'
+        ? ['name', 'url', 'distributions', 'components', 'architectures']
+        : ['name', 'url'];
     let disabledFields = allowEditName ? [] : ['name'];
 
     const isCommunityRemote =
@@ -476,7 +483,6 @@ export class RemoteForm extends Component<IProps, IState> {
           }
           isRequired={requiredFields.includes('url')}
         >
-      
           <TextInput
             validated={
               validateURLHelper(errorMessages['url'], remote.url).variant
@@ -504,23 +510,34 @@ export class RemoteForm extends Component<IProps, IState> {
           fieldId={'distribution'}
           label={t`Distribution`}
           labelIcon={
-            <HelpButton content={t`The distribution is the path from the repository root to the "Release" file you want to access.`} />
+            <HelpButton
+              content={t`The distribution is the path from the repository root to the "Release" file you want to access.`}
+            />
           }
           isRequired={requiredFields.includes('distribution')}
         >
           {this.state.repoMetadata.isLoadingDistributions ? (
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size="md" />
-              <span style={{ marginLeft: '8px' }}>{t`Loading distributions...`}</span>
+              <Spinner size='md' />
+              <span
+                style={{ marginLeft: '8px' }}
+              >{t`Loading distributions...`}</span>
             </div>
           ) : (
             <FormSelect
               id='distribution'
               value={remote.distributions || ''}
-              isDisabled={!remote.url || this.state.repoMetadata.distributions.length === 0}
+              isDisabled={
+                !remote.url ||
+                this.state.repoMetadata.distributions.length === 0
+              }
               onChange={(_event, value) => this.handleDistributionChange(value)}
             >
-              <FormSelectOption value="" label={t`Select a distribution`} isDisabled />
+              <FormSelectOption
+                value=''
+                label={t`Select a distribution`}
+                isDisabled
+              />
               {this.state.repoMetadata.distributions.map((dist) => (
                 <FormSelectOption key={dist} value={dist} label={dist} />
               ))}
@@ -537,23 +554,34 @@ export class RemoteForm extends Component<IProps, IState> {
           fieldId={'component'}
           label={t`Component`}
           labelIcon={
-            <HelpButton content={t`The component represents a group of packages.`} />
+            <HelpButton
+              content={t`The component represents a group of packages.`}
+            />
           }
           isRequired={requiredFields.includes('component')}
         >
           {this.state.repoMetadata.isLoadingComponents ? (
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size="md" />
-              <span style={{ marginLeft: '8px' }}>{t`Loading components...`}</span>
+              <Spinner size='md' />
+              <span
+                style={{ marginLeft: '8px' }}
+              >{t`Loading components...`}</span>
             </div>
           ) : (
             <FormSelect
               id='component'
               value={remote.components || ''}
-              isDisabled={!remote.distributions || this.state.repoMetadata.components.length === 0}
+              isDisabled={
+                !remote.distributions ||
+                this.state.repoMetadata.components.length === 0
+              }
               onChange={(_event, value) => this.handleComponentChange(value)}
             >
-              <FormSelectOption value="" label={t`Select a component`} isDisabled />
+              <FormSelectOption
+                value=''
+                label={t`Select a component`}
+                isDisabled
+              />
               {this.state.repoMetadata.components.map((comp) => (
                 <FormSelectOption key={comp} value={comp} label={comp} />
               ))}
@@ -576,17 +604,28 @@ export class RemoteForm extends Component<IProps, IState> {
         >
           {this.state.repoMetadata.isLoadingArchitectures ? (
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size="md" />
-              <span style={{ marginLeft: '8px' }}>{t`Loading architectures...`}</span>
+              <Spinner size='md' />
+              <span
+                style={{ marginLeft: '8px' }}
+              >{t`Loading architectures...`}</span>
             </div>
           ) : (
             <FormSelect
               id='architectures'
               value={remote.architectures || ''}
-              isDisabled={!remote.components || this.state.repoMetadata.architectures.length === 0}
-              onChange={(_event, value) => this.updateRemote(value, 'architectures')}
+              isDisabled={
+                !remote.components ||
+                this.state.repoMetadata.architectures.length === 0
+              }
+              onChange={(_event, value) =>
+                this.updateRemote(value, 'architectures')
+              }
             >
-              <FormSelectOption value="" label={t`Select an architecture`} isDisabled />
+              <FormSelectOption
+                value=''
+                label={t`Select an architecture`}
+                isDisabled
+              />
               {this.state.repoMetadata.architectures.map((arch) => (
                 <FormSelectOption key={arch} value={arch} label={arch} />
               ))}

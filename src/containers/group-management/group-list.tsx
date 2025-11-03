@@ -343,10 +343,14 @@ class GroupList extends Component<RouteProps, IState> {
   }
 
   private editGroup(value) {
-    GroupAPI.update(this.state.selectedGroup.id.toString(), {
+    const { selectedGroup } = this.state;
+    if (!selectedGroup) {
+      return;
+    }
+    GroupAPI.update(selectedGroup.id.toString(), {
       name: value,
-      pulp_href: this.state.selectedGroup.pulp_href,
-      id: this.state.selectedGroup.id,
+      pulp_href: selectedGroup.pulp_href,
+      id: selectedGroup.id,
     })
       .then((result) => {
         this.setState({
@@ -355,7 +359,8 @@ class GroupList extends Component<RouteProps, IState> {
           selectedGroup: null,
         });
       })
-      .catch(() =>
+      .catch(() => {
+        const failedGroupName = selectedGroup?.name ?? value;
         this.setState({
           editModalVisible: false,
           selectedGroup: null,
@@ -363,11 +368,11 @@ class GroupList extends Component<RouteProps, IState> {
             ...this.state.alerts,
             {
               variant: 'danger',
-              title: t`Changes to group "${this.state.selectedGroup}" could not be saved.`,
+              title: t`Changes to group "${failedGroupName}" could not be saved.`,
             },
           ],
-        }),
-      );
+        });
+      });
   }
 
   private renderTable(params) {

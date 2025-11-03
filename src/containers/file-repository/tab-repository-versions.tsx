@@ -76,7 +76,8 @@ const BaseVersion = ({
     return <>{t`None`}</>;
   }
 
-  const number = data.split('/').at(-2);
+  const segments = data.split('/');
+  const number = segments[segments.length - 2];
   return (
     <Link
       to={formatPath(

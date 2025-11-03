@@ -6,10 +6,10 @@ include:
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 variables:
-  GITLAB_ADVANCED_SAST_ENABLED: "true"
-  SAST_EXCLUDED_PATHS: "node_modules,dist,build,coverage,.next,.cache,storybook-static,cypress,playwright-report,**/*.min.js,**/*.map"
-  DS_EXCLUDED_PATHS: "node_modules,dist,build,coverage,.next,.cache,storybook-static"
-  SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,coverage,.next,.cache,storybook-static"
+  GITLAB_ADVANCED_SAST_ENABLED: 'true'
+  SAST_EXCLUDED_PATHS: 'node_modules,dist,build,coverage,.next,.cache,storybook-static,cypress,playwright-report,**/*.min.js,**/*.map'
+  DS_EXCLUDED_PATHS: 'node_modules,dist,build,coverage,.next,.cache,storybook-static'
+  SECRET_DETECTION_EXCLUDED_PATHS: 'node_modules,dist,build,coverage,.next,.cache,storybook-static'
 
 workflow:
   rules:
@@ -28,10 +28,10 @@ semgrep-sast:
     - if: $CI_PIPELINE_SOURCE == "schedule"
       when: on_success
     - changes:
-        - "**/*.js"
-        - "**/*.jsx"
-        - "**/*.ts"
-        - "**/*.tsx"
+        - '**/*.js'
+        - '**/*.jsx'
+        - '**/*.ts'
+        - '**/*.tsx'
       when: on_success
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_BEFORE_SHA == "0000000000000000000000000000000000000000"
       when: on_success
@@ -48,7 +48,7 @@ gemnasium-dependency_scanning:
       - gl-dependency-scanning-report.json
       - gl-sbom-*.cdx.json
   variables:
-    DS_LOCK_FILE_PATHS: "yarn.lock,package-lock.json,pnpm-lock.yaml,**/yarn.lock,**/package-lock.json,**/pnpm-lock.yaml"
+    DS_LOCK_FILE_PATHS: 'yarn.lock,package-lock.json,pnpm-lock.yaml,**/yarn.lock,**/package-lock.json,**/pnpm-lock.yaml'
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
       when: on_success
@@ -56,18 +56,18 @@ gemnasium-dependency_scanning:
         - yarn.lock
         - package-lock.json
         - pnpm-lock.yaml
-        - "**/yarn.lock"
-        - "**/package-lock.json"
-        - "**/pnpm-lock.yaml"
+        - '**/yarn.lock'
+        - '**/package-lock.json'
+        - '**/pnpm-lock.yaml'
       when: on_success
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_BEFORE_SHA == "0000000000000000000000000000000000000000"
       exists:
         - yarn.lock
         - package-lock.json
         - pnpm-lock.yaml
-        - "**/yarn.lock"
-        - "**/package-lock.json"
-        - "**/pnpm-lock.yaml"
+        - '**/yarn.lock'
+        - '**/package-lock.json'
+        - '**/pnpm-lock.yaml'
       when: on_success
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: on_success
@@ -114,7 +114,7 @@ trivy_scan:
       - .trivycache/
   artifacts:
     when: always
-    expire_in: "30 days"
+    expire_in: '30 days'
     paths:
       - trivy-report.txt
       - trivy-report.json
@@ -136,7 +136,7 @@ npm_audit:
       fi
   artifacts:
     when: always
-    expire_in: "30 days"
+    expire_in: '30 days'
     paths:
       - npm-audit.json
   rules:
@@ -373,13 +373,13 @@ generate_security_report:
     }
 
   artifacts:
-    name: "security-report"
+    name: 'security-report'
     when: always
-    expire_in: "30 days"
+    expire_in: '30 days'
     paths:
       - out/security-report.md
       - out/security-report.html
-    expose_as: "Security Report"
+    expose_as: 'Security Report'
   rules:
     - when: always
 
@@ -406,10 +406,10 @@ publish_wikijs:
     - job: generate_security_report
       artifacts: true
   variables:
-    WIKI_TITLE: "Pulp UI Security Report (Latest)"
-    WIKI_DESCRIPTION: "Security report for pulp-ui-october (auto-generated)"
-    WIKI_TAGS: "security,report,pulp-ui-october"
-    WIKI_LOCALE: "en"
+    WIKI_TITLE: 'Pulp UI Security Report (Latest)'
+    WIKI_DESCRIPTION: 'Security report for pulp-ui-october (auto-generated)'
+    WIKI_TAGS: 'security,report,pulp-ui-october'
+    WIKI_LOCALE: 'en'
   before_script:
     - set -euo pipefail
     - apk add --no-cache curl jq ca-certificates coreutils sed
@@ -492,7 +492,7 @@ publish_wikijs:
 
   artifacts:
     when: always
-    expire_in: "30 days"
+    expire_in: '30 days'
     paths:
       - wikijs-debug
 
@@ -504,7 +504,6 @@ publish_wikijs:
     - if: $CI_PIPELINE_SOURCE == "schedule"
       when: on_success
     - when: never
-
 # build-ui:
 #   image: node:18
 #   script:

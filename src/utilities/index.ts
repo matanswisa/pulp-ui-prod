@@ -1,5 +1,10 @@
 export { assignRoles } from './assign-roles';
-export { getDistributions, getComponents, getArchitectures, type RepoTriplet } from './debian-repo-utils';
+export {
+  getDistributions,
+  getComponents,
+  getArchitectures,
+  type RepoTriplet,
+} from './debian-repo-utils';
 export { canSignEE, canSignNamespace } from './can-sign';
 export { convertContentSummaryCounts } from './content-summary';
 export { DeleteCollectionUtils } from './delete-collection';

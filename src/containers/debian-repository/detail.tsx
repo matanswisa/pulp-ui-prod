@@ -1,7 +1,5 @@
 import { msg, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import ArrowRightIcon from '@patternfly/react-icons/dist/esm/icons/arrow-right-icon';
-import { Navigate } from 'react-router';
 import {
   debianRepositoryDeleteAction,
   debianRepositoryEditAction,
@@ -25,32 +23,33 @@ import {
 import { RepositoryAccessTab } from './tab-access';
 import { DetailsTab } from './tab-details';
 import { DistributionsTab } from './tab-distributions';
+
 // import { RepositoryVersionsTab } from './tab-repository-versions';
 
 const DebianRepositoryDetail = PageWithTabs<
   DebianRepositoryType & { remote?: DebianRemoteType }
 >({
   breadcrumbs: ({ name, tab, params: { repositoryVersion, user, group } }) =>
-  ([
-    { url: formatPath(Paths.debian.repository.list), name: t`Repositories` },
-    { url: formatPath(Paths.debian.repository.detail, { name }), name },
-    (tab === 'access' && (group || user)) ||
-    (tab === 'repository-versions' && repositoryVersion)
-      ? {
-          url: formatPath(Paths.debian.repository.detail, { name }, { tab }),
-          name: t`Versions`,
-        }
-      : null,
-    tab === 'access' && group ? { name: t`Group ${group}` } : null,
-    tab === 'access' && user ? { name: t`User ${user}` } : null,
-    tab === 'repository-versions' && repositoryVersion
-      ? { name: t`Version ${repositoryVersion}` }
-      : null,
-    (tab === 'access' && !user && !group) ||
-    (tab === 'repository-versions' && !repositoryVersion)
-      ? { name: t`Versions` }
-      : null,
-  ].filter(Boolean) as { url?: string; name: string }[]),
+    [
+      { url: formatPath(Paths.debian.repository.list), name: t`Repositories` },
+      { url: formatPath(Paths.debian.repository.detail, { name }), name },
+      (tab === 'access' && (group || user)) ||
+      (tab === 'repository-versions' && repositoryVersion)
+        ? {
+            url: formatPath(Paths.debian.repository.detail, { name }, { tab }),
+            name: t`Versions`,
+          }
+        : null,
+      tab === 'access' && group ? { name: t`Group ${group}` } : null,
+      tab === 'access' && user ? { name: t`User ${user}` } : null,
+      tab === 'repository-versions' && repositoryVersion
+        ? { name: t`Version ${repositoryVersion}` }
+        : null,
+      (tab === 'access' && !user && !group) ||
+      (tab === 'repository-versions' && !repositoryVersion)
+        ? { name: t`Versions` }
+        : null,
+    ].filter(Boolean) as { url?: string; name: string }[],
   displayName: 'DebianRepositoryDetail',
   errorTitle: msg`Repository could not be displayed.`,
   headerActions: [

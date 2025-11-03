@@ -144,7 +144,7 @@ export const Paths = {
   },
   debian: {
     remote: {
-      add:"/debian/remotes/add/:name",
+      add: '/debian/remotes/add/:name',
       detail: '/debian/remotes/detail/:name',
       edit: '/debian/remotes/edit/:name',
       list: '/debian/remotes',

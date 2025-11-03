@@ -37,7 +37,6 @@ const initialRemote: DebianRemoteType = {
   ].map((name) => ({ name, is_set: false })),
 };
 
-
 const DebianRemoteEdit = Page<DebianRemoteType>({
   breadcrumbs: ({ name }) =>
     [

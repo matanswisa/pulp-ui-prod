@@ -3,7 +3,7 @@ import { Td, Tr } from '@patternfly/react-table';
 import { Link } from 'react-router';
 import {
   debianRemoteCreateAction,
-  debianRemoteDeleteAction
+  debianRemoteDeleteAction,
 } from '../../actions';
 import { DebianRemoteAPI, type DebianRemoteType } from '../../api';
 import { CopyURL, ListItemActions, ListPage } from '../../components';
@@ -33,26 +33,25 @@ const DebianRemoteList = ListPage<DebianRemoteType>({
   noDataTitle: msg`No remotes yet`,
   query: ({ params }) => DebianRemoteAPI.list(params),
   renderTableRow(item: DebianRemoteType, index: number, actionContext) {
-    const { name, pulp_href, url, components} = item;
-    console.log(item)
+    const { name, pulp_href, url, components } = item;
+    console.log(item);
     const id = parsePulpIDFromURL(pulp_href);
 
     const kebabItems = listItemActions.map((action) =>
       action.dropdownItem({ ...item, id }, actionContext),
     );
-    console.log(item)
+    console.log(item);
     return (
       <Tr key={index}>
-
         <Td>
           <Link to={formatPath(Paths.debian.remote.detail, { name })}>
             {name}
           </Link>
         </Td>
         <Td>
-          <CopyURL url={formatPath(url, {name: components}) + components} />
+          <CopyURL url={formatPath(url, { name: components }) + components} />
         </Td>
-        <ListItemActions kebabItems={kebabItems}/>
+        <ListItemActions kebabItems={kebabItems} />
       </Tr>
     );
   },

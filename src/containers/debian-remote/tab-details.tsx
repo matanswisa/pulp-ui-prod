@@ -59,11 +59,11 @@ export const DetailsTab = ({ item }: TabProps) => (
       },
       {
         label: t`Architecture`,
-        value: item.architectures
+        value: item.architectures,
       },
       {
         label: t`Distribution`,
-        value: item.distributions
+        value: item.distributions,
       },
       {
         label: t`YAML requirements`,

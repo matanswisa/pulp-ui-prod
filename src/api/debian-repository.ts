@@ -39,10 +39,7 @@ export const DebianRepositoryAPI = {
       signing_service?: string;
     },
   ) =>
-    base.http.post(
-      `repositories/deb/apt/${id}/copy_collection_version/`,
-      body,
-    ),
+    base.http.post(`repositories/deb/apt/${id}/copy_collection_version/`, body),
 
   create: (data) => base.http.post(`repositories/deb/apt/`, data),
 
@@ -64,10 +61,7 @@ export const DebianRepositoryAPI = {
       signing_service?: string;
     },
   ) =>
-    base.http.post(
-      `repositories/deb/apt/${id}/move_collection_version/`,
-      body,
-    ),
+    base.http.post(`repositories/deb/apt/${id}/move_collection_version/`, body),
 
   myPermissions: (id: string, params?) =>
     base.list(`repositories/deb/apt/${id}/my_permissions/`, params),

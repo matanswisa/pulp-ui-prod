@@ -36,7 +36,6 @@ import { PulpAPI } from './pulp';
 //   my_permissions?: string[];
 // }
 
-
 export interface DebianRemoteType {
   auth_url?: string;
   ca_cert?: string;
@@ -58,7 +57,7 @@ export interface DebianRemoteType {
   signed_only?: boolean;
   sync_dependencies?: boolean;
   distributions: string;
-  components:string;
+  components: string;
   architectures: string;
 
   hidden_fields: {
@@ -68,7 +67,6 @@ export interface DebianRemoteType {
 
   my_permissions?: string[];
 }
-
 
 // simplified version of smartUpdate from execution-environment-registry
 function smartUpdate(
@@ -107,7 +105,7 @@ export const DebianRemoteAPI = {
   //   console.log("data!",data)
   //   return base.http.post(`remotes/deb/apt/`, data)
   // },
-    create: (data) => base.http.post(`remotes/deb/apt/`, data),
+  create: (data) => base.http.post(`remotes/deb/apt/`, data),
 
   delete: (id) => base.http.delete(`remotes/deb/apt/${id}/`),
 
@@ -127,8 +125,5 @@ export const DebianRemoteAPI = {
     base.http.post(`remotes/deb/apt/${id}/remove_role/`, role),
 
   smartUpdate: (id, newValue: DebianRemoteType, oldValue: DebianRemoteType) =>
-    base.http.put(
-      `remotes/deb/apt/${id}/`,
-      smartUpdate(newValue, oldValue),
-    ),
+    base.http.put(`remotes/deb/apt/${id}/`, smartUpdate(newValue, oldValue)),
 };

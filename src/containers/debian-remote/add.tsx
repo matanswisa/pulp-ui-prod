@@ -1,10 +1,9 @@
 import { msg, t } from '@lingui/core/macro';
+// import { useEffect } from 'react';
 import { DebianRemoteAPI, type DebianRemoteType } from '../../api';
 import { Page, RemoteForm } from '../../components';
 import { Paths, formatPath } from '../../paths';
 import { parsePulpIDFromURL, taskAlert } from '../../utilities';
-import { useEffect } from 'react';
-
 
 const initialRemote: DebianRemoteType = {
   name: '',
@@ -21,7 +20,6 @@ const initialRemote: DebianRemoteType = {
     'password',
   ].map((name) => ({ name, is_set: false })),
 };
-
 
 const DebianRemoteAdd = Page<DebianRemoteType>({
   breadcrumbs: ({ name }) =>
@@ -56,8 +54,6 @@ const DebianRemoteAdd = Page<DebianRemoteType>({
     name: name !== '_' ? name : null,
   }),
 
-
-
   render: (item, { navigate, queueAlert, state, setState }) => {
     if (!state.remoteToAdd) {
       const remoteToAdd = {
@@ -76,11 +72,10 @@ const DebianRemoteAdd = Page<DebianRemoteType>({
       const { remoteToAdd } = state;
 
       // const data = { ...remoteToAdd , distributions:remoteToAdd.distribution,components:remoteToAdd.component , architectures:remoteToAdd.architecture};
-      const data = {...remoteToAdd}
-      
-      console.log("remoteToAdd",remoteToAdd);
+      const data = { ...remoteToAdd };
 
-      
+      console.log('remoteToAdd', remoteToAdd);
+
       if (!item) {
         // prevent "This field may not be blank." when writing in and then deleting username/password/etc
         // only when creating, edit diffs with item
@@ -103,15 +98,13 @@ const DebianRemoteAdd = Page<DebianRemoteType>({
       // delete data.component;
       // delete data.architecture;
 
-
-
       // api requires traling slash, fix the trivial case
       if (data.url && !data.url.includes('?') && !data.url.endsWith('/')) {
         data.url += '/';
       }
 
-      const promise = DebianRemoteAPI.create(data)
-   
+      const promise = DebianRemoteAPI.create(data);
+
       promise
         .then(({ data: task }) => {
           setState({
@@ -143,8 +136,6 @@ const DebianRemoteAdd = Page<DebianRemoteType>({
           }),
         );
     };
-
-
 
     const closeModal = () => {
       setState({ errorMessages: {}, remoteToAdd: undefined });

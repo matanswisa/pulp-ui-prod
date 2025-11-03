@@ -2,13 +2,16 @@ import { PulpAPI } from '../api/pulp';
 
 const base = new PulpAPI();
 
-export type RepoTriplet = {
+export interface RepoTriplet {
   distribution: string;
   component: string;
   architectures: string[];
 };
 
-type MirrorAuth = { username?: string; password?: string };
+interface MirrorAuth {
+  username?: string;
+  password?: string;
+}
 
 // strip trailing slashes on the mirror URL you pass as ?base=...
 const normalizeBase = (u: string) => u.replace(/\/+$/, '');
@@ -20,13 +23,13 @@ const withAuth = (auth?: MirrorAuth) => ({
 
 export async function getDistributions(
   repoUrl: string,
-  auth?: MirrorAuth
+  auth?: MirrorAuth,
 ): Promise<string[]> {
   try {
     const res = await base.http.get(`mirror/distributions`, {
       params: { base: normalizeBase(repoUrl), ...withAuth(auth) },
       timeout: 15000,
-    } as any);
+    });
     const items = res?.data?.items;
     return Array.isArray(items) ? (items as string[]) : [];
   } catch (error) {
@@ -38,13 +41,13 @@ export async function getDistributions(
 export async function getComponents(
   repoUrl: string,
   distribution: string,
-  auth?: MirrorAuth
+  auth?: MirrorAuth,
 ): Promise<string[]> {
   try {
     const res = await base.http.get(`mirror/components`, {
       params: { base: normalizeBase(repoUrl), distribution, ...withAuth(auth) },
       timeout: 15000,
-    } as any);
+    });
     const items = res?.data?.items;
     return Array.isArray(items) ? (items as string[]) : [];
   } catch (error) {
@@ -57,13 +60,18 @@ export async function getArchitectures(
   repoUrl: string,
   distribution: string | string[],
   component: string,
-  auth?: MirrorAuth
+  auth?: MirrorAuth,
 ): Promise<string[]> {
   try {
     const res = await base.http.get(`mirror/architectures`, {
-      params: { base: normalizeBase(repoUrl), distribution, component, ...withAuth(auth) },
+      params: {
+        base: normalizeBase(repoUrl),
+        distribution,
+        component,
+        ...withAuth(auth),
+      },
       timeout: 15000,
-    } as any);
+    });
     const items = res?.data?.items;
     return Array.isArray(items) ? (items as string[]) : [];
   } catch (error) {

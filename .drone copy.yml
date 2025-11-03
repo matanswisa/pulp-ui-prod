@@ -64,17 +64,17 @@ steps:
 
   # --- deps / build with Node 22 (pulp-ui-october requires >=20) ---
   - name: deps-and-build
-    image: node:22-bookworm-slim   # ← not alpine
+    image: node:22-bookworm-slim # ← not alpine
     volumes:
       - name: cache
         path: /cache
     environment:
       # keep npm quieter & faster in CI
-      PULP_UI_COMMIT: ${DRONE_COMMIT_SHA} 
-      npm_config_audit: "false"
-      npm_config_fund: "false"
-      npm_config_update_notifier: "false"
-      npm_config_loglevel: "info"
+      PULP_UI_COMMIT: ${DRONE_COMMIT_SHA}
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+      npm_config_update_notifier: 'false'
+      npm_config_loglevel: 'info'
     commands:
       - node -v && npm -v
       # upgrade npm (works around the bug on 10.9.3)
@@ -101,7 +101,7 @@ steps:
       rebuild: true
       mount:
         - /drone/src/node_modules
-         - /root/.npm
+          - /root/.npm
 
   # --- Docker image publish: short SHA tag ---
   - name: docker_publish_sha
@@ -112,7 +112,7 @@ steps:
       insecure: true
       tags:
         - latest
-        - "${DRONE_COMMIT_SHA:0:7}"
+        - '${DRONE_COMMIT_SHA:0:7}'
       username:
         from_secret: DOCKER_USERNAME
       password:
@@ -143,7 +143,7 @@ steps:
         from_secret: DOCKER_USERNAME
       password:
         from_secret: DOCKER_PASSWORD
-        
+
       dockerfile: Dockerfile
       context: /drone/src
       build_args:
@@ -163,7 +163,7 @@ volumes:
       path: /var/run/docker.sock
   - name: ssh
     host:
-      path: /home/cyberdev/gitea-stack/.ssh   # must contain id_ed25519 with read access in Gitea
+      path: /home/cyberdev/gitea-stack/.ssh # must contain id_ed25519 with read access in Gitea
 
   - name: cache
     host:

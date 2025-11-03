@@ -3,7 +3,7 @@ type: docker
 name: pulp-ui-october
 
 clone:
-  skip_verify: true 
+  skip_verify: true
 
 steps:
   - name: docker_info
@@ -35,10 +35,10 @@ steps:
         path: /cache
     environment:
       PULP_UI_COMMIT: ${DRONE_COMMIT_SHA}
-      npm_config_audit: "false"
-      npm_config_fund: "false"
-      npm_config_update_notifier: "false"
-      npm_config_loglevel: "info"
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+      npm_config_update_notifier: 'false'
+      npm_config_loglevel: 'info'
     commands:
       - node -v && npm -v
       # Optional: show lockfile format/version (helps debugging)
@@ -78,7 +78,7 @@ steps:
       insecure: true
       tags:
         - latest
-        - "${DRONE_COMMIT_SHA:0:7}"
+        - '${DRONE_COMMIT_SHA:0:7}'
       username:
         from_secret: DOCKER_USERNAME
       password:
@@ -90,7 +90,7 @@ steps:
         - COMMIT=${DRONE_COMMIT_SHA}
         - BUILD_DATE=${DRONE_BUILD_CREATED}
     when:
-      event: [ push, tag ]
+      event: [push, tag]
 
   # --- Also push full SHA on main/master ---
   - name: docker_publish_latest
@@ -113,8 +113,8 @@ steps:
         - COMMIT=${DRONE_COMMIT_SHA}
         - BUILD_DATE=${DRONE_BUILD_CREATED}
     when:
-      branch: [ main, master ]
-      event: [ push ]
+      branch: [main, master]
+      event: [push]
 
 volumes:
   - name: dockersock
@@ -125,5 +125,5 @@ volumes:
       path: /home/cyberdev/.drone-cache
 
 trigger:
-  branch: [ main, master, develop ]
-  event: [ push, pull_request, tag ]
+  branch: [main, master, develop]
+  event: [push, pull_request, tag]

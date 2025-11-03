@@ -1,11 +1,11 @@
 import { msg, t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
+// import { Trans } from '@lingui/react/macro';
 import { Button, FormGroup, Modal, Switch } from '@patternfly/react-core';
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+// import { Link } from 'react-router';
 import { DebianRepositoryAPI } from 'src/api';
-import { Spinner, HelpButton } from 'src/components';
-import { Paths, formatPath } from 'src/paths';
+import { HelpButton, Spinner } from 'src/components';
+// import { Paths, formatPath } from 'src/paths';
 import { handleHttpError, parsePulpIDFromURL, taskAlert } from 'src/utilities';
 import { Action } from './action';
 
@@ -15,7 +15,10 @@ const SyncModal = ({
   name,
 }: {
   closeAction: () => null;
-  syncAction: (syncParams: { mirror: boolean; optimize: boolean }) => Promise<void>;
+  syncAction: (syncParams: {
+    mirror: boolean;
+    optimize: boolean;
+  }) => Promise<void>;
   name: string;
 }) => {
   const [pending, setPending] = useState(false);
@@ -29,41 +32,48 @@ const SyncModal = ({
     setSyncParams({ mirror: true, optimize: true });
   }, [name]);
 
-  if (!name) return null;
-
+  if (!name) {
+    return null;
+  }
   return (
     <Modal
       actions={[
         <Button
-          key="sync"
+          key='sync'
           onClick={() => {
             setPending(true);
-            syncAction(syncParams).then(closeAction).finally(() => setPending(false));
+            syncAction(syncParams)
+              .then(closeAction)
+              .finally(() => setPending(false));
           }}
-          variant="primary"
+          variant='primary'
           isDisabled={pending}
         >
           {t`Sync`}
-          {pending && <Spinner size="sm" />}
+          {pending && <Spinner size='sm' />}
         </Button>,
-        <Button key="close" onClick={closeAction} variant="link">
+        <Button key='close' onClick={closeAction} variant='link'>
           {t`Close`}
         </Button>,
       ]}
       isOpen
       onClose={closeAction}
       title={t`Sync repository "${name}"`}
-      variant="medium"
+      variant='medium'
     >
       <FormGroup
         label={t`Mirror`}
         labelIcon={
-          <HelpButton content={t`Remove local content not in the remote if enabled.`} />
+          <HelpButton
+            content={t`Remove local content not in the remote if enabled.`}
+          />
         }
       >
         <Switch
           isChecked={syncParams.mirror}
-          onChange={(_event, mirror) => setSyncParams({ ...syncParams, mirror })}
+          onChange={(_event, mirror) =>
+            setSyncParams({ ...syncParams, mirror })
+          }
           label={t`Mirror content`}
           labelOff={t`Don't mirror`}
         />
@@ -81,7 +91,9 @@ const SyncModal = ({
       >
         <Switch
           isChecked={syncParams.optimize}
-          onChange={(_event, optimize) => setSyncParams({ ...syncParams, optimize })}
+          onChange={(_event, optimize) =>
+            setSyncParams({ ...syncParams, optimize })
+          }
           label={t`Optimize sync`}
           labelOff={t`Force sync`}
         />
@@ -110,7 +122,10 @@ export const debianRepositorySyncAction = Action({
       return t`There are no remotes associated with this repository.`;
     }
 
-    if (last_sync_task && ['running', 'waiting'].includes(last_sync_task.state)) {
+    if (
+      last_sync_task &&
+      ['running', 'waiting'].includes(last_sync_task.state)
+    ) {
       return t`Sync task is already queued.`;
     }
 
@@ -131,6 +146,10 @@ function syncRepository(
       query();
     })
     .catch(
-      handleHttpError(t`Failed to sync repository "${name}"`, () => null, addAlert),
+      handleHttpError(
+        t`Failed to sync repository "${name}"`,
+        () => null,
+        addAlert,
+      ),
     );
 }

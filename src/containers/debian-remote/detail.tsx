@@ -12,26 +12,23 @@ import { DetailsTab } from './tab-details';
 
 const DebianRemoteDetail = PageWithTabs<DebianRemoteType>({
   breadcrumbs: ({ name, tab, params: { user, group } }) =>
-  ([
-    { url: formatPath(Paths.debian.remote.list), name: t`Remotes` },
-    { url: formatPath(Paths.debian.remote.detail, { name }), name },
-    tab === 'access' && (group || user)
-      ? {
-          url: formatPath(Paths.debian.remote.detail, { name }, { tab }),
-          name: t`Access`,
-        }
-      : null,
-    tab === 'access' && group ? { name: t`Group ${group}` } : null,
-    tab === 'access' && user ? { name: t`User ${user}` } : null,
-    tab === 'access' && !user && !group ? { name: t`Access` } : null,
-  ].filter(Boolean) as { name: string; url?: string }[]),
+    [
+      { url: formatPath(Paths.debian.remote.list), name: t`Remotes` },
+      { url: formatPath(Paths.debian.remote.detail, { name }), name },
+      tab === 'access' && (group || user)
+        ? {
+            url: formatPath(Paths.debian.remote.detail, { name }, { tab }),
+            name: t`Access`,
+          }
+        : null,
+      tab === 'access' && group ? { name: t`Group ${group}` } : null,
+      tab === 'access' && user ? { name: t`User ${user}` } : null,
+      tab === 'access' && !user && !group ? { name: t`Access` } : null,
+    ].filter(Boolean) as { name: string; url?: string }[],
 
   displayName: 'DebianRemoteDetail',
   errorTitle: msg`Remote could not be displayed.`,
-  headerActions: [
-    debianRemoteEditAction,
-    debianRemoteDeleteAction,
-  ],
+  headerActions: [debianRemoteEditAction, debianRemoteDeleteAction],
   listUrl: formatPath(Paths.debian.remote.list),
   query: ({ name }) => {
     return DebianRemoteAPI.list({ name })
@@ -71,11 +68,7 @@ const DebianRemoteDetail = PageWithTabs<DebianRemoteType>({
     {
       active: tab === 'access',
       title: t`Access`,
-      link: formatPath(
-        Paths.debian.remote.detail,
-        { name },
-        { tab: 'access' },
-      ),
+      link: formatPath(Paths.debian.remote.detail, { name }, { tab: 'access' }),
     },
   ],
 });

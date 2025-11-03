@@ -13,7 +13,7 @@ const initialRepository: DebianRepositoryType = {
   description: '',
   retain_repo_versions: 1,
   pulp_labels: {},
-  remote: ''
+  remote: '',
 };
 
 const DebianRepositoryEdit = Page<DebianRepositoryType>({
@@ -33,10 +33,10 @@ const DebianRepositoryEdit = Page<DebianRepositoryType>({
   query: ({ name }) => {
     return DebianRepositoryAPI.list({ name })
       .then(({ data: { results } }) => {
-        return results[0]
+        return results[0];
       })
       .then((repository) => {
-        console.log(repository)
+        console.log(repository);
         return DebianRepositoryAPI.myPermissions(
           parsePulpIDFromURL(repository.pulp_href),
         )

@@ -11,8 +11,8 @@ import { useEffect, useState } from 'react';
 import {
   AnsibleRemoteAPI,
   type AnsibleRepositoryType,
+  DebianRemoteAPI,
   FileRemoteAPI,
-  DebianRemoteAPI
 } from '../api';
 import {
   FormFieldHelper,
@@ -118,8 +118,8 @@ export const RepositoryForm = ({
       : plugin === 'file'
         ? FileRemoteAPI.list({ ...(name ? { name__icontains: name } : {}) })
         : plugin === 'debian'
-        ? DebianRemoteAPI.list({ ...(name ? { name__icontains: name } : {}) })
-        : Promise.reject(plugin)
+          ? DebianRemoteAPI.list({ ...(name ? { name__icontains: name } : {}) })
+          : Promise.reject(plugin)
     )
       .then(({ data }) =>
         setRemotes(data.results.map((r) => ({ ...r, id: r.pulp_href }))),

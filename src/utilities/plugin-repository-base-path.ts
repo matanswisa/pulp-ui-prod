@@ -1,10 +1,10 @@
 import { t } from '@lingui/core/macro';
 import {
-  DebianDistributionAPI,
-  DebianRepositoryAPI,
-  DebianRemoteAPI,
   AnsibleDistributionAPI,
   AnsibleRepositoryAPI,
+  DebianDistributionAPI,
+  DebianRemoteAPI,
+  DebianRepositoryAPI,
   FileDistributionAPI,
   FileRepositoryAPI,
   RPMRepositoryAPI,

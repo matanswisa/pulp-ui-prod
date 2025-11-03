@@ -1,11 +1,11 @@
 import { msg, t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
+// import { Trans } from '@lingui/react/macro';
 import { Button, FormGroup, Modal, Switch } from '@patternfly/react-core';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+// import { Link } from 'react-router';
 import { DebianRepositoryAPI } from 'src/api';
 import { HelpButton, Spinner } from 'src/components';
-import { Paths, formatPath } from 'src/paths';
+// import { Paths, formatPath } from 'src/paths';
 import { handleHttpError, parsePulpIDFromURL, taskAlert } from 'src/utilities';
 import { Action } from './action';
 
@@ -15,7 +15,10 @@ const SyncModal = ({
   name,
 }: {
   closeAction: () => void;
-  syncAction: (syncParams: any) => Promise<void>;
+  syncAction: (syncParams: {
+    mirror: boolean;
+    optimize: boolean;
+}) => Promise<void>;
   name: string;
 }) => {
   const [pending, setPending] = useState(false);
@@ -113,8 +116,7 @@ export const debianRemoteSyncAction = Action({
     setState({
       syncModalOpen: { name, pulp_href },
     }),
-  visible: (_item, { hasPermission }) =>
-    hasPermission('deb.change_debremote'),
+  visible: (_item, { hasPermission }) => hasPermission('deb.change_debremote'),
   disabled: ({ remote, last_sync_task }) => {
     if (!remote) {
       return t`No remotes associated with this repository.`;
@@ -134,7 +136,10 @@ export const debianRemoteSyncAction = Action({
 function syncRepository(
   { name, pulp_href },
   { addAlert, query },
-  syncParams: any,
+  syncParams: {
+    mirror: boolean;
+    optimize: boolean;
+  }
 ) {
   const pulpId = parsePulpIDFromURL(pulp_href);
   return DebianRepositoryAPI.sync(pulpId, syncParams)
