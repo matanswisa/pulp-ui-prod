@@ -124,5 +124,14 @@ volumes:
       path: /home/cyberdev/.drone-cache
 
 trigger:
-  branch: [main, master, develop]
-  event: [push, pull_request, tag]
+  push:
+    branch:
+      - main
+      - master
+      - develop
+  pull_request:
+  tag:
+
+# trigger:
+#   branch: [main, master, develop]
+#   event: [push, pull_request, tag]
