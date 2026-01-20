@@ -77,7 +77,6 @@ steps:
       repo: 172.16.111.190/cyber-sbs/pulp-ui
       insecure: true
       tags:
-        - working-ui
         - '${DRONE_COMMIT_SHA:0:7}'
         - latest
       username:
@@ -87,11 +86,11 @@ steps:
       dockerfile: Dockerfile
       context: .
       build_args:
-        - VERSION=${DRONE_TAG:-${DRONE_COMMIT_SHA:0:7}}
+        - VERSION=${DRONE_COMMIT_SHA:0:7}
         - COMMIT=${DRONE_COMMIT_SHA}
         - BUILD_DATE=${DRONE_BUILD_CREATED}
     when:
-      event: [push, tag]
+      event: [push]
 
   # --- Also push full SHA on main/master ---
   - name: docker_publish_latest
@@ -103,7 +102,6 @@ steps:
       tags:
         - ${DRONE_TAG}
         - latest
-        - ${DRONE_COMMIT_SHA}
       username:
         from_secret: DOCKER_USERNAME
       password:
@@ -111,12 +109,11 @@ steps:
       dockerfile: Dockerfile
       context: .
       build_args:
-        - VERSION=${DRONE_TAG:-${DRONE_COMMIT_SHA:0:7}}
+        - VERSION=${DRONE_TAG}
         - COMMIT=${DRONE_COMMIT_SHA}
         - BUILD_DATE=${DRONE_BUILD_CREATED}
     when:
-      branch: [main, master]
-      event: [push]
+      event: [tag]
 
 volumes:
   - name: dockersock
