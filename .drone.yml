@@ -96,11 +96,7 @@ steps:
     image: anchore/syft:latest
     entrypoint:
       - syft
-    environment:
-      DTRACK_API_KEY:
-        from_secret: DTRACK_API_KEY
-      DTRACK_HOST: http://172.16.111.193:8080
-    commands:
+    args:
       - 172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7}
       - -o
       - cyclonedx-json=sbom.cdx.json
