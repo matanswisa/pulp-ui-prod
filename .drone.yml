@@ -92,6 +92,25 @@ steps:
     when:
       event: [push]
 
+  - name: sbom_scan
+    image: anchore/syft:latest
+    environment:
+      DTRACK_API_KEY:
+        from_secret: DTRACK_API_KEY
+      DTRACK_HOST: http://172.16.111.193:8080
+    commands:
+      - syft 172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} \
+          -o cyclonedx-json=sbom.cdx.json
+
+      - |
+        curl -sSf -X POST \
+          -H "X-Api-Key: $DTRACK_API_KEY" \
+          -F "bom=@sbom.cdx.json" \
+          -F "projectName=cyber-sbs/pulp-ui" \
+          -F "projectVersion=${DRONE_COMMIT_SHA:0:7}" \
+          -F "autoCreate=true" \
+          "$DTRACK_HOST/api/v1/bom"
+
   # --- Also push full SHA on main/master ---
   - name: docker_publish_latest
     image: plugins/docker:20
@@ -114,6 +133,7 @@ steps:
         - BUILD_DATE=${DRONE_BUILD_CREATED}
     when:
       event: [tag]
+
 
 volumes:
   - name: dockersock
