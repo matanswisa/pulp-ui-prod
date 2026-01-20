@@ -73,12 +73,12 @@ steps:
   - name: docker_publish_sha
     image: plugins/docker:20
     settings:
-      registry: 172.16.111.5
-      repo: 172.16.111.5/cyberdev/pulp-ui-october
-      insecure: true
+      registry: 172.16.111.190
+      repo: 172.16.111.190/cyber-sbs/pulp-ui
       tags:
-        - latest
+        - working-ui
         - '${DRONE_COMMIT_SHA:0:7}'
+        - latest
       username:
         from_secret: DOCKER_USERNAME
       password:
@@ -96,10 +96,10 @@ steps:
   - name: docker_publish_latest
     image: plugins/docker:20
     settings:
-      registry: 172.16.111.5
-      repo: 172.16.111.5/cyberdev/pulp-ui-october
-      insecure: true
+      registry: 172.16.111.190
+      repo: 172.16.111.190/cyber-sbs/pulp-ui
       tags:
+        - ${DRONE_TAG}
         - latest
         - ${DRONE_COMMIT_SHA}
       username:
