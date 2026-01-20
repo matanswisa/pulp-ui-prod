@@ -98,7 +98,7 @@ steps:
       - /syft
       - scan
       - registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7}
-      - --registry-insecure
+      - --registry-insecure-skip-tls-verify
       - -o
       - cyclonedx-json=sbom.cdx.json
 
