@@ -65,6 +65,11 @@ const overrideLanguage =
 export const language = overrideLanguage || userLanguage || 'en';
 const pseudolocalization = window.localStorage.test_l10n === 'true';
 
+// Set a locale immediately so t()/Trans() calls during module evaluation
+// do not throw before the async catalog finishes loading.
+i18n.load(language, {});
+i18n.activate(language);
+
 if (overrideLanguage) {
   console.debug(
     `language autodetection overriden to: ${overrideLanguage}, unset by visiting ${
