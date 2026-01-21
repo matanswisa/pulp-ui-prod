@@ -109,6 +109,7 @@ steps:
 
   - name: sbom_scan
     image: anchore/syft:latest
+    commands: []
     entrypoint:
       - /syft
     args:
