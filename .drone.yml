@@ -99,6 +99,8 @@ steps:
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
+      - name: docker_config
+        path: /root/.docker
     environment:
       DOCKER_USERNAME:
         from_secret: DOCKER_USERNAME
@@ -109,6 +111,9 @@ steps:
 
   - name: sbom_scan
     image: anchore/syft:latest
+    volumes:
+      - name: docker_config
+        path: /root/.docker
     commands: []
     entrypoint:
       - /syft
@@ -191,6 +196,8 @@ volumes:
   - name: cache
     host:
       path: /home/cyberdev/.drone-cache
+  - name: docker_config
+    temp: {}
 
 trigger:
   push:
