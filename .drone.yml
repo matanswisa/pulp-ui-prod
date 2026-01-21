@@ -110,17 +110,18 @@ steps:
       - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
 
   - name: sbom_scan
-    image: anchore/syft:latest
+    image: anchore/syft:v1.16.0-debug
     volumes:
       - name: docker_config
         path: /root/.docker
     commands:
-      - /syft scan registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} -o cyclonedx-json=sbom.cdx.json
+      - syft scan registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} -o cyclonedx-json=sbom.cdx.json
     environment:
       SYFT_REGISTRY_AUTH_USERNAME:
         from_secret: DOCKER_USERNAME
       SYFT_REGISTRY_AUTH_PASSWORD:
         from_secret: DOCKER_PASSWORD
+      SYFT_REGISTRY_INSECURE_SKIP_TLS_VERIFY: true
 
   - name: sbom_upload
     image: curlimages/curl:8.5.0
