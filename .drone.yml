@@ -109,17 +109,14 @@ steps:
 
   - name: sbom_scan
     image: anchore/syft:latest
-    node:
-      docker: true
-    volumes:
-      - name: dockersock
-        path: /var/run/docker.sock
-    entrypoint:
-      - /syft
-      - scan
-      - docker:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7}
-      - -o
-      - cyclonedx-json=sbom.cdx.json
+    environment:
+      SYFT_REGISTRY_AUTH_USERNAME:
+        from_secret: DOCKER_USERNAME
+      SYFT_REGISTRY_AUTH_PASSWORD:
+        from_secret: DOCKER_PASSWORD
+    commands:
+      - syft scan registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} \
+          -o cyclonedx-json=sbom.cdx.json
 
   - name: sbom_upload
     image: curlimages/curl:8.5.0
