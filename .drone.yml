@@ -94,6 +94,8 @@ steps:
 
   - name: docker_login
     image: docker:27-cli
+    node:
+      docker: true
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
@@ -107,6 +109,8 @@ steps:
 
   - name: sbom_scan
     image: anchore/syft:latest
+    node:
+      docker: true
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
@@ -119,6 +123,8 @@ steps:
 
   - name: sbom_upload
     image: curlimages/curl:8.5.0
+    node:
+      docker: true
     environment:
       DTRACK_API_KEY:
         from_secret: DTRACK_API_KEY
