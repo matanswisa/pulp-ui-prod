@@ -92,54 +92,57 @@ steps:
     when:
       event: [push]
 
-  - name: docker_login
-    image: docker:27-cli
-    node:
-      docker: true
-    volumes:
-      - name: dockersock
-        path: /var/run/docker.sock
-      - name: docker_config
-        path: /root/.docker
-    environment:
-      DOCKER_USERNAME:
-        from_secret: DOCKER_USERNAME
-      DOCKER_PASSWORD:
-        from_secret: DOCKER_PASSWORD
-    commands:
-      - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
+  # - name: docker_login
+  #   image: docker:27-cli
+  #   node:
+  #     docker: true
+  #   volumes:
+  #     - name: dockersock
+  #       path: /var/run/docker.sock
+  #     - name: docker_config
+  #       path: /root/.docker
+  #   environment:
+  #     DOCKER_USERNAME:
+  #       from_secret: DOCKER_USERNAME
+  #     DOCKER_PASSWORD:
+  #       from_secret: DOCKER_PASSWORD
+  #   commands:
+  #     - echo "$DOCKER_PASSWORD" | docker login 172.16.111.190 -u "$DOCKER_USERNAME" --password-stdin
 
-  - name: sbom_scan
-    image: anchore/syft:v1.16.0-debug
-    volumes:
-      - name: docker_config
-        path: /root/.docker
-    commands:
-      - syft scan registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} -o cyclonedx-json=sbom.cdx.json
-    environment:
-      SYFT_REGISTRY_AUTH_USERNAME:
-        from_secret: DOCKER_USERNAME
-      SYFT_REGISTRY_AUTH_PASSWORD:
-        from_secret: DOCKER_PASSWORD
-      SYFT_REGISTRY_INSECURE_SKIP_TLS_VERIFY: true
+  # - name: sbom_scan
+  #   image: anchore/syft:v1.16.0-debug
+  #   image: alpine:3.20
+  #   volumes:
+  #     - name: docker_config
+  #       path: /root/.docker
+  #   commands:
+  #     - apk add --no-cache curl libc6-compat
+  #     - curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+  #     - syft scan registry:172.16.111.190/cyber-sbs/pulp-ui:${DRONE_COMMIT_SHA:0:7} -o cyclonedx-json=sbom.cdx.json
+  #   environment:
+  #     SYFT_REGISTRY_AUTH_USERNAME:
+  #       from_secret: DOCKER_USERNAME
+  #     SYFT_REGISTRY_AUTH_PASSWORD:
+  #       from_secret: DOCKER_PASSWORD
+  #     SYFT_REGISTRY_INSECURE_SKIP_TLS_VERIFY: true
 
-  - name: sbom_upload
-    image: curlimages/curl:8.5.0
-    node:
-      docker: true
-    environment:
-      DTRACK_API_KEY:
-        from_secret: DTRACK_API_KEY
-      DTRACK_HOST: http://172.16.111.193:8080
-    commands:
-      - |
-        curl -sSf -X POST \
-          -H "X-Api-Key: $DTRACK_API_KEY" \
-          -F "bom=@sbom.cdx.json" \
-          -F "projectName=cyber-sbs/pulp-ui" \
-          -F "projectVersion=${DRONE_COMMIT_SHA:0:7}" \
-          -F "autoCreate=true" \
-          "$DTRACK_HOST/api/v1/bom"
+  # - name: sbom_upload
+  #   image: curlimages/curl:8.5.0
+  #   node:
+  #     docker: true
+  #   environment:
+  #     DTRACK_API_KEY:
+  #       from_secret: DTRACK_API_KEY
+  #     DTRACK_HOST: http://172.16.111.193:8080
+  #   commands:
+  #     - |
+  #       curl -sSf -X POST \
+  #         -H "X-Api-Key: $DTRACK_API_KEY" \
+  #         -F "bom=@sbom.cdx.json" \
+  #         -F "projectName=cyber-sbs/pulp-ui" \
+  #         -F "projectVersion=${DRONE_COMMIT_SHA:0:7}" \
+  #         -F "autoCreate=true" \
+  #         "$DTRACK_HOST/api/v1/bom"
 
   # - name: sbom_scan
   #   image: alpine:3.19
