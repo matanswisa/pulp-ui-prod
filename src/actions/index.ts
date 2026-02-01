@@ -32,6 +32,7 @@ export { debianRepositoryCreateAction } from './debian-repository-create';
 export { debianRepositoryDeleteAction } from './debian-repository-delete';
 export { debianRepositoryEditAction } from './debian-repository-edit';
 export { debianRepositorySyncAction } from './debian-repository-sync';
+export { debianRepositoryPublishAction } from './debian-repository-publish';
 // export { debianRepositoryVersionRevertAction } from './debian-repository-version-revert';
 // export { debianRemoteAccessTabAction } from './debian-remote-access-tab';
 // export { debianRemoteAccessTabEditAction } from './debian-remote-access-tab-edit';

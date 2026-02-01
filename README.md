@@ -73,6 +73,42 @@ and open http://localhost:8002/ :tada: :)
 If your API listens elsewhere, you can use `API_PROXY=http://elsewhere:12345 npm run start` instead.
 
 
+## Debian Repository Features
+
+This UI includes enhanced support for Pulp Deb (Debian/Ubuntu) repositories:
+
+### One-Click Publish
+
+The **Publish** button on repository list/detail pages automates the full APT workflow:
+1. Syncs repository (if not already synced)
+2. Creates a Publication
+3. Creates/updates a Distribution
+4. Displays ready-to-copy APT source line
+
+### Smart APT Configuration
+
+The Distributions tab shows auto-generated APT source lines with:
+- Correct content URL (`/pulp/content/<base_path>/`)
+- Distribution and component auto-filled from remote configuration
+
+Example output:
+```
+# Add to /etc/apt/sources.list.d/pulp.list
+deb [trusted=yes] http://localhost:8002/pulp/content/jammy-repo/ jammy main
+```
+
+### Improved Sync Status
+
+Repository list correctly shows sync status for repositories synced via CLI/API (not just UI).
+
+### Files Modified for Debian Support
+
+- `src/api/debian-publication.ts` - Publication API
+- `src/actions/debian-repository-publish.tsx` - Publish action
+- `src/containers/debian-repository/` - Repository UI components
+- `src/utilities/get-repo-url.ts` - URL generation
+- `src/utilities/repository-distro.ts` - Distribution lookup
+
 ## Misc
 
 ### post-build configuration

@@ -9,5 +9,9 @@ export const DebianDistributionAPI = {
 
   list: (params?) => base.list(`distributions/deb/apt/`, params),
 
+  get: (id) => base.http.get(`distributions/deb/apt/${id}/`),
+
+  update: (id, data) => base.http.patch(`distributions/deb/apt/${id}/`, data),
+
   url: (distro_data) => distro_data.client_url,
 };

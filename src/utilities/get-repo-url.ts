@@ -3,6 +3,10 @@ import { parsePulpResource } from 'src/utilities';
 import { ModelToApi } from 'src/utilities';
 
 export function getDistroURL(distribution) {
+  if (!distribution) {
+    return null;
+  }
+
   const resource = parsePulpResource(
     distribution.prn ? distribution.prn : distribution.pulp_href,
   );
@@ -13,16 +17,23 @@ export function getDistroURL(distribution) {
       getURL = api.url;
     }
   }
-  return getURL(distribution);
+
+  let url = getURL(distribution);
+
+  // If URL is relative (starts with /), add the host
+  if (url && url.startsWith('/')) {
+    url = `${window.location.origin}${url}`;
+  }
+
+  return url;
 }
 
-// These two are specific to GalaxyNG
-// Returns the API path for a specific repository
+// Returns the content URL for a specific distribution base path
+// Pulp content is served at /pulp/content/, not /pulp/api/v3/content/
 export function getRepoURL(distribution_base_path) {
   const host = window.location.origin;
-  const { API_BASE_PATH } = config;
 
-  return `${host}${API_BASE_PATH}content/${distribution_base_path}/`;
+  return `${host}/pulp/content/${distribution_base_path}/`;
 }
 
 // returns the server name for (protocol-less) container urls

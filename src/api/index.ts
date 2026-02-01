@@ -12,6 +12,7 @@ export {
   DebianRepositoryAPI,
   type DebianRepositoryType,
 } from './debian-repository';
+export { DebianPublicationAPI } from './debian-publication';
 export { CertificateUploadAPI } from './certificate-upload';
 export { CollectionAPI } from './collection';
 export { CollectionVersionAPI } from './collection-version';

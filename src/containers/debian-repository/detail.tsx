@@ -4,6 +4,7 @@ import {
   debianRepositoryDeleteAction,
   debianRepositoryEditAction,
   debianRepositorySyncAction,
+  debianRepositoryPublishAction,
 } from '../../actions';
 import {
   DebianDistributionAPI,
@@ -55,6 +56,7 @@ const DebianRepositoryDetail = PageWithTabs<
   headerActions: [
     debianRepositoryEditAction,
     debianRepositorySyncAction,
+    debianRepositoryPublishAction,
     debianRepositoryDeleteAction,
   ],
   headerDetails: (item) => (

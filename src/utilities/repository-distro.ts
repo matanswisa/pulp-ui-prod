@@ -42,7 +42,8 @@ export function repositoryDistro(
       sort: 'pulp_created',
       page_size: 1,
     };
-    if (distribution && distribution.repository === repository.pulp_href) {
+    // Check if distribution matches - either by repository or by name (for publication-based distributions)
+    if (distribution && (distribution.repository === repository.pulp_href || distribution.publication)) {
       if (distributionAPI) {
         return distribution;
       }

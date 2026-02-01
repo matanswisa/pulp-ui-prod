@@ -6,6 +6,7 @@ import {
   debianRepositoryDeleteAction,
   debianRepositoryEditAction,
   debianRepositorySyncAction,
+  debianRepositoryPublishAction,
 } from 'src/actions';
 import {
   DebianRemoteAPI,
@@ -26,6 +27,8 @@ const listItemActions = [
   debianRepositoryEditAction,
   // Sync
   debianRepositorySyncAction,
+  // Publish (creates publication + distribution)
+  debianRepositoryPublishAction,
   // Copy CLI configuration
   debianRepositoryCreateAction,
   // Delete
@@ -109,7 +112,12 @@ const DebianRepositoryList = ListPage<DebianRepositoryType>({
           {!remote ? (
             t`no remote`
           ) : !last_sync_task ? (
-            t`never synced`
+            // Check if repo has versions (meaning it was synced via CLI/API)
+            item.latest_version_href && !item.latest_version_href.endsWith('/versions/0/') ? (
+              t`synced`
+            ) : (
+              t`never synced`
+            )
           ) : (
             <>
               {lastSyncStatus(item)} {lastSynced(item)}

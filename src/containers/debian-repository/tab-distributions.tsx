@@ -1,11 +1,11 @@
 import { t } from '@lingui/core/macro';
 import { Td, Tr } from '@patternfly/react-table';
-import { DebianDistributionAPI, type DebianRepositoryType } from 'src/api';
+import { DebianDistributionAPI, type DebianRepositoryType, type DebianRemoteType } from 'src/api';
 import { ClipboardCopy, DateComponent, DetailList } from 'src/components';
 import { getRepoURL } from 'src/utilities';
 
 interface TabProps {
-  item: DebianRepositoryType;
+  item: DebianRepositoryType & { remote?: DebianRemoteType };
   actionContext: {
     addAlert: (alert) => void;
     state: { params };
@@ -26,7 +26,7 @@ interface Distribution {
 }
 
 export const DistributionsTab = ({
-  item,
+  item: repository,
   actionContext: { addAlert, hasPermission },
 }: TabProps) => {
   const query = ({ params } = { params: null }) => {
@@ -34,20 +34,22 @@ export const DistributionsTab = ({
     newParams.ordering = newParams.sort;
     delete newParams.sort;
 
+    // Query by name since distributions created via Publish have the same name as the repository
+    // This also finds publication-based distributions (not just repository-based)
     return DebianDistributionAPI.list({
-      repository: item.pulp_href,
+      name: repository.name,
       ...newParams,
     });
   };
 
+  // Get distribution and component from the remote (if available)
+  const remoteDistribution = repository.remote?.distributions || '<distribution>';
+  const remoteComponent = repository.remote?.components || '<component>';
+
   const cliConfig = (base_path) =>
     [
-      '[galaxy]',
-      `server_list = ${base_path}`,
-      '',
-      `[galaxy_server.${base_path}]`,
-      `url=${getRepoURL(base_path)}`,
-      'token=<put your token here>',
+      '# Add to /etc/apt/sources.list.d/pulp.list',
+      `deb [trusted=yes] ${getRepoURL(base_path)} ${remoteDistribution} ${remoteComponent}`,
     ].join('\n');
 
   const renderTableRow = (
@@ -80,7 +82,7 @@ export const DistributionsTab = ({
         query,
         hasPermission,
         hasObjectPermission: (p: string): boolean =>
-          item?.my_permissions?.includes?.(p),
+          repository?.my_permissions?.includes?.(p),
       }}
       defaultPageSize={10}
       defaultSort={'name'}
@@ -116,7 +118,7 @@ export const DistributionsTab = ({
           id: 'pulp_created',
         },
         {
-          title: t`CLI configuration`,
+          title: t`APT configuration`,
           type: 'none',
           id: '',
         },
