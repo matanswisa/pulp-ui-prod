@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+
+# Local backend volumes (not needed for UI image builds)
+settings/
+pulp_storage/
+pgsql/
+containers/
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
+
+# VCS/CI metadata
+.git/
+.github/

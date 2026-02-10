@@ -1,4 +1,3 @@
-import { config } from 'src/ui-config';
 import { parsePulpResource } from 'src/utilities';
 import { ModelToApi } from 'src/utilities';
 

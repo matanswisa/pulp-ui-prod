@@ -14,6 +14,11 @@ interface TabProps {
 }
 
 export const DetailsTab = ({ item }: TabProps) => {
+  const signingServiceUrl =
+    item?.signing_service && item.signing_service.startsWith('/')
+      ? `${window.location.origin}${item.signing_service}`
+      : item?.signing_service;
+
   return (
     <Details
       fields={[
@@ -30,6 +35,10 @@ export const DetailsTab = ({ item }: TabProps) => {
           ) : (
             '---'
           ),
+        },
+        {
+          label: t`Signing service`,
+          value: signingServiceUrl ? <CopyURL url={signingServiceUrl} /> : t`None`,
         },
         {
           label: t`Labels`,

@@ -3,7 +3,9 @@ export {
   getDistributions,
   getComponents,
   getArchitectures,
+  getGPGInfo,
   type RepoTriplet,
+  type GPGInfo,
 } from './debian-repo-utils';
 export { canSignEE, canSignNamespace } from './can-sign';
 export { convertContentSummaryCounts } from './content-summary';

@@ -5,8 +5,6 @@ import {
   Modal,
   Progress,
   ProgressMeasureLocation,
-  ClipboardCopy,
-  Alert,
 } from '@patternfly/react-core';
 import { useState } from 'react';
 import {
@@ -14,16 +12,21 @@ import {
   DebianPublicationAPI,
   DebianRepositoryAPI,
 } from 'src/api';
-import { Spinner } from 'src/components';
+import { Alert, ClipboardCopy, Spinner } from 'src/components';
 import {
-  handleHttpError,
+  getRepoURL,
   parsePulpIDFromURL,
   waitForTaskUrl,
-  getRepoURL,
 } from 'src/utilities';
 import { Action } from './action';
 
-type PublishStep = 'idle' | 'syncing' | 'publishing' | 'distributing' | 'done' | 'error';
+type PublishStep =
+  | 'idle'
+  | 'syncing'
+  | 'publishing'
+  | 'distributing'
+  | 'done'
+  | 'error';
 
 interface PublishState {
   step: PublishStep;
@@ -45,6 +48,7 @@ const PublishModal = ({
     name: string;
     pulp_href: string;
     latest_version_href?: string;
+    signing_service?: string | null;
     remote?: {
       pulp_href?: string;
       distributions?: string;
@@ -63,7 +67,9 @@ const PublishModal = ({
     setState((prev) => ({ ...prev, ...updates }));
   };
 
-  const needsSync = !item.latest_version_href || item.latest_version_href.endsWith('/versions/0/');
+  const needsSync =
+    !item.latest_version_href ||
+    item.latest_version_href.endsWith('/versions/0/');
   const hasRemote = !!item.remote;
 
   const runPublish = async () => {
@@ -73,20 +79,36 @@ const PublishModal = ({
       // Step 1: Sync if needed
       if (needsSync) {
         if (!hasRemote) {
-          updateState({ step: 'error', error: t`Repository has no remote. Cannot sync.` });
+          updateState({
+            step: 'error',
+            error: t`Repository has no remote. Cannot sync.`,
+          });
           return;
         }
 
         updateState({ step: 'syncing', progress: 10 });
-        const syncResponse = await DebianRepositoryAPI.sync(pulpId, { mirror: true, optimize: true });
-        await waitForTaskUrl(syncResponse.data.task, { waitMs: 1000, multiplier: 1.2, bailAfter: 60 });
+        const syncResponse = await DebianRepositoryAPI.sync(pulpId, {
+          mirror: true,
+          optimize: true,
+        });
+        await waitForTaskUrl(syncResponse.data.task, {
+          waitMs: 1000,
+          multiplier: 1.2,
+          bailAfter: 60,
+        });
         updateState({ progress: 30 });
       }
 
       // Step 2: Create Publication
       updateState({ step: 'publishing', progress: 40 });
-      const pubResponse = await DebianPublicationAPI.create({ repository: item.pulp_href });
-      await waitForTaskUrl(pubResponse.data.task, { waitMs: 1000, multiplier: 1.2, bailAfter: 30 });
+      const pubResponse = await DebianPublicationAPI.create({
+        repository: item.pulp_href,
+      });
+      await waitForTaskUrl(pubResponse.data.task, {
+        waitMs: 1000,
+        multiplier: 1.2,
+        bailAfter: 30,
+      });
       updateState({ progress: 60 });
 
       // Get the created publication
@@ -104,10 +126,19 @@ const PublishModal = ({
       updateState({ step: 'distributing', progress: 70 });
 
       // Check if distribution already exists for this repo
-      const distList = await DebianDistributionAPI.list({
+      const distList = (await DebianDistributionAPI.list({
         name: item.name,
         limit: 1,
-      }) as { data: { results: Array<{ pulp_href: string; base_path: string; repository?: string; publication?: string }> } };
+      })) as {
+        data: {
+          results: {
+            pulp_href: string;
+            base_path: string;
+            repository?: string;
+            publication?: string;
+          }[];
+        };
+      };
 
       let basePath = item.name;
 
@@ -121,7 +152,11 @@ const PublishModal = ({
         if (existingDist.repository) {
           const deleteResponse = await DebianDistributionAPI.delete(distId);
           if (deleteResponse.data.task) {
-            await waitForTaskUrl(deleteResponse.data.task, { waitMs: 500, multiplier: 1.2, bailAfter: 20 });
+            await waitForTaskUrl(deleteResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
           }
           // Create new distribution with publication
           const distResponse = await DebianDistributionAPI.create({
@@ -130,7 +165,11 @@ const PublishModal = ({
             publication: publication.pulp_href,
           });
           if (distResponse.data.task) {
-            await waitForTaskUrl(distResponse.data.task, { waitMs: 500, multiplier: 1.2, bailAfter: 20 });
+            await waitForTaskUrl(distResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
           }
         } else {
           // Update existing distribution with new publication
@@ -138,7 +177,11 @@ const PublishModal = ({
             publication: publication.pulp_href,
           });
           if (updateResponse.data.task) {
-            await waitForTaskUrl(updateResponse.data.task, { waitMs: 500, multiplier: 1.2, bailAfter: 20 });
+            await waitForTaskUrl(updateResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
           }
         }
       } else {
@@ -149,7 +192,11 @@ const PublishModal = ({
           publication: publication.pulp_href,
         });
         if (distResponse.data.task) {
-          await waitForTaskUrl(distResponse.data.task, { waitMs: 500, multiplier: 1.2, bailAfter: 20 });
+          await waitForTaskUrl(distResponse.data.task, {
+            waitMs: 500,
+            multiplier: 1.2,
+            bailAfter: 20,
+          });
         }
       }
       updateState({ progress: 90 });
@@ -157,7 +204,10 @@ const PublishModal = ({
       // Build APT source line
       const distribution = item.remote?.distributions || '<distribution>';
       const component = item.remote?.components || '<component>';
-      const aptLine = `deb [trusted=yes] ${getRepoURL(basePath)} ${distribution} ${component}`;
+      const repoUrl = getRepoURL(basePath);
+      const aptLine = item.signing_service
+        ? `deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] ${repoUrl} ${distribution} ${component}`
+        : `deb [trusted=yes] ${repoUrl} ${distribution} ${component}`;
 
       updateState({
         step: 'done',
@@ -201,7 +251,9 @@ const PublishModal = ({
     }
   };
 
-  const isRunning = ['syncing', 'publishing', 'distributing'].includes(state.step);
+  const isRunning = ['syncing', 'publishing', 'distributing'].includes(
+    state.step,
+  );
 
   return (
     <Modal
@@ -236,7 +288,12 @@ const PublishModal = ({
                     t`Publish`
                   )}
                 </Button>,
-                <Button key='close' onClick={closeAction} variant='link' isDisabled={isRunning}>
+                <Button
+                  key='close'
+                  onClick={closeAction}
+                  variant='link'
+                  isDisabled={isRunning}
+                >
                   {t`Cancel`}
                 </Button>,
               ]
@@ -250,18 +307,33 @@ const PublishModal = ({
         <>
           <p style={{ marginBottom: '1rem' }}>
             <Trans>
-              This will create a publication and distribution for your repository,
-              making it available as an APT source.
+              This will create a publication and distribution for your
+              repository, making it available as an APT source.
             </Trans>
           </p>
           {needsSync && hasRemote && (
-            <Alert variant='info' isInline title={t`Sync required`} style={{ marginBottom: '1rem' }}>
-              <Trans>Repository has not been synced yet. It will be synced first.</Trans>
+            <Alert
+              variant='info'
+              isInline
+              title={t`Sync required`}
+              style={{ marginBottom: '1rem' }}
+            >
+              <Trans>
+                Repository has not been synced yet. It will be synced first.
+              </Trans>
             </Alert>
           )}
           {needsSync && !hasRemote && (
-            <Alert variant='warning' isInline title={t`No remote`} style={{ marginBottom: '1rem' }}>
-              <Trans>Repository has no remote attached. Please add a remote and sync first.</Trans>
+            <Alert
+              variant='warning'
+              isInline
+              title={t`No remote`}
+              style={{ marginBottom: '1rem' }}
+            >
+              <Trans>
+                Repository has no remote attached. Please add a remote and sync
+                first.
+              </Trans>
             </Alert>
           )}
         </>
@@ -277,14 +349,24 @@ const PublishModal = ({
       )}
 
       {state.step === 'error' && (
-        <Alert variant='danger' isInline title={t`Error`} style={{ marginBottom: '1rem' }}>
+        <Alert
+          variant='danger'
+          isInline
+          title={t`Error`}
+          style={{ marginBottom: '1rem' }}
+        >
           {state.error}
         </Alert>
       )}
 
       {state.step === 'done' && state.aptLine && (
         <>
-          <Alert variant='success' isInline title={t`Published successfully!`} style={{ marginBottom: '1rem' }}>
+          <Alert
+            variant='success'
+            isInline
+            title={t`Published successfully!`}
+            style={{ marginBottom: '1rem' }}
+          >
             <Trans>Your repository is now available as an APT source.</Trans>
           </Alert>
           <p style={{ marginBottom: '0.5rem' }}>
@@ -316,11 +398,13 @@ export const debianRepositoryPublishAction = Action({
         query={query}
       />
     ) : null,
-  onClick: (item, { setState }) =>
-    setState({ publishModalOpen: item }),
+  onClick: (item, { setState }) => setState({ publishModalOpen: item }),
   visible: (_item, { hasPermission }) => hasPermission('deb.change_repository'),
   disabled: (item) => {
-    if (item.last_sync_task && ['running', 'waiting'].includes(item.last_sync_task.state)) {
+    if (
+      item.last_sync_task &&
+      ['running', 'waiting'].includes(item.last_sync_task.state)
+    ) {
       return t`Sync task is already running.`;
     }
     return null;

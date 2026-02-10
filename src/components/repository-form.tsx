@@ -13,6 +13,8 @@ import {
   type AnsibleRepositoryType,
   DebianRemoteAPI,
   FileRemoteAPI,
+  SigningServiceAPI,
+  type SigningServiceType,
 } from '../api';
 import {
   FormFieldHelper,
@@ -133,6 +135,56 @@ export const RepositoryForm = ({
 
   useEffect(() => loadRemotes(), []);
 
+  const [allSigningServices, setAllSigningServices] = useState<
+    (SigningServiceType & { id: string })[] | null
+  >(null);
+  const [signingServices, setSigningServices] = useState<
+    (SigningServiceType & { id: string })[] | null
+  >(null);
+  const [signingServicesError, setSigningServicesError] = useState<
+    string | null
+  >(null);
+  const loadSigningServices = (filterText = '') => {
+    if (plugin !== 'debian') {
+      return;
+    }
+
+    setSigningServicesError(null);
+
+    const filter = (filterText || '').toLowerCase();
+    const applyFilter = (services) =>
+      filter
+        ? services.filter((s) => (s.name || '').toLowerCase().includes(filter))
+        : services;
+
+    if (allSigningServices) {
+      setSigningServices(applyFilter(allSigningServices));
+      return;
+    }
+
+    SigningServiceAPI.list({ page_size: 200, page: 1 })
+      .then(({ data }) => {
+        const services = (data?.results || []).map((s) => ({
+          ...s,
+          id: s.pulp_href,
+        }));
+        setAllSigningServices(services);
+        setSigningServices(applyFilter(services));
+      })
+      .catch((e) => {
+        const { status, statusText } = e?.response || {};
+        setAllSigningServices([]);
+        setSigningServices([]);
+        setSigningServicesError(errorMessage(status, statusText));
+      });
+  };
+
+  useEffect(() => {
+    if (plugin === 'debian') {
+      loadSigningServices('');
+    }
+  }, [plugin]);
+
   useEffect(() => {
     // create
     if (!repository || !repository.name) {
@@ -147,6 +199,13 @@ export const RepositoryForm = ({
 
   const selectedRemote = remotes?.find?.(
     ({ pulp_href }) => pulp_href === repository?.remote,
+  );
+
+  const selectedSigningService = allSigningServices?.find?.(
+    ({ pulp_href }) =>
+      pulp_href ===
+      (repository as unknown as { signing_service?: string | null })
+        ?.signing_service,
   );
 
   return (
@@ -262,6 +321,61 @@ export const RepositoryForm = ({
           </div>
         </>,
       )}
+
+      {plugin === 'debian' &&
+        formGroup(
+          'signing_service',
+          t`Signing service`,
+          t`Optional. If set, Pulp will sign published APT Release metadata and generate InRelease/Release.gpg. This must be a Debian APT signing service created with class "deb:AptReleaseSigningService".`,
+          <>
+            <div data-cy='signing_service'>
+              {signingServices ? (
+                <Typeahead
+                  loadResults={loadSigningServices}
+                  onClear={() =>
+                    updateRepository({
+                      ...repository,
+                      signing_service: null,
+                    })
+                  }
+                  onSelect={(_event, value) => {
+                    const selected = signingServices.find(
+                      ({ name }) => name === value,
+                    );
+                    updateRepository({
+                      ...repository,
+                      signing_service: selected?.pulp_href || null,
+                    });
+                  }}
+                  placeholderText={t`Select a signing service`}
+                  results={signingServices}
+                  selections={
+                    selectedSigningService
+                      ? [
+                          {
+                            name: selectedSigningService.name,
+                            id: selectedSigningService.pulp_href,
+                          },
+                        ]
+                      : []
+                  }
+                />
+              ) : null}
+              {signingServicesError ? (
+                <span
+                  style={{
+                    color: 'var(--pf-v5-global--danger-color--200)',
+                  }}
+                >
+                  {t`Failed to load signing services: ${signingServicesError}`}
+                </span>
+              ) : null}
+              {!signingServices && !signingServicesError ? (
+                <Spinner size='sm' />
+              ) : null}
+            </div>
+          </>,
+        )}
 
       {errorMessages['__nofield'] ? (
         <span

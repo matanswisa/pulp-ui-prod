@@ -10,6 +10,7 @@ const initialRemote: DebianRemoteType = {
   distributions: '',
   components: '',
   architectures: '',
+  gpgkey: '',
   ca_cert: '',
   client_cert: '',
   client_key: '',

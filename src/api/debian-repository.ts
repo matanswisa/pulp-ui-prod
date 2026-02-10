@@ -12,6 +12,7 @@ export class DebianRepositoryType {
   pulp_labels?: Record<string, string>;
   remote?: string;
   retain_repo_versions: number;
+  signing_service?: string | null;
 
   // gpgkey
   // last_synced_metadata_time

@@ -17,10 +17,10 @@ import {
   Switch,
   TextInput,
 } from '@patternfly/react-core';
-import { Spinner } from 'src/components';
 import DownloadIcon from '@patternfly/react-icons/dist/esm/icons/download-icon';
 import ExclamationTriangleIcon from '@patternfly/react-icons/dist/esm/icons/exclamation-triangle-icon';
 import { Component, type ReactNode } from 'react';
+import { Spinner } from 'src/components';
 import { type DebianRemoteType, type RemoteType } from '../api';
 import { AppContext, type IAppContextType } from '../app-context';
 import {
@@ -32,10 +32,12 @@ import {
 } from '../components';
 import {
   type ErrorMessagesType,
+  type GPGInfo,
   downloadString,
   getArchitectures,
   getComponents,
   getDistributions,
+  getGPGInfo,
   validateURLHelper,
 } from '../utilities';
 
@@ -62,20 +64,42 @@ interface HiddenFieldType {
   is_set: boolean;
 }
 
+const decodeBase64 = (value: string): string => {
+  try {
+    // gpg keys are ASCII; atob is enough here.
+    return typeof globalThis.atob === 'function'
+      ? globalThis.atob(value)
+      : value;
+  } catch (e) {
+    console.warn('Failed to decode base64 value:', e);
+    return value;
+  }
+};
+
+const extractGpgKey = (info: GPGInfo | null): string | null => {
+  if (!info?.gpg_key) {
+    return null;
+  }
+  return info.gpg_key_is_base64 ? decodeBase64(info.gpg_key) : info.gpg_key;
+};
+
 interface IState {
   filenames: {
     requirements_file: FormFilename;
     client_key: FormFilename;
     client_cert: FormFilename;
     ca_cert: FormFilename;
+    gpgkey: FormFilename;
   };
   repoMetadata: {
     distributions: string[];
     components: string[];
     architectures: string[];
+    gpgInfo: GPGInfo | null;
     isLoadingDistributions: boolean;
     isLoadingComponents: boolean;
     isLoadingArchitectures: boolean;
+    isLoadingGPGInfo: boolean;
   };
 }
 
@@ -90,7 +114,6 @@ function isHidden(name: string, hidden_fields: HiddenFieldType[]) {
 
 function isFieldSet(name: string, hidden_fields: HiddenFieldType[]) {
   const field = hidden_fields.find((el) => el.name === name);
-  console.log(hidden_fields);
   if (field) {
     return field.is_set;
   } else {
@@ -138,8 +161,7 @@ export class RemoteForm extends Component<IProps, IState> {
 
   constructor(props) {
     super(props);
-    console.log(props);
-    const { requirements_file, client_key, client_cert, ca_cert } =
+    const { requirements_file, client_key, client_cert, ca_cert, gpgkey } =
       props.remote || {};
 
     this.state = {
@@ -160,14 +182,20 @@ export class RemoteForm extends Component<IProps, IState> {
           name: ca_cert ? 'ca_cert' : '',
           original: !!ca_cert,
         },
+        gpgkey: {
+          name: gpgkey ? 'gpgkey.asc' : '',
+          original: !!gpgkey,
+        },
       },
       repoMetadata: {
         distributions: [],
         components: [],
         architectures: [],
+        gpgInfo: null,
         isLoadingDistributions: false,
         isLoadingComponents: false,
         isLoadingArchitectures: false,
+        isLoadingGPGInfo: false,
       },
     };
 
@@ -225,40 +253,65 @@ export class RemoteForm extends Component<IProps, IState> {
   };
 
   private handleDistributionChange = async (distribution: string) => {
-    console.log('distributions', distribution);
     this.updateRemote(distribution, 'distributions');
 
     if (!distribution || !this.props.remote.url) {
       return;
     }
 
-    // Clear dependent data
+    // Clear dependent data and start loading
     this.setState({
       repoMetadata: {
         ...this.state.repoMetadata,
         isLoadingComponents: true,
+        isLoadingGPGInfo: true,
       },
     });
 
+    // Fetch components and GPG info in parallel
     try {
-      const components = await getComponents(
-        this.props.remote.url,
-        distribution,
-      );
+      const [components, gpgInfo] = await Promise.all([
+        getComponents(this.props.remote.url, distribution),
+        getGPGInfo(this.props.remote.url, distribution).catch(() => null),
+      ]);
+
       this.setState({
         repoMetadata: {
           ...this.state.repoMetadata,
           components,
+          gpgInfo,
           isLoadingComponents: false,
+          isLoadingGPGInfo: false,
         },
       });
+
+      // If the mirror endpoint returns the actual key, apply it to the remote
+      // automatically so sync can verify Release/InRelease signatures.
+      const key = extractGpgKey(gpgInfo);
+      const remote = this.props.remote as DebianRemoteType;
+      if (key && !remote.gpgkey) {
+        this.updateRemote(key, 'gpgkey');
+        this.setState((prev) => ({
+          filenames: {
+            ...prev.filenames,
+            gpgkey: {
+              name: gpgInfo?.gpg_key_id
+                ? `${gpgInfo.gpg_key_id}.asc`
+                : 'gpgkey.asc',
+              original: false,
+            },
+          },
+        }));
+      }
     } catch (error) {
       console.error('Failed to fetch components:', error);
       this.setState({
         repoMetadata: {
           ...this.state.repoMetadata,
           components: [],
+          gpgInfo: null,
           isLoadingComponents: false,
+          isLoadingGPGInfo: false,
         },
       });
     }
@@ -637,6 +690,100 @@ export class RemoteForm extends Component<IProps, IState> {
             {errorMessages['architectures']}
           </FormFieldHelper>
         </FormGroup>
+
+        {this.props.plugin === 'debian' && (
+          <FormGroup
+            fieldId={'gpgkey'}
+            label={t`GPG Key`}
+            labelIcon={
+              <HelpButton
+                content={t`A GPG public key used to verify the Release file signature. Required for secure syncing.`}
+              />
+            }
+          >
+            {this.state.repoMetadata.isLoadingGPGInfo ? (
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                <Spinner size='md' />
+                <span
+                  style={{ marginLeft: '8px' }}
+                >{t`Checking GPG signature...`}</span>
+              </div>
+            ) : this.state.repoMetadata.gpgInfo ? (
+              <>
+                {this.state.repoMetadata.gpgInfo.is_signed ? (
+                  <Alert
+                    isInline
+                    variant='info'
+                    title={t`Repository is GPG signed`}
+                    style={{ marginBottom: '0.5rem' }}
+                  >
+                    {this.state.repoMetadata.gpgInfo.has_inrelease &&
+                      t`InRelease file found. `}
+                    {this.state.repoMetadata.gpgInfo.has_release_gpg &&
+                      t`Release.gpg file found. `}
+                    {this.state.repoMetadata.gpgInfo.gpg_key_id && (
+                      <span>{t`Key ID: ${this.state.repoMetadata.gpgInfo.gpg_key_id}`}</span>
+                    )}
+                    {extractGpgKey(this.state.repoMetadata.gpgInfo) ? (
+                      <div>{t`Public key was fetched and will be saved on this remote when you click Save.`}</div>
+                    ) : this.state.repoMetadata.gpgInfo.gpg_key_url ? (
+                      <div>
+                        {t`Key detected but public key was not fetched automatically. `}
+                        <ExternalLink
+                          href={this.state.repoMetadata.gpgInfo.gpg_key_url}
+                        >
+                          {t`Open key URL`}
+                        </ExternalLink>
+                      </div>
+                    ) : null}
+                  </Alert>
+                ) : (
+                  <Alert
+                    isInline
+                    variant='warning'
+                    title={t`Repository does not appear to be signed`}
+                    style={{ marginBottom: '0.5rem' }}
+                  >
+                    {t`No Release.gpg or InRelease file found. Syncing without GPG verification.`}
+                  </Alert>
+                )}
+              </>
+            ) : null}
+            <Flex>
+              <FlexItem grow={{ default: 'grow' }}>
+                <FileUpload
+                  validated={'gpgkey' in errorMessages ? 'error' : 'default'}
+                  id='gpgkey'
+                  type='text'
+                  filename={filename('gpgkey')}
+                  value={(remote as DebianRemoteType).gpgkey || ''}
+                  hideDefaultPreview
+                  onFileInputChange={fileOnChange('gpgkey')}
+                />
+              </FlexItem>
+              <FlexItem>
+                <Button
+                  isDisabled={!(remote as DebianRemoteType).gpgkey}
+                  onClick={() =>
+                    downloadString(
+                      (remote as DebianRemoteType).gpgkey,
+                      filenames.gpgkey.name || 'gpgkey.asc',
+                    )
+                  }
+                  variant='plain'
+                  aria-label={t`Download GPG key file`}
+                >
+                  <DownloadIcon />
+                </Button>
+              </FlexItem>
+            </Flex>
+            <FormFieldHelper
+              variant={'gpgkey' in errorMessages ? 'error' : 'default'}
+            >
+              {errorMessages['gpgkey']}
+            </FormFieldHelper>
+          </FormGroup>
+        )}
 
         {!disabledFields.includes('signed_only') && collection_signing ? (
           <FormGroup

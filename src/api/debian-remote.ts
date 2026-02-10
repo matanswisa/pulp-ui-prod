@@ -59,6 +59,7 @@ export interface DebianRemoteType {
   distributions: string;
   components: string;
   architectures: string;
+  gpgkey?: string;
 
   hidden_fields: {
     is_set: boolean;
@@ -106,9 +107,6 @@ export const DebianRemoteAPI = {
   //   return base.http.post(`remotes/deb/apt/`, data)
   // },
   create: (data) => {
-    console.log(data);
-    data['url']
-
     function normalizeUbuntuRepoUrl(url: string): string {
       return url.replace(/\/dists\/?$/, '');
     }
@@ -116,9 +114,8 @@ export const DebianRemoteAPI = {
     data['url'] = normalizeUbuntuRepoUrl(data['url']);
 
     return base.http.post(`remotes/deb/apt/`, data);
-
   },
-  
+
   delete: (id) => base.http.delete(`remotes/deb/apt/${id}/`),
 
   get: (id) => base.http.get(`remotes/deb/apt/${id}/`),
