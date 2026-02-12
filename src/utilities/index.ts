@@ -8,6 +8,7 @@ export {
   type GPGInfo,
 } from './debian-repo-utils';
 export { canSignEE, canSignNamespace } from './can-sign';
+export { copyToClipboard } from './clipboard';
 export { convertContentSummaryCounts } from './content-summary';
 export { DeleteCollectionUtils } from './delete-collection';
 export { downloadString } from './download-data';

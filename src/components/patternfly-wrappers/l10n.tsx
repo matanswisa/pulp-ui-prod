@@ -32,6 +32,7 @@ import {
   type SearchInputProps,
   type SpinnerProps,
 } from '@patternfly/react-core';
+import { copyToClipboard } from 'src/utilities';
 
 const count = '${remaining}'; // pf templating
 
@@ -70,12 +71,21 @@ export const ChipGroup = (props: Omit<ChipGroupProps, 'ref'>) => (
   />
 );
 
-export const ClipboardCopy = (props: Omit<ClipboardCopyProps, 'ref'>) => (
+export const ClipboardCopy = ({
+  onCopy,
+  ...props
+}: Omit<ClipboardCopyProps, 'ref'>) => (
   <PFCopy
     hoverTip={t`Copy to clipboard`}
     clickTip={t`Successfully copied to clipboard!`}
     textAriaLabel={t`Copyable input`}
     toggleAriaLabel={t`Show content`}
+    onCopy={
+      onCopy ||
+      ((_event, text) => {
+        void copyToClipboard(String(text ?? ''));
+      })
+    }
     {...props}
   />
 );

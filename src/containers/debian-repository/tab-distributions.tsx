@@ -45,11 +45,14 @@ export const DistributionsTab = ({
   // Get distribution and component from the remote (if available)
   const remoteDistribution = repository.remote?.distributions || '<distribution>';
   const remoteComponent = repository.remote?.components || '<component>';
+  const aptTrustOption = repository.signing_service
+    ? '[signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg]'
+    : '[trusted=yes]';
 
   const cliConfig = (base_path) =>
     [
       '# Add to /etc/apt/sources.list.d/pulp.list',
-      `deb [trusted=yes] ${getRepoURL(base_path)} ${remoteDistribution} ${remoteComponent}`,
+      `deb ${aptTrustOption} ${getRepoURL(base_path)} ${remoteDistribution} ${remoteComponent}`,
     ].join('\n');
 
   const renderTableRow = (

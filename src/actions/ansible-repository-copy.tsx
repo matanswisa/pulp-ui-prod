@@ -1,6 +1,6 @@
 import { msg, t } from '@lingui/core/macro';
 import { AnsibleDistributionAPI } from 'src/api';
-import { getDistroURL, repositoryDistro } from 'src/utilities';
+import { copyToClipboard, getDistroURL, repositoryDistro } from 'src/utilities';
 import { Action } from './action';
 
 export const ansibleRepositoryCopyAction = Action({
@@ -42,13 +42,22 @@ export const ansibleRepositoryCopyAction = Action({
       'token=<put your token here>',
     ].join('\n');
 
-    navigator.clipboard.writeText(cliConfig);
-    addAlert({
-      description: <pre>{cliConfig}</pre>,
-      id: 'copy-cli-config',
-      title: t`Successfully copied to clipboard`,
-      variant: 'success',
-    });
+    const copied = await copyToClipboard(cliConfig);
+    addAlert(
+      copied
+        ? {
+            description: <pre>{cliConfig}</pre>,
+            id: 'copy-cli-config',
+            title: t`Successfully copied to clipboard`,
+            variant: 'success',
+          }
+        : {
+            description: <pre>{cliConfig}</pre>,
+            id: 'copy-cli-config',
+            title: t`Failed to copy to clipboard`,
+            variant: 'danger',
+          },
+    );
   },
   disabled: (item) => {
     // disabled check only available on detail screen
