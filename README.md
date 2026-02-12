@@ -94,8 +94,39 @@ The Distributions tab shows auto-generated APT source lines with:
 Example output:
 ```
 # Add to /etc/apt/sources.list.d/pulp.list
-deb [trusted=yes] http://localhost:8002/pulp/content/jammy-repo/ jammy main
+deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://localhost:8002/pulp/content/jammy-repo/ jammy main
 ```
+
+### Client Bootstrap Script (No Manual Edits)
+
+For Ubuntu/Debian clients that should consume your Pulp repo, this project includes:
+
+- `static/scripts/pulp-apt-bootstrap.sh`
+
+The script automates:
+
+1. Installing/updating the keyring file
+2. Writing `/etc/apt/sources.list.d/pulp.list`
+3. Running `apt-get update`
+
+The script must run as root (`sudo`).
+
+You can run it directly from the UI host:
+
+```sh
+curl -fsSL http://172.16.111.202:8002/scripts/pulp-apt-bootstrap.sh | sudo bash -s -- \
+  --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/yehuda-test-bionic-security-multiverser/ bionic-security multiverse" \
+  --signing-service-url "http://172.16.111.202:8002/pulp/api/v3/signing-services/<signing-service-id>/" \
+  --api-user "<pulp-user>" \
+  --api-password "<pulp-password>" \
+  --fingerprint "<expected-fingerprint>"
+```
+
+Notes:
+
+- `--fingerprint` is strongly recommended for safety.
+- If the keyring already exists, you can skip key download args and only pass `--deb-line`.
+- For non-authenticated key hosting, use `--public-key-url` or `--public-key-file` instead of `--signing-service-url`.
 
 ### Improved Sync Status
 

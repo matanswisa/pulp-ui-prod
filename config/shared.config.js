@@ -147,6 +147,11 @@ module.exports = (inputConfigs) => {
             from: resolve(__dirname, '../pulp-ui-config.json'),
             to: 'pulp-ui-config.json',
           },
+          {
+            from: resolve(__dirname, '../static/scripts'),
+            to: 'scripts',
+            noErrorOnMissing: true,
+          },
         ],
       }),
     ].filter(Boolean),

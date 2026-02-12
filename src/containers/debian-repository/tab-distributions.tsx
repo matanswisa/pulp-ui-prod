@@ -48,12 +48,40 @@ export const DistributionsTab = ({
   const aptTrustOption = repository.signing_service
     ? '[signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg]'
     : '[trusted=yes]';
+  const bootstrapScriptURL = `${window.location.origin}/scripts/pulp-apt-bootstrap.sh`;
+  const signingServiceURL = repository.signing_service
+    ? repository.signing_service.startsWith('/')
+      ? `${window.location.origin}${repository.signing_service}`
+      : repository.signing_service
+    : null;
+
+  const debLine = (base_path) =>
+    `deb ${aptTrustOption} ${getRepoURL(base_path)} ${remoteDistribution} ${remoteComponent}`;
 
   const cliConfig = (base_path) =>
     [
       '# Add to /etc/apt/sources.list.d/pulp.list',
-      `deb ${aptTrustOption} ${getRepoURL(base_path)} ${remoteDistribution} ${remoteComponent}`,
+      debLine(base_path),
     ].join('\n');
+
+  const bootstrapConfig = (base_path) => {
+    if (!signingServiceURL) {
+      return [
+        '# Bootstrap script requires a signing service.',
+        '# Configure repository signing service first.',
+      ].join('\n');
+    }
+
+    return [
+      '# One-command client setup (requires sudo)',
+      `curl -fsSL ${bootstrapScriptURL} | sudo bash -s -- \\`,
+      `  --deb-line "${debLine(base_path)}" \\`,
+      `  --signing-service-url "${signingServiceURL}" \\`,
+      `  --api-user "<pulp-user>" \\`,
+      `  --api-password "<pulp-password>" \\`,
+      '  --fingerprint "<expected-fingerprint>"',
+    ].join('\n');
+  };
 
   const renderTableRow = (
     item: Distribution,
@@ -73,6 +101,16 @@ export const DistributionsTab = ({
           <ClipboardCopy isCode isReadOnly variant={'expansion'} key={index}>
             {cliConfig(base_path)}
           </ClipboardCopy>
+          <div style={{ marginTop: '0.5rem' }}>
+            <a href={bootstrapScriptURL} download='pulp-apt-bootstrap.sh'>
+              Download bootstrap script
+            </a>
+          </div>
+          <div style={{ marginTop: '0.5rem' }}>
+            <ClipboardCopy isCode isReadOnly variant={'expansion'}>
+              {bootstrapConfig(base_path)}
+            </ClipboardCopy>
+          </div>
         </Td>
       </Tr>
     );
