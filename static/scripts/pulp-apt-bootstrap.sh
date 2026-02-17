@@ -11,9 +11,12 @@ This script must run with root privileges.
 
 Examples:
   sudo ./pulp-apt-bootstrap.sh \
-    --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/jammy-sign-test1/ jammy main" \
-    --public-key-url "http://172.16.111.202:8002/keys/pulp-repo-signing.asc" \
-    --fingerprint "F4AD0CE6E475B02DD29170EBF7222DCDDDF94AE9"
+    --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/jammy-sign-test1/ jammy main"
+
+The default behavior auto-downloads the public key from:
+  <repo-origin>/scripts/pulp-repo-signing.asc
+and (if present) auto-loads fingerprint from:
+  <repo-origin>/scripts/pulp-repo-signing.fingerprint
 
   sudo ./pulp-apt-bootstrap.sh \
     --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/jammy-sign-test1/ jammy main" \
@@ -32,6 +35,10 @@ Options:
   --fingerprint HEX            Optional but recommended key fingerprint validation.
   --keyring-path PATH          Override keyring path. Default: signed-by value in deb line.
   --list-path PATH             Source list file path. Default: /etc/apt/sources.list.d/pulp.list
+  --auto-key-url URL           Auto key URL when keyring is missing.
+                               Default: <repo-origin>/scripts/pulp-repo-signing.asc
+  --auto-fingerprint-url URL   Auto fingerprint URL (optional).
+                               Default: <repo-origin>/scripts/pulp-repo-signing.fingerprint
   --skip-apt-update            Skip 'apt-get update' at the end.
   -h, --help                   Show this help.
 EOF
@@ -81,6 +88,11 @@ extract_signed_by() {
   printf '%s\n' "$deb_line" | sed -nE 's#.*signed-by=([^] ,]+).*#\1#p'
 }
 
+extract_repo_url() {
+  local deb_line="$1"
+  printf '%s\n' "$deb_line" | awk '{for(i=1;i<=NF;i++){if($i ~ /^https?:\/\//){print $i; exit}}'
+}
+
 http_get() {
   local url="$1"
 
@@ -115,6 +127,8 @@ API_PASSWORD=""
 FINGERPRINT=""
 KEYRING_PATH=""
 LIST_PATH="/etc/apt/sources.list.d/pulp.list"
+AUTO_KEY_URL=""
+AUTO_FINGERPRINT_URL=""
 RUN_APT_UPDATE="1"
 
 while (($# > 0)); do
@@ -155,6 +169,14 @@ while (($# > 0)); do
       LIST_PATH="${2:-}"
       shift 2
       ;;
+    --auto-key-url)
+      AUTO_KEY_URL="${2:-}"
+      shift 2
+      ;;
+    --auto-fingerprint-url)
+      AUTO_FINGERPRINT_URL="${2:-}"
+      shift 2
+      ;;
     --skip-apt-update)
       RUN_APT_UPDATE="0"
       shift 1
@@ -190,6 +212,19 @@ fi
 
 if [[ -n "$SIGNED_BY_FROM_LINE" && "$SIGNED_BY_FROM_LINE" != "$KEYRING_PATH" ]]; then
   die "signed-by path in deb line ($SIGNED_BY_FROM_LINE) does not match --keyring-path ($KEYRING_PATH)."
+fi
+
+REPO_URL="$(extract_repo_url "$DEB_LINE")"
+[[ -n "$REPO_URL" ]] || die "Could not parse repository URL from deb line."
+REPO_ORIGIN="$(printf '%s\n' "$REPO_URL" | sed -nE 's#^(https?://[^/]+).*#\1#p')"
+[[ -n "$REPO_ORIGIN" ]] || die "Could not parse repository origin from URL: $REPO_URL"
+
+if [[ -z "$AUTO_KEY_URL" ]]; then
+  AUTO_KEY_URL="${REPO_ORIGIN}/scripts/pulp-repo-signing.asc"
+fi
+
+if [[ -z "$AUTO_FINGERPRINT_URL" ]]; then
+  AUTO_FINGERPRINT_URL="${REPO_ORIGIN}/scripts/pulp-repo-signing.fingerprint"
 fi
 
 if [[ -n "$PUBLIC_KEY_URL" && -n "$PUBLIC_KEY_FILE" ]]; then
@@ -269,7 +304,25 @@ fi
 
 install -d -m 0755 "$(dirname "$KEYRING_PATH")"
 
+if [[ "$KEY_SOURCE_SET" != "1" && ! -f "$KEYRING_PATH" ]]; then
+  info "No key source provided and keyring missing. Trying auto key URL: $AUTO_KEY_URL"
+  if http_get "$AUTO_KEY_URL" > "$KEY_ASC"; then
+    KEY_SOURCE_SET="1"
+  else
+    die "Could not download auto key from: $AUTO_KEY_URL. Provide --public-key-url or --signing-service-url."
+  fi
+fi
+
 if [[ "$KEY_SOURCE_SET" == "1" ]]; then
+  if [[ -z "$FINGERPRINT" ]]; then
+    AUTO_FPR_RAW="$(http_get "$AUTO_FINGERPRINT_URL" 2>/dev/null || true)"
+    AUTO_FPR_CLEAN="$(normalize_fingerprint "$AUTO_FPR_RAW")"
+    if [[ "$AUTO_FPR_CLEAN" =~ ^[0-9A-F]{40}$ ]]; then
+      FINGERPRINT="$AUTO_FPR_CLEAN"
+      info "Using fingerprint from: $AUTO_FINGERPRINT_URL"
+    fi
+  fi
+
   ACTUAL_FINGERPRINT="$(gpg --show-keys --with-colons "$KEY_ASC" | awk -F: '$1=="fpr"{print toupper($10); exit}')"
   [[ -n "$ACTUAL_FINGERPRINT" ]] || die "Could not read fingerprint from downloaded key."
 

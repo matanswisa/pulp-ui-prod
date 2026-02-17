@@ -115,18 +115,14 @@ You can run it directly from the UI host:
 
 ```sh
 curl -fsSL http://172.16.111.202:8002/scripts/pulp-apt-bootstrap.sh | sudo bash -s -- \
-  --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/yehuda-test-bionic-security-multiverser/ bionic-security multiverse" \
-  --signing-service-url "http://172.16.111.202:8002/pulp/api/v3/signing-services/<signing-service-id>/" \
-  --api-user "<pulp-user>" \
-  --api-password "<pulp-password>" \
-  --fingerprint "<expected-fingerprint>"
+  --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/yehuda-test-bionic-security-multiverser/ bionic-security multiverse"
 ```
 
 Notes:
 
-- `--fingerprint` is strongly recommended for safety.
-- If the keyring already exists, you can skip key download args and only pass `--deb-line`.
-- For non-authenticated key hosting, use `--public-key-url` or `--public-key-file` instead of `--signing-service-url`.
+- Script auto-downloads key from `<repo-origin>/scripts/pulp-repo-signing.asc`.
+- If available, it also auto-loads fingerprint from `<repo-origin>/scripts/pulp-repo-signing.fingerprint`.
+- For advanced cases, you can still use `--public-key-url`, `--public-key-file`, or `--signing-service-url`.
 
 ### Improved Sync Status
 

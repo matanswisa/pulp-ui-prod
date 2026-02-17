@@ -74,12 +74,9 @@ export const DistributionsTab = ({
 
     return [
       '# One-command client setup (requires sudo)',
+      '# Key is auto-fetched from: <repo-origin>/scripts/pulp-repo-signing.asc',
       `curl -fsSL ${bootstrapScriptURL} | sudo bash -s -- \\`,
-      `  --deb-line "${debLine(base_path)}" \\`,
-      `  --signing-service-url "${signingServiceURL}" \\`,
-      `  --api-user "<pulp-user>" \\`,
-      `  --api-password "<pulp-password>" \\`,
-      '  --fingerprint "<expected-fingerprint>"',
+      `  --deb-line "${debLine(base_path)}"`,
     ].join('\n');
   };
 
