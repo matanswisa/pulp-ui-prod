@@ -49,6 +49,8 @@ export const DistributionsTab = ({
     ? '[signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg]'
     : '[trusted=yes]';
   const bootstrapScriptURL = `${window.location.origin}/scripts/pulp-apt-bootstrap.sh`;
+  const autoKeyURL = `${window.location.origin}/scripts/pulp-repo-signing.asc`;
+  const autoFingerprintURL = `${window.location.origin}/scripts/pulp-repo-signing.fingerprint`;
   const signingServiceURL = repository.signing_service
     ? repository.signing_service.startsWith('/')
       ? `${window.location.origin}${repository.signing_service}`
@@ -74,7 +76,10 @@ export const DistributionsTab = ({
 
     return [
       '# One-command client setup (requires sudo)',
-      '# Key is auto-fetched from: <repo-origin>/scripts/pulp-repo-signing.asc',
+      '# This command streams script to bash (no chmod required).',
+      '# If you downloaded file manually: chmod +x ./pulp-apt-bootstrap.sh',
+      `# Key is auto-fetched from: ${autoKeyURL}`,
+      `# Fingerprint source: ${autoFingerprintURL}`,
       `curl -fsSL ${bootstrapScriptURL} | sudo bash -s -- \\`,
       `  --deb-line "${debLine(base_path)}"`,
     ].join('\n');

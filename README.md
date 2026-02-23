@@ -114,7 +114,17 @@ The script must run as root (`sudo`).
 You can run it directly from the UI host:
 
 ```sh
+# Streamed execution (no chmod needed)
 curl -fsSL http://172.16.111.202:8002/scripts/pulp-apt-bootstrap.sh | sudo bash -s -- \
+  --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/yehuda-test-bionic-security-multiverser/ bionic-security multiverse"
+```
+
+If you download the file first, `chmod` is required:
+
+```sh
+wget -O pulp-apt-bootstrap.sh http://172.16.111.202:8002/scripts/pulp-apt-bootstrap.sh
+chmod +x ./pulp-apt-bootstrap.sh
+sudo ./pulp-apt-bootstrap.sh \
   --deb-line "deb [signed-by=/etc/apt/keyrings/pulp-repo-signing.gpg] http://172.16.111.202:8002/pulp/content/yehuda-test-bionic-security-multiverser/ bionic-security multiverse"
 ```
 
