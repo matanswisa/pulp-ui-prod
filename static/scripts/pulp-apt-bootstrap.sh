@@ -93,6 +93,14 @@ extract_repo_url() {
   printf '%s\n' "$deb_line" | awk '{for(i=1;i<=NF;i++){if($i ~ /^https?:\/\//){print $i; exit}}}'
 }
 
+keyring_has_fingerprint() {
+  local keyring="$1"
+  local fingerprint="$2"
+  gpg --show-keys --with-colons "$keyring" 2>/dev/null \
+    | awk -F: '$1=="fpr"{print toupper($10)}' \
+    | grep -Fxq "$fingerprint"
+}
+
 http_get() {
   local url="$1"
 
@@ -304,30 +312,51 @@ fi
 
 install -d -m 0755 "$(dirname "$KEYRING_PATH")"
 
-if [[ "$KEY_SOURCE_SET" != "1" && ! -f "$KEYRING_PATH" ]]; then
-  info "No key source provided and keyring missing. Trying auto key URL: $AUTO_KEY_URL"
-  if http_get "$AUTO_KEY_URL" > "$KEY_ASC"; then
-    KEY_SOURCE_SET="1"
+if [[ -z "$FINGERPRINT" ]]; then
+  AUTO_FPR_RAW="$(http_get "$AUTO_FINGERPRINT_URL" 2>/dev/null || true)"
+  AUTO_FPR_CLEAN="$(normalize_fingerprint "$AUTO_FPR_RAW")"
+  if [[ "$AUTO_FPR_CLEAN" =~ ^[0-9A-F]{40}$ ]]; then
+    FINGERPRINT="$AUTO_FPR_CLEAN"
+    info "Using fingerprint from: $AUTO_FINGERPRINT_URL"
+  fi
+fi
+
+EXPECTED_FINGERPRINT=""
+if [[ -n "$FINGERPRINT" ]]; then
+  EXPECTED_FINGERPRINT="$(normalize_fingerprint "$FINGERPRINT")"
+fi
+
+if [[ "$KEY_SOURCE_SET" != "1" ]]; then
+  if [[ -f "$KEYRING_PATH" ]]; then
+    if [[ -n "$EXPECTED_FINGERPRINT" ]]; then
+      if keyring_has_fingerprint "$KEYRING_PATH" "$EXPECTED_FINGERPRINT"; then
+        info "Using existing keyring: $KEYRING_PATH"
+      else
+        info "Existing keyring does not contain expected fingerprint $EXPECTED_FINGERPRINT. Refreshing from auto key URL..."
+        if http_get "$AUTO_KEY_URL" > "$KEY_ASC"; then
+          KEY_SOURCE_SET="1"
+        else
+          die "Could not download auto key from: $AUTO_KEY_URL. Provide --public-key-url or --signing-service-url."
+        fi
+      fi
+    else
+      info "Using existing keyring: $KEYRING_PATH"
+    fi
   else
-    die "Could not download auto key from: $AUTO_KEY_URL. Provide --public-key-url or --signing-service-url."
+    info "No key source provided and keyring missing. Trying auto key URL: $AUTO_KEY_URL"
+    if http_get "$AUTO_KEY_URL" > "$KEY_ASC"; then
+      KEY_SOURCE_SET="1"
+    else
+      die "Could not download auto key from: $AUTO_KEY_URL. Provide --public-key-url or --signing-service-url."
+    fi
   fi
 fi
 
 if [[ "$KEY_SOURCE_SET" == "1" ]]; then
-  if [[ -z "$FINGERPRINT" ]]; then
-    AUTO_FPR_RAW="$(http_get "$AUTO_FINGERPRINT_URL" 2>/dev/null || true)"
-    AUTO_FPR_CLEAN="$(normalize_fingerprint "$AUTO_FPR_RAW")"
-    if [[ "$AUTO_FPR_CLEAN" =~ ^[0-9A-F]{40}$ ]]; then
-      FINGERPRINT="$AUTO_FPR_CLEAN"
-      info "Using fingerprint from: $AUTO_FINGERPRINT_URL"
-    fi
-  fi
-
   ACTUAL_FINGERPRINT="$(gpg --show-keys --with-colons "$KEY_ASC" | awk -F: '$1=="fpr"{print toupper($10); exit}')"
   [[ -n "$ACTUAL_FINGERPRINT" ]] || die "Could not read fingerprint from downloaded key."
 
-  if [[ -n "$FINGERPRINT" ]]; then
-    EXPECTED_FINGERPRINT="$(normalize_fingerprint "$FINGERPRINT")"
+  if [[ -n "$EXPECTED_FINGERPRINT" ]]; then
     if [[ "$ACTUAL_FINGERPRINT" != "$EXPECTED_FINGERPRINT" ]]; then
       die "Fingerprint mismatch. expected=$EXPECTED_FINGERPRINT actual=$ACTUAL_FINGERPRINT"
     fi
@@ -338,9 +367,6 @@ if [[ "$KEY_SOURCE_SET" == "1" ]]; then
   info "Installing keyring: $KEYRING_PATH"
   gpg --dearmor --yes --output "$KEYRING_PATH" "$KEY_ASC"
   chmod 0644 "$KEYRING_PATH"
-else
-  [[ -f "$KEYRING_PATH" ]] || die "No key source provided and keyring does not exist: $KEYRING_PATH"
-  info "Using existing keyring: $KEYRING_PATH"
 fi
 
 install -d -m 0755 "$(dirname "$LIST_PATH")"
