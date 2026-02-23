@@ -90,7 +90,7 @@ extract_signed_by() {
 
 extract_repo_url() {
   local deb_line="$1"
-  printf '%s\n' "$deb_line" | awk '{for(i=1;i<=NF;i++){if($i ~ /^https?:\/\//){print $i; exit}}'
+  printf '%s\n' "$deb_line" | awk '{for(i=1;i<=NF;i++){if($i ~ /^https?:\/\//){print $i; exit}}}'
 }
 
 http_get() {
