@@ -63,6 +63,8 @@ export const DistributionsTab = ({
   const cliConfig = (base_path) =>
     [
       '# Add to /etc/apt/sources.list.d/pulp.list',
+      '# Manual APT source setup (bootstrap script not required here).',
+      '# If you downloaded script manually, run: chmod +x ./pulp-apt-bootstrap.sh',
       debLine(base_path),
     ].join('\n');
 
