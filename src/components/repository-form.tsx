@@ -13,6 +13,7 @@ import {
   type AnsibleRepositoryType,
   DebianRemoteAPI,
   FileRemoteAPI,
+  PythonRemoteAPI,
   SigningServiceAPI,
   type SigningServiceType,
 } from '../api';
@@ -35,7 +36,7 @@ interface IProps {
   errorMessages: ErrorMessagesType;
   onCancel: () => void;
   onSave: ({ createDistribution }) => void;
-  plugin: 'ansible' | 'file' | 'rpm' | 'debian';
+  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python';
   repository: AnsibleRepositoryType;
   updateRepository: (r) => void;
 }
@@ -121,7 +122,11 @@ export const RepositoryForm = ({
         ? FileRemoteAPI.list({ ...(name ? { name__icontains: name } : {}) })
         : plugin === 'debian'
           ? DebianRemoteAPI.list({ ...(name ? { name__icontains: name } : {}) })
-          : Promise.reject(plugin)
+          : plugin === 'python'
+            ? PythonRemoteAPI.list({
+                ...(name ? { name__icontains: name } : {}),
+              })
+            : Promise.reject(plugin)
     )
       .then(({ data }) =>
         setRemotes(data.results.map((r) => ({ ...r, id: r.pulp_href }))),

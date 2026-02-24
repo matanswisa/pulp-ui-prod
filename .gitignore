@@ -12,7 +12,7 @@ node_modules/
 npm-debug.log*
 
 # Local backend volumes (docker/podman)
-settings/
-pulp_storage/
-pgsql/
-containers/
+/settings/
+/pulp_storage/
+/pgsql/
+/containers/

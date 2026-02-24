@@ -155,4 +155,23 @@ export const Paths = {
       list: '/debian/repositories',
     },
   },
+  python: {
+    root: '/python',
+    remote: {
+      legacy: '/python-pypi/remotes',
+      legacy_form: '/python-pypi/remotes/form',
+      legacy_form_alt: '/python/remotes/form',
+      detail: '/python/remotes/detail/:name',
+      edit: '/python/remotes/edit/:name',
+      list: '/python/remotes',
+    },
+    repository: {
+      legacy: '/python-pypi/repositories',
+      legacy_form: '/python-pypi/repositories/form',
+      legacy_form_alt: '/python/repositories/form',
+      detail: '/python/repositories/detail/:name',
+      edit: '/python/repositories/edit/:name',
+      list: '/python/repositories',
+    },
+  },
 };

@@ -36,6 +36,13 @@ export class RemoteType {
   distributions?: string;
   components?: string;
   architectures?: string;
+  excludes?: string[] | string;
+  exclude_platforms?: string[] | string;
+  includes?: string[] | string;
+  keep_latest_packages?: number | string;
+  package_types?: string[] | string;
+  prereleases?: boolean;
+  provenance?: boolean;
 
   hidden_fields: { name: string; is_set: boolean }[];
 

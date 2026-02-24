@@ -13,6 +13,13 @@ export {
   type DebianRepositoryType,
 } from './debian-repository';
 export { DebianPublicationAPI } from './debian-publication';
+export { PythonDistributionAPI } from './python-distribution';
+export { PythonRemoteAPI, type PythonRemoteType } from './python-remote';
+export {
+  PythonRepositoryAPI,
+  type PythonRepositoryType,
+} from './python-repository';
+export { PythonPublicationAPI } from './python-publication';
 export { CertificateUploadAPI } from './certificate-upload';
 export { CollectionAPI } from './collection';
 export { CollectionVersionAPI } from './collection-version';

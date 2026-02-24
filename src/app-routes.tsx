@@ -51,6 +51,12 @@ import {
   NamespaceDetail,
   Partners,
   PulpStatus,
+  PythonRemoteDetail,
+  PythonRemoteEdit,
+  PythonRemoteList,
+  PythonRepositoryDetail,
+  PythonRepositoryEdit,
+  PythonRepositoryList,
   RPMPackageList,
   RoleCreate,
   RoleList,
@@ -195,6 +201,66 @@ const routes: IRouteConfig[] = [
   {
     component: DebianRepositoryList,
     path: Paths.debian.repository.list,
+  },
+  {
+    component: PythonRemoteDetail,
+    path: Paths.python.remote.detail,
+  },
+  {
+    component: PythonRemoteEdit,
+    path: Paths.python.remote.edit,
+  },
+  {
+    component: PythonRemoteList,
+    path: Paths.python.remote.list,
+  },
+  {
+    component: PythonRepositoryDetail,
+    path: Paths.python.repository.detail,
+  },
+  {
+    component: PythonRepositoryEdit,
+    path: Paths.python.repository.edit,
+  },
+  {
+    component: PythonRepositoryList,
+    path: Paths.python.repository.list,
+  },
+  {
+    component: () => (
+      <Navigate to={formatPath(Paths.python.repository.list)} replace />
+    ),
+    path: Paths.python.root,
+  },
+  {
+    component: () => <Navigate to={formatPath(Paths.python.remote.list)} replace />,
+    path: Paths.python.remote.legacy,
+  },
+  {
+    component: () => <Navigate to={formatPath(Paths.python.remote.list)} replace />,
+    path: Paths.python.remote.legacy_form,
+  },
+  {
+    component: () => <Navigate to={formatPath(Paths.python.remote.list)} replace />,
+    path: Paths.python.remote.legacy_form_alt,
+  },
+  {
+    component: () => (
+      <Navigate to={formatPath(Paths.python.repository.list)} replace />
+    ),
+    path: Paths.python.repository.legacy,
+  },
+  {
+    component: () => (
+      <Navigate to={formatPath(Paths.python.repository.list)} replace />
+    ),
+    path: Paths.python.repository.legacy_form,
+  },
+  {
+    component: () => (
+      <Navigate to={formatPath(Paths.python.repository.list)} replace />
+    ),
+    path: Paths.python.repository.legacy_form_alt,
   },
   {
     component: FileRemoteDetail,

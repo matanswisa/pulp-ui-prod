@@ -64,6 +64,18 @@ function standaloneMenu() {
       }),
     ]),
     menuSection(
+      'Pulp Python/PyPI',
+      { condition: and(loggedIn, hasPlugin('python')) },
+      [
+        menuItem(t`Repositories`, {
+          url: formatPath(Paths.python.repository.list),
+        }),
+        menuItem(t`Remotes`, {
+          url: formatPath(Paths.python.remote.list),
+        }),
+      ],
+    ),
+    menuSection(
       'Pulp Ansible',
       { condition: and(loggedIn, hasPlugin('ansible')) },
       [

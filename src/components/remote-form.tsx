@@ -45,7 +45,7 @@ interface IProps {
   allowEditName?: boolean;
   closeModal: () => void;
   errorMessages: ErrorMessagesType;
-  plugin: 'ansible' | 'container' | 'file' | 'debian';
+  plugin: 'ansible' | 'container' | 'file' | 'debian' | 'python';
   remote: RemoteType | DebianRemoteType;
   saveRemote: () => void;
   showMain?: boolean;
@@ -404,6 +404,7 @@ export class RemoteForm extends Component<IProps, IState> {
           'sync_dependencies',
         ]);
         break;
+      case 'python':
       case 'file':
         disabledFields = disabledFields.concat([
           'auth_url',
@@ -470,6 +471,7 @@ export class RemoteForm extends Component<IProps, IState> {
   ) {
     const { errorMessages, remote } = this.props;
     const { filenames } = this.state;
+    const pythonRemote = remote as RemoteType;
     const { collection_signing } = (this.context as IAppContextType)
       .featureFlags;
 
@@ -559,137 +561,296 @@ export class RemoteForm extends Component<IProps, IState> {
           />
         </FormGroup>
 
-        <FormGroup
-          fieldId={'distribution'}
-          label={t`Distribution`}
-          labelIcon={
-            <HelpButton
-              content={t`The distribution is the path from the repository root to the "Release" file you want to access.`}
-            />
-          }
-          isRequired={requiredFields.includes('distribution')}
-        >
-          {this.state.repoMetadata.isLoadingDistributions ? (
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size='md' />
-              <span
-                style={{ marginLeft: '8px' }}
-              >{t`Loading distributions...`}</span>
-            </div>
-          ) : (
-            <FormSelect
-              id='distribution'
-              value={remote.distributions || ''}
-              isDisabled={
-                !remote.url ||
-                this.state.repoMetadata.distributions.length === 0
+        {this.props.plugin === 'python' && (
+          <>
+            <FormGroup
+              fieldId={'includes'}
+              label={t`Includes`}
+              labelIcon={
+                <HelpButton
+                  content={t`Optional comma-separated package names to allow.`}
+                />
               }
-              onChange={(_event, value) => this.handleDistributionChange(value)}
             >
-              <FormSelectOption
-                value=''
-                label={t`Select a distribution`}
-                isDisabled
+              <TextInput
+                id='includes'
+                type='text'
+                value={
+                  Array.isArray(pythonRemote.includes)
+                    ? pythonRemote.includes.join(',')
+                    : pythonRemote.includes || ''
+                }
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'includes')
+                }
               />
-              {this.state.repoMetadata.distributions.map((dist) => (
-                <FormSelectOption key={dist} value={dist} label={dist} />
-              ))}
-            </FormSelect>
-          )}
-          <FormFieldHelper
-            variant={'distribution' in errorMessages ? 'error' : 'default'}
-          >
-            {errorMessages['distribution']}
-          </FormFieldHelper>
-        </FormGroup>
+              <FormFieldHelper>{errorMessages['includes']}</FormFieldHelper>
+            </FormGroup>
 
-        <FormGroup
-          fieldId={'component'}
-          label={t`Component`}
-          labelIcon={
-            <HelpButton
-              content={t`The component represents a group of packages.`}
-            />
-          }
-          isRequired={requiredFields.includes('component')}
-        >
-          {this.state.repoMetadata.isLoadingComponents ? (
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size='md' />
-              <span
-                style={{ marginLeft: '8px' }}
-              >{t`Loading components...`}</span>
-            </div>
-          ) : (
-            <FormSelect
-              id='component'
-              value={remote.components || ''}
-              isDisabled={
-                !remote.distributions ||
-                this.state.repoMetadata.components.length === 0
+            <FormGroup
+              fieldId={'excludes'}
+              label={t`Excludes`}
+              labelIcon={
+                <HelpButton
+                  content={t`Optional comma-separated package names to block.`}
+                />
               }
-              onChange={(_event, value) => this.handleComponentChange(value)}
             >
-              <FormSelectOption
-                value=''
-                label={t`Select a component`}
-                isDisabled
+              <TextInput
+                id='excludes'
+                type='text'
+                value={
+                  Array.isArray(pythonRemote.excludes)
+                    ? pythonRemote.excludes.join(',')
+                    : pythonRemote.excludes || ''
+                }
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'excludes')
+                }
               />
-              {this.state.repoMetadata.components.map((comp) => (
-                <FormSelectOption key={comp} value={comp} label={comp} />
-              ))}
-            </FormSelect>
-          )}
-          <FormFieldHelper
-            variant={'component' in errorMessages ? 'error' : 'default'}
-          >
-            {errorMessages['component']}
-          </FormFieldHelper>
-        </FormGroup>
+              <FormFieldHelper>{errorMessages['excludes']}</FormFieldHelper>
+            </FormGroup>
 
-        <FormGroup
-          fieldId={'architectures'}
-          label={t`Architectures`}
-          labelIcon={
-            <HelpButton content={t`The architecture of the packages.`} />
-          }
-          isRequired={requiredFields.includes('architectures')}
-        >
-          {this.state.repoMetadata.isLoadingArchitectures ? (
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Spinner size='md' />
-              <span
-                style={{ marginLeft: '8px' }}
-              >{t`Loading architectures...`}</span>
-            </div>
-          ) : (
-            <FormSelect
-              id='architectures'
-              value={remote.architectures || ''}
-              isDisabled={
-                !remote.components ||
-                this.state.repoMetadata.architectures.length === 0
-              }
-              onChange={(_event, value) =>
-                this.updateRemote(value, 'architectures')
+            <FormGroup
+              fieldId={'package_types'}
+              label={t`Package types`}
+              labelIcon={
+                <HelpButton
+                  content={t`Comma-separated values. Typical defaults: sdist, bdist_wheel.`}
+                />
               }
             >
-              <FormSelectOption
-                value=''
-                label={t`Select an architecture`}
-                isDisabled
+              <TextInput
+                id='package_types'
+                type='text'
+                value={
+                  Array.isArray(pythonRemote.package_types)
+                    ? pythonRemote.package_types.join(',')
+                    : pythonRemote.package_types || ''
+                }
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'package_types')
+                }
               />
-              {this.state.repoMetadata.architectures.map((arch) => (
-                <FormSelectOption key={arch} value={arch} label={arch} />
-              ))}
-            </FormSelect>
-          )}
-          <FormFieldHelper
-            variant={'architectures' in errorMessages ? 'error' : 'default'}
-          >
-            {errorMessages['architectures']}
-          </FormFieldHelper>
-        </FormGroup>
+              <FormFieldHelper>
+                {errorMessages['package_types']}
+              </FormFieldHelper>
+            </FormGroup>
+
+            <FormGroup
+              fieldId={'exclude_platforms'}
+              label={t`Exclude platforms`}
+              labelIcon={
+                <HelpButton
+                  content={t`Optional comma-separated platform tags to exclude.`}
+                />
+              }
+            >
+              <TextInput
+                id='exclude_platforms'
+                type='text'
+                value={
+                  Array.isArray(pythonRemote.exclude_platforms)
+                    ? pythonRemote.exclude_platforms.join(',')
+                    : pythonRemote.exclude_platforms || ''
+                }
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'exclude_platforms')
+                }
+              />
+              <FormFieldHelper>
+                {errorMessages['exclude_platforms']}
+              </FormFieldHelper>
+            </FormGroup>
+
+            <FormGroup fieldId={'prereleases'} label={t`Include pre-releases`}>
+              <Checkbox
+                id='prereleases'
+                isChecked={!!pythonRemote.prereleases}
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'prereleases')
+                }
+                label={t`Sync pre-release versions`}
+              />
+            </FormGroup>
+
+            <FormGroup
+              fieldId={'provenance'}
+              label={t`Collect provenance metadata`}
+            >
+              <Checkbox
+                id='provenance'
+                isChecked={!!pythonRemote.provenance}
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'provenance')
+                }
+                label={t`Enable provenance`}
+              />
+            </FormGroup>
+
+            <FormGroup
+              fieldId={'keep_latest_packages'}
+              label={t`Keep latest packages`}
+              labelIcon={
+                <HelpButton
+                  content={t`How many latest package versions to retain. 0 keeps all.`}
+                />
+              }
+            >
+              <TextInput
+                id='keep_latest_packages'
+                type='number'
+                value={pythonRemote.keep_latest_packages || ''}
+                onChange={(_event, value) =>
+                  this.updateRemote(value, 'keep_latest_packages')
+                }
+              />
+              <FormFieldHelper>
+                {errorMessages['keep_latest_packages']}
+              </FormFieldHelper>
+            </FormGroup>
+          </>
+        )}
+
+        {this.props.plugin === 'debian' && (
+          <>
+            <FormGroup
+              fieldId={'distribution'}
+              label={t`Distribution`}
+              labelIcon={
+                <HelpButton
+                  content={t`The distribution is the path from the repository root to the "Release" file you want to access.`}
+                />
+              }
+              isRequired={requiredFields.includes('distribution')}
+            >
+              {this.state.repoMetadata.isLoadingDistributions ? (
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <Spinner size='md' />
+                  <span
+                    style={{ marginLeft: '8px' }}
+                  >{t`Loading distributions...`}</span>
+                </div>
+              ) : (
+                <FormSelect
+                  id='distribution'
+                  value={remote.distributions || ''}
+                  isDisabled={
+                    !remote.url ||
+                    this.state.repoMetadata.distributions.length === 0
+                  }
+                  onChange={(_event, value) =>
+                    this.handleDistributionChange(value)
+                  }
+                >
+                  <FormSelectOption
+                    value=''
+                    label={t`Select a distribution`}
+                    isDisabled
+                  />
+                  {this.state.repoMetadata.distributions.map((dist) => (
+                    <FormSelectOption key={dist} value={dist} label={dist} />
+                  ))}
+                </FormSelect>
+              )}
+              <FormFieldHelper
+                variant={'distribution' in errorMessages ? 'error' : 'default'}
+              >
+                {errorMessages['distribution']}
+              </FormFieldHelper>
+            </FormGroup>
+
+            <FormGroup
+              fieldId={'component'}
+              label={t`Component`}
+              labelIcon={
+                <HelpButton
+                  content={t`The component represents a group of packages.`}
+                />
+              }
+              isRequired={requiredFields.includes('component')}
+            >
+              {this.state.repoMetadata.isLoadingComponents ? (
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <Spinner size='md' />
+                  <span
+                    style={{ marginLeft: '8px' }}
+                  >{t`Loading components...`}</span>
+                </div>
+              ) : (
+                <FormSelect
+                  id='component'
+                  value={remote.components || ''}
+                  isDisabled={
+                    !remote.distributions ||
+                    this.state.repoMetadata.components.length === 0
+                  }
+                  onChange={(_event, value) =>
+                    this.handleComponentChange(value)
+                  }
+                >
+                  <FormSelectOption
+                    value=''
+                    label={t`Select a component`}
+                    isDisabled
+                  />
+                  {this.state.repoMetadata.components.map((comp) => (
+                    <FormSelectOption key={comp} value={comp} label={comp} />
+                  ))}
+                </FormSelect>
+              )}
+              <FormFieldHelper
+                variant={'component' in errorMessages ? 'error' : 'default'}
+              >
+                {errorMessages['component']}
+              </FormFieldHelper>
+            </FormGroup>
+
+            <FormGroup
+              fieldId={'architectures'}
+              label={t`Architectures`}
+              labelIcon={
+                <HelpButton content={t`The architecture of the packages.`} />
+              }
+              isRequired={requiredFields.includes('architectures')}
+            >
+              {this.state.repoMetadata.isLoadingArchitectures ? (
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <Spinner size='md' />
+                  <span
+                    style={{ marginLeft: '8px' }}
+                  >{t`Loading architectures...`}</span>
+                </div>
+              ) : (
+                <FormSelect
+                  id='architectures'
+                  value={remote.architectures || ''}
+                  isDisabled={
+                    !remote.components ||
+                    this.state.repoMetadata.architectures.length === 0
+                  }
+                  onChange={(_event, value) =>
+                    this.updateRemote(value, 'architectures')
+                  }
+                >
+                  <FormSelectOption
+                    value=''
+                    label={t`Select an architecture`}
+                    isDisabled
+                  />
+                  {this.state.repoMetadata.architectures.map((arch) => (
+                    <FormSelectOption key={arch} value={arch} label={arch} />
+                  ))}
+                </FormSelect>
+              )}
+              <FormFieldHelper
+                variant={'architectures' in errorMessages ? 'error' : 'default'}
+              >
+                {errorMessages['architectures']}
+              </FormFieldHelper>
+            </FormGroup>
+          </>
+        )}
 
         {this.props.plugin === 'debian' && (
           <FormGroup
@@ -1425,7 +1586,11 @@ export class RemoteForm extends Component<IProps, IState> {
   private updateRemote(value, field) {
     const { remote } = this.props;
 
-    const numericFields = ['download_concurrency', 'rate_limit'];
+    const numericFields = [
+      'download_concurrency',
+      'keep_latest_packages',
+      'rate_limit',
+    ];
     if (numericFields.includes(field)) {
       value = Number.isInteger(value)
         ? value

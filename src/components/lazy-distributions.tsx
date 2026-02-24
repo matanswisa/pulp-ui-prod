@@ -11,7 +11,7 @@ export const LazyDistributions = ({
   repositoryHref,
 }: {
   emptyText?: string;
-  plugin: 'ansible' | 'file' | 'rpm' | 'debian';
+  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python';
   repositoryHref: string;
 }) => {
   const [distributions, setDistributions] = useState([]);
