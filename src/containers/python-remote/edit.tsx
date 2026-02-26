@@ -70,12 +70,9 @@ const toApiRemote = (remote: PythonRemoteType) => {
 
   csvFields.forEach((field) => {
     const values = splitCsv(data[field]);
-
-    if (values.length) {
-      data[field] = values;
-    } else {
-      delete data[field];
-    }
+    // Always send list fields explicitly so clearing an input persists
+    // (empty string in form -> [] in API payload).
+    data[field] = values;
   });
 
   return data;
