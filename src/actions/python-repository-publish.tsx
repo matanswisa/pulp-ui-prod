@@ -119,16 +119,43 @@ const PublishModal = ({
         const distId = parsePulpIDFromURL(existingDist.pulp_href);
         basePath = existingDist.base_path;
 
-        const updateResponse = await PythonDistributionAPI.update(distId, {
-          publication: publication.pulp_href,
-        });
+        // A distribution can reference exactly one of repository/publication/repository_version.
+        // If it was originally created with repository linkage, recreate it for publication linkage.
+        if (existingDist.repository || existingDist.repository_version) {
+          const deleteResponse = await PythonDistributionAPI.delete(distId);
+          if (deleteResponse.data.task) {
+            await waitForTaskUrl(deleteResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
+          }
 
-        if (updateResponse.data.task) {
-          await waitForTaskUrl(updateResponse.data.task, {
-            waitMs: 500,
-            multiplier: 1.2,
-            bailAfter: 20,
+          const createResponse = await PythonDistributionAPI.create({
+            name: item.name,
+            base_path: basePath,
+            publication: publication.pulp_href,
           });
+
+          if (createResponse.data.task) {
+            await waitForTaskUrl(createResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
+          }
+        } else {
+          const updateResponse = await PythonDistributionAPI.update(distId, {
+            publication: publication.pulp_href,
+          });
+
+          if (updateResponse.data.task) {
+            await waitForTaskUrl(updateResponse.data.task, {
+              waitMs: 500,
+              multiplier: 1.2,
+              bailAfter: 20,
+            });
+          }
         }
       } else {
         const distResponse = await PythonDistributionAPI.create({
