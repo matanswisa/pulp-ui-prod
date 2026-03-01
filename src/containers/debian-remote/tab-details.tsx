@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { type DebianRemoteType } from '../../api';
+import { buildDebianRemoteSourceURL } from '../../utilities';
 import {
   CopyURL,
   Details,
@@ -21,6 +22,10 @@ export const DetailsTab = ({ item }: TabProps) => (
       { label: t`Remote name`, value: item?.name },
       {
         label: t`URL`,
+        value: <CopyURL url={buildDebianRemoteSourceURL(item)} fallback />,
+      },
+      {
+        label: t`Base URL`,
         value: <CopyURL url={item?.url} fallback />,
       },
       {

@@ -7,6 +7,7 @@ export {
   type RepoTriplet,
   type GPGInfo,
 } from './debian-repo-utils';
+export { buildDebianRemoteSourceURL } from './debian-remote-url';
 export { canSignEE, canSignNamespace } from './can-sign';
 export { copyToClipboard } from './clipboard';
 export { convertContentSummaryCounts } from './content-summary';

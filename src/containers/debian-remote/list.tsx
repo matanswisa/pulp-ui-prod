@@ -8,7 +8,7 @@ import {
 import { DebianRemoteAPI, type DebianRemoteType } from '../../api';
 import { CopyURL, ListItemActions, ListPage } from '../../components';
 import { Paths, formatPath } from '../../paths';
-import { parsePulpIDFromURL } from '../../utilities';
+import { buildDebianRemoteSourceURL, parsePulpIDFromURL } from '../../utilities';
 
 const listItemActions = [
   // Delete
@@ -33,14 +33,12 @@ const DebianRemoteList = ListPage<DebianRemoteType>({
   noDataTitle: msg`No remotes yet`,
   query: ({ params }) => DebianRemoteAPI.list(params),
   renderTableRow(item: DebianRemoteType, index: number, actionContext) {
-    const { name, pulp_href, url, components } = item;
-    console.log(item);
+    const { name, pulp_href } = item;
     const id = parsePulpIDFromURL(pulp_href);
 
     const kebabItems = listItemActions.map((action) =>
       action.dropdownItem({ ...item, id }, actionContext),
     );
-    console.log(item);
     return (
       <Tr key={index}>
         <Td>
@@ -49,7 +47,7 @@ const DebianRemoteList = ListPage<DebianRemoteType>({
           </Link>
         </Td>
         <Td>
-          <CopyURL url={formatPath(url, { name: components }) + components} />
+          <CopyURL url={buildDebianRemoteSourceURL(item)} fallback />
         </Td>
         <ListItemActions kebabItems={kebabItems} />
       </Tr>
