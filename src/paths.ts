@@ -174,4 +174,17 @@ export const Paths = {
       list: '/python/repositories',
     },
   },
+  npm: {
+    root: '/npm',
+    remote: {
+      detail: '/npm/remotes/detail/:name',
+      edit: '/npm/remotes/edit/:name',
+      list: '/npm/remotes',
+    },
+    repository: {
+      detail: '/npm/repositories/detail/:name',
+      edit: '/npm/repositories/edit/:name',
+      list: '/npm/repositories',
+    },
+  },
 };

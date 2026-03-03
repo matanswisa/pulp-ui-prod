@@ -45,7 +45,7 @@ interface IProps {
   allowEditName?: boolean;
   closeModal: () => void;
   errorMessages: ErrorMessagesType;
-  plugin: 'ansible' | 'container' | 'file' | 'debian' | 'python';
+  plugin: 'ansible' | 'container' | 'file' | 'debian' | 'python' | 'npm';
   remote: RemoteType | DebianRemoteType;
   saveRemote: () => void;
   showMain?: boolean;
@@ -405,6 +405,7 @@ export class RemoteForm extends Component<IProps, IState> {
         ]);
         break;
       case 'python':
+      case 'npm':
       case 'file':
         disabledFields = disabledFields.concat([
           'auth_url',

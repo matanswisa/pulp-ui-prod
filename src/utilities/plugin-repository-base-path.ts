@@ -7,6 +7,9 @@ import {
   DebianRepositoryAPI,
   FileDistributionAPI,
   FileRepositoryAPI,
+  NpmDistributionAPI,
+  NpmRemoteAPI,
+  NpmRepositoryAPI,
   PythonDistributionAPI,
   PythonRemoteAPI,
   PythonRepositoryAPI,
@@ -32,6 +35,12 @@ export function plugin2api(plugin) {
         DistributionAPI: PythonDistributionAPI,
         RepositoryAPI: PythonRepositoryAPI,
         RemoteAPI: PythonRemoteAPI,
+      };
+    case 'npm':
+      return {
+        DistributionAPI: NpmDistributionAPI,
+        RepositoryAPI: NpmRepositoryAPI,
+        RemoteAPI: NpmRemoteAPI,
       };
     case 'ansible':
       return {

@@ -28,6 +28,13 @@ export { pythonRepositoryDeleteAction } from './python-repository-delete';
 export { pythonRepositoryEditAction } from './python-repository-edit';
 export { pythonRepositoryPublishAction } from './python-repository-publish';
 export { pythonRepositorySyncAction } from './python-repository-sync';
+export { npmRemoteCreateAction } from './npm-remote-create';
+export { npmRemoteDeleteAction } from './npm-remote-delete';
+export { npmRemoteEditAction } from './npm-remote-edit';
+export { npmRepositoryCreateAction } from './npm-repository-create';
+export { npmRepositoryDeleteAction } from './npm-repository-delete';
+export { npmRepositoryEditAction } from './npm-repository-edit';
+export { npmRepositorySyncAction } from './npm-repository-sync';
 // Debian addition
 export { debianRemoteCreateAction } from './debian-remote-create';
 export { debianRemoteDeleteAction } from './debian-remote-delete';

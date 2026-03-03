@@ -14,7 +14,7 @@ export const LazyRepositories = ({
 }: {
   content_href?: string;
   emptyText?: string;
-  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python';
+  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python' | 'npm';
   remote_href?: string;
 }) => {
   const [repositories, setRepositories] = useState([]);

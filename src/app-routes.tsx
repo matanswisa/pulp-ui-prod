@@ -49,6 +49,12 @@ import {
   MyImports,
   MyNamespaces,
   NamespaceDetail,
+  NpmRemoteDetail,
+  NpmRemoteEdit,
+  NpmRemoteList,
+  NpmRepositoryDetail,
+  NpmRepositoryEdit,
+  NpmRepositoryList,
   Partners,
   PulpStatus,
   PythonRemoteDetail,
@@ -261,6 +267,34 @@ const routes: IRouteConfig[] = [
       <Navigate to={formatPath(Paths.python.repository.list)} replace />
     ),
     path: Paths.python.repository.legacy_form_alt,
+  },
+  {
+    component: NpmRemoteDetail,
+    path: Paths.npm.remote.detail,
+  },
+  {
+    component: NpmRemoteEdit,
+    path: Paths.npm.remote.edit,
+  },
+  {
+    component: NpmRemoteList,
+    path: Paths.npm.remote.list,
+  },
+  {
+    component: NpmRepositoryDetail,
+    path: Paths.npm.repository.detail,
+  },
+  {
+    component: NpmRepositoryEdit,
+    path: Paths.npm.repository.edit,
+  },
+  {
+    component: NpmRepositoryList,
+    path: Paths.npm.repository.list,
+  },
+  {
+    component: () => <Navigate to={formatPath(Paths.npm.repository.list)} replace />,
+    path: Paths.npm.root,
   },
   {
     component: FileRemoteDetail,

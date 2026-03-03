@@ -75,6 +75,14 @@ function standaloneMenu() {
         }),
       ],
     ),
+    menuSection('Pulp NPM', { condition: and(loggedIn, hasPlugin('npm')) }, [
+      menuItem(t`Repositories`, {
+        url: formatPath(Paths.npm.repository.list),
+      }),
+      menuItem(t`Remotes`, {
+        url: formatPath(Paths.npm.remote.list),
+      }),
+    ]),
     menuSection(
       'Pulp Ansible',
       { condition: and(loggedIn, hasPlugin('ansible')) },

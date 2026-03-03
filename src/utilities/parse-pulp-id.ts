@@ -172,6 +172,11 @@ const URLToModelLabel = {
   'publications/python/pypi': 'python.pythonpublication',
   'remotes/python/python': 'python.pythonremote',
   'repositories/python/python': 'python.pythonrepository',
+  // npm
+  'content/npm/packages': 'npm.package',
+  'distributions/npm/npm': 'npm.npmdistribution',
+  'remotes/npm/npm': 'npm.npmremote',
+  'repositories/npm/npm': 'npm.npmrepository',
   // maven
   'content/maven/artifact': 'maven.mavenartifact',
   'remotes/maven/maven': 'maven.mavenremote',

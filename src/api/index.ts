@@ -20,6 +20,12 @@ export {
   type PythonRepositoryType,
 } from './python-repository';
 export { PythonPublicationAPI } from './python-publication';
+export { NpmDistributionAPI } from './npm-distribution';
+export { NpmRemoteAPI, type NpmRemoteType } from './npm-remote';
+export {
+  NpmRepositoryAPI,
+  type NpmRepositoryType,
+} from './npm-repository';
 export { CertificateUploadAPI } from './certificate-upload';
 export { CollectionAPI } from './collection';
 export { CollectionVersionAPI } from './collection-version';

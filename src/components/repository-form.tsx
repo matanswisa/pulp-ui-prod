@@ -13,6 +13,7 @@ import {
   type AnsibleRepositoryType,
   DebianRemoteAPI,
   FileRemoteAPI,
+  NpmRemoteAPI,
   PythonRemoteAPI,
   SigningServiceAPI,
   type SigningServiceType,
@@ -36,7 +37,7 @@ interface IProps {
   errorMessages: ErrorMessagesType;
   onCancel: () => void;
   onSave: ({ createDistribution }) => void;
-  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python';
+  plugin: 'ansible' | 'file' | 'rpm' | 'debian' | 'python' | 'npm';
   repository: AnsibleRepositoryType;
   updateRepository: (r) => void;
 }
@@ -126,6 +127,10 @@ export const RepositoryForm = ({
             ? PythonRemoteAPI.list({
                 ...(name ? { name__icontains: name } : {}),
               })
+            : plugin === 'npm'
+              ? NpmRemoteAPI.list({
+                  ...(name ? { name__icontains: name } : {}),
+                })
             : Promise.reject(plugin)
     )
       .then(({ data }) =>
