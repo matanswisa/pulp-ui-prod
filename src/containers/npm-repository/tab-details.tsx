@@ -9,6 +9,7 @@ interface TabProps {
   item: NpmRepositoryType & {
     distroBasePath?: string;
     remoteObj?: NpmRemoteType;
+    remoteObjs?: NpmRemoteType[];
   };
   actionContext: { addAlert: (alert) => void; state: { params } };
 }
@@ -35,7 +36,7 @@ export const DetailsTab = ({ item }: TabProps) => (
         value: <PulpLabels labels={item?.pulp_labels} />,
       },
       {
-        label: t`Remote`,
+        label: t`Default remote`,
         value: item?.remoteObj ? (
           <Link
             to={formatPath(Paths.npm.remote.detail, {
@@ -47,6 +48,28 @@ export const DetailsTab = ({ item }: TabProps) => (
         ) : (
           t`None`
         ),
+      },
+      {
+        label: t`Remotes`,
+        value:
+          item?.remoteObjs && item.remoteObjs.length ? (
+            <>
+              {item.remoteObjs.map((remoteObj, index) => (
+                <span key={remoteObj.pulp_href}>
+                  {index > 0 ? ', ' : null}
+                  <Link
+                    to={formatPath(Paths.npm.remote.detail, {
+                      name: remoteObj.name,
+                    })}
+                  >
+                    {remoteObj.name}
+                  </Link>
+                </span>
+              ))}
+            </>
+          ) : (
+            t`None`
+          ),
       },
     ]}
   />

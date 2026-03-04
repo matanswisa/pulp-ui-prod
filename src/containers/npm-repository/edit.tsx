@@ -6,7 +6,12 @@ import {
 } from 'src/api';
 import { Page, RepositoryForm } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
-import { parsePulpIDFromURL, taskAlert } from 'src/utilities';
+import {
+  getNpmRepositoryRemotes,
+  parsePulpIDFromURL,
+  setNpmRepositoryRemotes,
+  taskAlert,
+} from 'src/utilities';
 
 const initialRepository: NpmRepositoryType = {
   name: '',
@@ -14,6 +19,7 @@ const initialRepository: NpmRepositoryType = {
   retain_repo_versions: 1,
   pulp_labels: {},
   remote: null,
+  selected_remotes: [],
 };
 
 const NpmRepositoryEdit = Page<NpmRepositoryType>({
@@ -42,9 +48,13 @@ const NpmRepositoryEdit = Page<NpmRepositoryType>({
 
   render: (item, { navigate, queueAlert, state, setState }) => {
     if (!state.repositoryToEdit) {
-      const repositoryToEdit = {
+      const repositoryToEdit: NpmRepositoryType = {
         ...initialRepository,
         ...item,
+        selected_remotes: getNpmRepositoryRemotes({
+          remote: item?.remote,
+          pulp_labels: item?.pulp_labels,
+        }),
       };
       setState({ repositoryToEdit, errorMessages: {} });
     }
@@ -58,6 +68,20 @@ const NpmRepositoryEdit = Page<NpmRepositoryType>({
       const { repositoryToEdit } = state;
 
       const data = { ...repositoryToEdit };
+      const selectedRemotes = getNpmRepositoryRemotes({
+        remote: data?.remote,
+        pulp_labels: setNpmRepositoryRemotes(
+          data?.pulp_labels || {},
+          data?.selected_remotes || [],
+        ),
+      });
+
+      data.remote = data.remote || selectedRemotes[0] || null;
+      data.pulp_labels = setNpmRepositoryRemotes(
+        data.pulp_labels || {},
+        selectedRemotes,
+      );
+      delete data.selected_remotes;
 
       Object.keys(data).forEach((k) => {
         if (data[k] === '') {

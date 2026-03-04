@@ -11,6 +11,7 @@ export interface NpmRepositoryType {
   pulp_labels?: Record<string, string>;
   remote?: string;
   retain_repo_versions: number;
+  selected_remotes?: string[];
 
   my_permissions?: string[];
 }

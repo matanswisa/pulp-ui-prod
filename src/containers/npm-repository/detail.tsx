@@ -13,6 +13,7 @@ import {
 import { PageWithTabs } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import {
+  getNpmRepositoryRemotes,
   lastSyncStatus,
   lastSynced,
   parsePulpIDFromURL,
@@ -22,7 +23,7 @@ import { DetailsTab } from './tab-details';
 import { DistributionsTab } from './tab-distributions';
 
 const NpmRepositoryDetail = PageWithTabs<
-  NpmRepositoryType & { remoteObj?: NpmRemoteType }
+  NpmRepositoryType & { remoteObj?: NpmRemoteType; remoteObjs?: NpmRemoteType[] }
 >({
   breadcrumbs: ({ name }) =>
     [
@@ -57,21 +58,30 @@ const NpmRepositoryDetail = PageWithTabs<
 
         const err = (val) => (_e) => val;
 
+        const selectedRemoteHrefs = getNpmRepositoryRemotes(repository);
+
         return Promise.all([
           pluginRepositoryBasePath(
             'npm',
             repository.name,
             repository.pulp_href,
           ).catch(err(null)),
-          repository.remote
-            ? NpmRemoteAPI.get(parsePulpIDFromURL(repository.remote))
+          Promise.all(
+            selectedRemoteHrefs.map((remoteHref) =>
+              NpmRemoteAPI.get(parsePulpIDFromURL(remoteHref))
                 .then(({ data }) => data)
-                .catch(() => null)
-            : null,
-        ]).then(([distroBasePath, remoteObj]) => ({
+                .catch(() => null),
+            ),
+          ),
+        ]).then(([distroBasePath, remoteObjs]) => ({
           ...repository,
           distroBasePath,
-          remoteObj,
+          remoteObj:
+            remoteObjs.find((remoteObj) => remoteObj?.pulp_href === repository.remote) ||
+            null,
+          remoteObjs: remoteObjs.filter(
+            (remoteObj): remoteObj is NpmRemoteType => !!remoteObj,
+          ),
         }));
       }),
   renderTab: (tab, item, actionContext) =>

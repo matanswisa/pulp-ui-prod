@@ -28,6 +28,11 @@ export {
 } from './map-error-messages';
 export { mapNetworkErrors, validateInput } from './map-role-errors';
 export { ModelToApi } from './model-to-api';
+export {
+  getNpmRepositoryRemotes,
+  NPM_SELECTED_REMOTES_LABEL,
+  setNpmRepositoryRemotes,
+} from './npm-repository-remotes';
 export { ParamHelper, type ParamType } from './param-helper';
 export {
   parsePulpIDFromPRN,

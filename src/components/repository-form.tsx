@@ -210,6 +210,30 @@ export const RepositoryForm = ({
   const selectedRemote = remotes?.find?.(
     ({ pulp_href }) => pulp_href === repository?.remote,
   );
+  const selectedNpmRemoteHrefs =
+    plugin === 'npm'
+      ? Array.from(
+          new Set(
+            [
+              ...((
+                repository as unknown as {
+                  selected_remotes?: string[];
+                }
+              )?.selected_remotes || []),
+              repository?.remote,
+            ].filter(Boolean),
+          ),
+        )
+      : [];
+
+  const selectedAdditionalNpmRemotes =
+    plugin === 'npm'
+      ? remotes?.filter(
+          ({ pulp_href }) =>
+            selectedNpmRemoteHrefs.includes(pulp_href) &&
+            pulp_href !== repository?.remote,
+        ) || []
+      : [];
 
   const selectedSigningService = allSigningServices?.find?.(
     ({ pulp_href }) =>
@@ -287,23 +311,43 @@ export const RepositoryForm = ({
 
       {formGroup(
         'remote',
-        t`Remote`,
-        t`Setting a remote allows a repository to sync from elsewhere.`,
+        plugin === 'npm' ? t`Default remote` : t`Remote`,
+        plugin === 'npm'
+          ? t`The default remote. For npm, you can also attach additional remotes below and sync all of them into this repository.`
+          : t`Setting a remote allows a repository to sync from elsewhere.`,
         <>
           <div data-cy='remote'>
             {remotes ? (
               <Typeahead
                 loadResults={loadRemotes}
-                onClear={() =>
-                  updateRepository({ ...repository, remote: null })
-                }
-                onSelect={(_event, value) =>
+                onClear={() => updateRepository({ ...repository, remote: null })}
+                onSelect={(_event, value) => {
+                  const nextRemoteHref = remotes.find(
+                    ({ name }) => name === value,
+                  )?.pulp_href;
+
+                  if (plugin === 'npm') {
+                    const nextSelectedRemotes = Array.from(
+                      new Set(
+                        [
+                          ...selectedNpmRemoteHrefs,
+                          nextRemoteHref,
+                        ].filter(Boolean),
+                      ),
+                    );
+                    updateRepository({
+                      ...repository,
+                      remote: nextRemoteHref || null,
+                      selected_remotes: nextSelectedRemotes,
+                    });
+                    return;
+                  }
+
                   updateRepository({
                     ...repository,
-                    remote: remotes.find(({ name }) => name === value)
-                      ?.pulp_href,
-                  })
-                }
+                    remote: nextRemoteHref,
+                  });
+                }}
                 placeholderText={t`Select a remote`}
                 results={remotes}
                 selections={
@@ -331,6 +375,72 @@ export const RepositoryForm = ({
           </div>
         </>,
       )}
+
+      {plugin === 'npm' &&
+        formGroup(
+          'selected_remotes',
+          t`Additional remotes`,
+          t`Optional. Add more npm remotes here. Sync will include the default remote and all additional remotes.`,
+          <>
+            <div data-cy='selected_remotes'>
+              {remotes ? (
+                <Typeahead
+                  loadResults={loadRemotes}
+                  multiple
+                  onClear={() =>
+                    updateRepository({
+                      ...repository,
+                      selected_remotes: repository?.remote
+                        ? [repository.remote]
+                        : [],
+                    })
+                  }
+                  onSelect={(_event, value) => {
+                    const selectedRemoteHref = remotes.find(
+                      ({ name }) => name === value,
+                    )?.pulp_href;
+
+                    if (!selectedRemoteHref) {
+                      return;
+                    }
+
+                    const nextSelectedRemotes = [...selectedNpmRemoteHrefs];
+                    const i = nextSelectedRemotes.findIndex(
+                      (href) => href === selectedRemoteHref,
+                    );
+                    if (i === -1) {
+                      nextSelectedRemotes.push(selectedRemoteHref);
+                    } else {
+                      nextSelectedRemotes.splice(i, 1);
+                    }
+
+                    if (repository?.remote) {
+                      nextSelectedRemotes.push(repository.remote);
+                    }
+
+                    updateRepository({
+                      ...repository,
+                      selected_remotes: Array.from(
+                        new Set(nextSelectedRemotes),
+                      ),
+                    });
+                  }}
+                  placeholderText={t`Select additional remotes`}
+                  results={remotes}
+                  selections={selectedAdditionalNpmRemotes.map((remote) => ({
+                    name: remote.name,
+                    id: remote.pulp_href,
+                  }))}
+                />
+              ) : null}
+              <FormFieldHelper
+                variant={'selected_remotes' in errorMessages ? 'error' : 'default'}
+              >
+                {errorMessages['selected_remotes']}
+              </FormFieldHelper>
+            </div>
+          </>,
+        )}
 
       {plugin === 'debian' &&
         formGroup(

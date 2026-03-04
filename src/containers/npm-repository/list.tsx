@@ -19,7 +19,12 @@ import {
   PulpLabels,
 } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
-import { lastSyncStatus, lastSynced, parsePulpIDFromURL } from 'src/utilities';
+import {
+  getNpmRepositoryRemotes,
+  lastSyncStatus,
+  lastSynced,
+  parsePulpIDFromURL,
+} from 'src/utilities';
 
 const listItemActions = [
   npmRepositoryEditAction,
@@ -74,14 +79,8 @@ const NpmRepositoryList = ListPage<NpmRepositoryType>({
   query: ({ params }) => NpmRepositoryAPI.list(params),
   typeaheadQuery,
   renderTableRow(item: NpmRepositoryType, index: number, actionContext) {
-    const {
-      name,
-      last_sync_task,
-      pulp_created,
-      pulp_href,
-      pulp_labels,
-      remote,
-    } = item;
+    const { name, last_sync_task, pulp_created, pulp_href, pulp_labels } = item;
+    const hasRemotes = getNpmRepositoryRemotes(item).length > 0;
 
     const id = parsePulpIDFromURL(pulp_href);
 
@@ -100,7 +99,7 @@ const NpmRepositoryList = ListPage<NpmRepositoryType>({
           <PulpLabels labels={pulp_labels} />
         </Td>
         <Td>
-          {!remote ? (
+          {!hasRemotes ? (
             t`no remote`
           ) : !last_sync_task ? (
             item.latest_version_href &&

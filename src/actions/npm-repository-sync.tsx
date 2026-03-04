@@ -3,16 +3,34 @@ import { Button, Modal } from '@patternfly/react-core';
 import { useEffect, useState } from 'react';
 import { NpmRepositoryAPI } from 'src/api';
 import { Spinner } from 'src/components';
-import { handleHttpError, parsePulpIDFromURL, taskAlert } from 'src/utilities';
+import {
+  getNpmRepositoryRemotes,
+  handleHttpError,
+  parsePulpIDFromURL,
+  taskAlert,
+} from 'src/utilities';
 import { Action } from './action';
 
 interface SyncModalProps {
   closeAction: () => void;
   name: string;
+  remotesCount: number;
   syncAction: () => Promise<void>;
 }
 
-const SyncModal = ({ closeAction, syncAction, name }: SyncModalProps) => {
+interface SyncRepositoryTarget {
+  name: string;
+  pulp_href: string;
+  remote?: string | null;
+  pulp_labels?: Record<string, string>;
+}
+
+const SyncModal = ({
+  closeAction,
+  syncAction,
+  name,
+  remotesCount,
+}: SyncModalProps) => {
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
@@ -49,7 +67,9 @@ const SyncModal = ({ closeAction, syncAction, name }: SyncModalProps) => {
       title={t`Sync repository "${name}"`}
       variant='small'
     >
-      {t`Sync will pull package metadata and content from the remote configured on this repository.`}
+      {remotesCount > 1
+        ? t`Sync will run once per configured remote and combine all packages into this repository.`
+        : t`Sync will pull package metadata and content from the remote configured on this repository.`}
     </Modal>
   );
 };
@@ -64,12 +84,13 @@ export const npmRepositorySyncAction = Action({
           syncRepository(state.syncModalOpen, { addAlert, query })
         }
         name={state.syncModalOpen.name}
+        remotesCount={getNpmRepositoryRemotes(state.syncModalOpen).length}
       />
     ) : null,
-  onClick: ({ name, pulp_href }, { setState }) =>
-    setState({ syncModalOpen: { name, pulp_href } }),
-  disabled: ({ remote, last_sync_task }) => {
-    if (!remote) {
+  onClick: ({ name, pulp_href, remote, pulp_labels }, { setState }) =>
+    setState({ syncModalOpen: { name, pulp_href, remote, pulp_labels } }),
+  disabled: ({ remote, pulp_labels, last_sync_task }) => {
+    if (!getNpmRepositoryRemotes({ remote, pulp_labels }).length) {
       return t`There are no remotes associated with this repository.`;
     }
 
@@ -84,11 +105,27 @@ export const npmRepositorySyncAction = Action({
   },
 });
 
-function syncRepository({ name, pulp_href }, { addAlert, query }) {
+function syncRepository(
+  { name, pulp_href, remote, pulp_labels }: SyncRepositoryTarget,
+  { addAlert, query },
+) {
   const pulpId = parsePulpIDFromURL(pulp_href);
-  return NpmRepositoryAPI.sync(pulpId, {})
-    .then(({ data }) => {
-      addAlert(taskAlert(data.task, t`Sync started for repository "${name}".`));
+  const selectedRemotes = getNpmRepositoryRemotes({ remote, pulp_labels });
+
+  const syncRemotes =
+    selectedRemotes.length > 0 ? selectedRemotes : [undefined];
+
+  return Promise.all(
+    syncRemotes.map((remoteHref) =>
+      NpmRepositoryAPI.sync(
+        pulpId,
+        remoteHref ? { remote: remoteHref } : {},
+      ).then(({ data }) => {
+        addAlert(taskAlert(data.task, t`Sync started for repository "${name}".`));
+      }),
+    ),
+  )
+    .then(() => {
       query();
     })
     .catch(
