@@ -24,9 +24,9 @@ msgstr ""
 msgid "(default)"
 msgstr ""
 
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
 #: src/components/collection-header.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "(latest)"
 msgstr "(laatst)"
 
@@ -142,8 +142,8 @@ msgstr "{n, plural, one {# byte} other {# bytes}}"
 msgid "{name} ({count})"
 msgstr ""
 
-#: src/components/namespace-list-item.tsx
 #: src/components/namespace-card.tsx
+#: src/components/namespace-list-item.tsx
 msgid "{name} logo"
 msgstr ""
 
@@ -155,9 +155,9 @@ msgstr "{name} zal worden geannuleerd."
 msgid "{name} will stop running."
 msgstr "{name} zal stoppen met draaien."
 
-#: src/components/collection-list-item.tsx
-#: src/components/collection-header.tsx
 #: src/components/collection-card.tsx
+#: src/components/collection-header.tsx
+#: src/components/collection-list-item.tsx
 msgid "{nsTitle} logo"
 msgstr ""
 
@@ -287,6 +287,10 @@ msgid "404 - Page not found"
 msgstr "404 - Pagina niet gevonden"
 
 #: src/components/remote-form.tsx
+msgid "A GPG public key used to verify the Release file signature. Required for secure syncing."
+msgstr ""
+
+#: src/components/remote-form.tsx
 #: src/components/remote-form.tsx
 msgid "A PEM encoded client certificate used for authentication."
 msgstr "Een PEM-gecodeerd cliëntcertificaat dat wordt gebruikt voor authenticatie."
@@ -307,21 +311,25 @@ msgstr "Een tag mag kleine letters en hoofdletters bevatten, ASCII alfabetische 
 msgid "About"
 msgstr "Over"
 
-#: src/menu.tsx
 #: src/containers/about-project.tsx
+#: src/menu.tsx
 msgid "About project"
 msgstr ""
 
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/group-management/group-detail.tsx
+#: src/components/execution-environment-header.tsx
+#: src/components/execution-environment-header.tsx
+#: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-remote/detail.tsx
 #: src/containers/ansible-repository/detail.tsx
-#: src/containers/ansible-remote/detail.tsx
-#: src/containers/ansible-remote/detail.tsx
-#: src/containers/ansible-remote/detail.tsx
-#: src/components/execution-environment-header.tsx
-#: src/components/execution-environment-header.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Access"
 msgstr "Toegang"
 
@@ -341,18 +349,25 @@ msgstr "Activiteiten zullen verschijnen zodra u op iets drukt"
 msgid "Activity"
 msgstr "Activiteit"
 
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/file-repository/edit.tsx
-#: src/containers/file-remote/edit.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail.tsx
-#: src/containers/ansible-repository/edit.tsx
-#: src/containers/ansible-remote/edit.tsx
-#: src/components/wizard-modal.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/container-repository-form.tsx
 #: src/components/tag-manifest-modal.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/container-repository-form.tsx
+#: src/components/wizard-modal.tsx
+#: src/containers/ansible-remote/edit.tsx
+#: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-remote/edit.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Add"
 msgstr "Toevoegen"
 
@@ -384,8 +399,8 @@ msgstr "Collectie toevoegen"
 #~ msgid "Add collection remote"
 #~ msgstr "Add collection remote"
 
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/components/container-repository-form.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
 msgid "Add container"
 msgstr ""
 
@@ -410,13 +425,20 @@ msgstr ""
 #~ msgid "Add namespace"
 #~ msgstr "Add namespace"
 
-#: src/containers/file-remote/edit.tsx
 #: src/containers/ansible-remote/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/python-remote/edit.tsx
 msgid "Add new remote"
 msgstr "Nieuwe afstand toevoegen"
 
-#: src/containers/file-repository/edit.tsx
 #: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Add new repository"
 msgstr "Nieuwe repository toevoegen"
 
@@ -436,8 +458,11 @@ msgstr "Nieuwe tag aan afbeelding toevoegen"
 msgid "Add or remove content"
 msgstr ""
 
-#: src/actions/file-remote-create.tsx
 #: src/actions/ansible-remote-create.tsx
+#: src/actions/debian-remote-create.tsx
+#: src/actions/file-remote-create.tsx
+#: src/actions/npm-remote-create.tsx
+#: src/actions/python-remote-create.tsx
 msgid "Add remote"
 msgstr "Afstand toevoegen"
 
@@ -446,15 +471,18 @@ msgstr "Afstand toevoegen"
 msgid "Add remote registry"
 msgstr "Extern register toevoegen"
 
-#: src/actions/file-repository-create.tsx
 #: src/actions/ansible-repository-create.tsx
+#: src/actions/debian-repository-create.tsx
+#: src/actions/file-repository-create.tsx
+#: src/actions/npm-repository-create.tsx
+#: src/actions/python-repository-create.tsx
 msgid "Add repository"
 msgstr "Repository toevoegen"
 
-#: src/containers/role-management/role-list.tsx
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
 #: src/components/access-tab.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/role-management/role-list.tsx
 msgid "Add roles"
 msgstr "Rollen toevoegen"
 
@@ -473,6 +501,10 @@ msgstr "Tag(s) toevoegen om uit te sluiten"
 #: src/components/container-repository-form.tsx
 msgid "Add tag(s) to include"
 msgstr "Tag(s) toevoegen om op te nemen"
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Add to /etc/apt/sources.list.d/pulp.list:"
+msgstr ""
 
 #: src/constants.tsx
 #~ msgid "Add user"
@@ -494,13 +526,20 @@ msgstr "add-user-modal"
 #~ msgid "Additional details"
 #~ msgstr "Extra details"
 
+#: src/components/repository-form.tsx
+msgid "Additional remotes"
+msgstr ""
+
 #: src/components/render-plugin-doc.tsx
 #~ msgid "aliases"
 #~ msgstr ""
 
-#: src/containers/namespace-list/namespace-list.tsx
-#: src/containers/file-repository/tab-details.tsx
 #: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/namespace-list/namespace-list.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "All"
 msgstr "Alle"
 
@@ -580,9 +619,9 @@ msgstr ""
 #~ msgid "API Error: {ex}"
 #~ msgstr "API-fout: {ex}"
 
+#: src/components/collection-header.tsx
+#: src/components/collection-header.tsx
 #: src/containers/namespace-detail/namespace-detail.tsx
-#: src/components/collection-header.tsx
-#: src/components/collection-header.tsx
 msgid "API error: {status}"
 msgstr ""
 
@@ -643,8 +682,8 @@ msgstr "API-fout. Status code: {0}"
 msgid "Approval status:"
 msgstr "Goedkeuringsstatus:"
 
-#: src/menu.tsx
 #: src/containers/approvals/approvals.tsx
+#: src/menu.tsx
 msgid "Approvals"
 msgstr ""
 
@@ -661,14 +700,26 @@ msgstr "Collecties van externe items goedkeuren, afwijzen en synchroniseren."
 msgid "approved"
 msgstr "goedgekeurd"
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
 #: src/components/approval-row.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
 msgid "Approved"
 msgstr "Goedgekeurd"
 
+#: src/containers/debian-repository/tab-distributions.tsx
+msgid "APT configuration"
+msgstr ""
+
 #: src/containers/rpm/package-list.tsx
 msgid "Arch"
+msgstr ""
+
+#: src/containers/debian-remote/tab-details.tsx
+msgid "Architecture"
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Architectures"
 msgstr ""
 
 #: src/components/delete-remote-modal.tsx
@@ -723,6 +774,10 @@ msgstr ""
 #~ msgid "Automatic"
 #~ msgstr ""
 
+#: src/containers/python-repository/tab-details.tsx
+msgid "Autopublish"
+msgstr ""
+
 #: src/containers/search/multi-search.tsx
 msgid "Available matching collections"
 msgstr ""
@@ -756,18 +811,28 @@ msgstr ""
 msgid "Back"
 msgstr "Terug"
 
-#: src/containers/file-repository/tab-distributions.tsx
-#: src/containers/file-repository/tab-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
 msgid "Base path"
 msgstr "Basispad"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/debian-remote/tab-details.tsx
+msgid "Base URL"
+msgstr ""
+
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Base version"
 msgstr "Basisversie"
 
@@ -817,9 +882,10 @@ msgstr "Ingebouwde rollen kunnen niet worden bewerkt of verwijderd."
 msgid "Built-in roles cannot be edited."
 msgstr "Ingebouwde rollen kunnen niet worden bewerkt."
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
 msgid "CA certificate"
 msgstr "CA-certificaat"
 
@@ -827,35 +893,37 @@ msgstr "CA-certificaat"
 #~ msgid "Can't update remote without a distribution attached to it."
 #~ msgstr "Can't update remote without a distribution attached to it."
 
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail.tsx
-#: src/containers/edit-namespace/edit-namespace.tsx
-#: src/components/wizard-modal.tsx
-#: src/components/user-form.tsx
-#: src/components/upload-signature-modal.tsx
-#: src/components/tag-manifest-modal.tsx
-#: src/components/sign-single-certificate-modal.tsx
-#: src/components/sign-all-certificates-modal.tsx
-#: src/components/role-form.tsx
-#: src/components/repository-form.tsx
-#: src/components/repair-task-modal.tsx
-#: src/components/remote-form.tsx
-#: src/components/purge-task-modal.tsx
-#: src/components/orphan-cleanup-task-modal.tsx
-#: src/components/namespace-modal.tsx
-#: src/components/multi-repo-modal.tsx
-#: src/components/import-modal.tsx
-#: src/components/group-modal.tsx
-#: src/components/delete-modal.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/confirm-modal.tsx
-#: src/actions/ansible-repository-version-revert.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/actions/ansible-repository-version-revert.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/components/confirm-modal.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/delete-modal.tsx
+#: src/components/group-modal.tsx
+#: src/components/import-modal.tsx
+#: src/components/multi-repo-modal.tsx
+#: src/components/namespace-modal.tsx
+#: src/components/orphan-cleanup-task-modal.tsx
+#: src/components/purge-task-modal.tsx
+#: src/components/remote-form.tsx
+#: src/components/repair-task-modal.tsx
+#: src/components/repository-form.tsx
+#: src/components/role-form.tsx
+#: src/components/sign-all-certificates-modal.tsx
+#: src/components/sign-single-certificate-modal.tsx
+#: src/components/tag-manifest-modal.tsx
+#: src/components/upload-signature-modal.tsx
+#: src/components/user-form.tsx
+#: src/components/wizard-modal.tsx
+#: src/containers/edit-namespace/edit-namespace.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail.tsx
+#: src/containers/group-management/group-detail.tsx
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/components/status-indicator.tsx
 #: src/components/purge-task-modal.tsx
+#: src/components/status-indicator.tsx
 msgid "Canceled"
 msgstr "Geannuleerd"
 
@@ -995,10 +1063,13 @@ msgstr ""
 msgid "Changes to certification status for collection \"{0} {1} v{2}\" could not be saved."
 msgstr "Wijzigingen in certificeringsstatus voor collectie \"{0} {1} v{2}\" konden niet worden opgeslagen."
 
-#. placeholder {0}: this.state.selectedGroup
 #: src/containers/group-management/group-list.tsx
-msgid "Changes to group \"{0}\" could not be saved."
-msgstr "Wijzigingen in groep \"{0}\" konden niet worden opgeslagen."
+#~ msgid "Changes to group \"{0}\" could not be saved."
+#~ msgstr "Wijzigingen in groep \"{0}\" konden niet worden opgeslagen."
+
+#: src/containers/group-management/group-list.tsx
+msgid "Changes to group \"{failedGroupName}\" could not be saved."
+msgstr ""
 
 #. placeholder {0}: this.state.namespace.name
 #: src/containers/edit-namespace/edit-namespace.tsx
@@ -1017,6 +1088,10 @@ msgstr "Wijzigingen in rol \"{name}\" konden niet worden opgeslagen."
 msgid "Checking for affected users... <0/>"
 msgstr "Controleren op getroffen gebruikers... <0/>"
 
+#: src/components/remote-form.tsx
+msgid "Checking GPG signature..."
+msgstr ""
+
 #: src/containers/task-management/task-detail.tsx
 msgid "Child tasks"
 msgstr "Onderliggende taken"
@@ -1029,20 +1104,20 @@ msgstr "Onderliggende taken"
 #~ msgid "Choices:"
 #~ msgstr ""
 
-#: src/components/remote-form.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/components/remote-form.tsx
 msgid "Clear"
 msgstr "Wissen"
 
-#: src/components/empty-state-filter.tsx
 #: src/components/applied-filters.tsx
+#: src/components/empty-state-filter.tsx
 msgid "Clear all filters"
 msgstr "Alle filters wissen"
 
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/file-repository/tab-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "CLI configuration"
 msgstr "CLI-configuratie"
 
@@ -1054,9 +1129,10 @@ msgstr "CLI-configuratie"
 #~ msgid "Click on the Controller URL that you want to use the above execution environment in, and it will launch that Controller's console. Log in (if necessary) and follow the steps to complete the configuration."
 #~ msgstr "Klik op de controller-URL waarin u de bovenstaande uitvoeringsomgeving wilt gebruiken, en het zal de console van die controller starten. Log in (indien nodig) en volg de stappen om de configuratie te voltooien."
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
 msgid "Client certificate"
 msgstr "Klantcertificaat"
 
@@ -1069,9 +1145,18 @@ msgstr "Klantsleutel"
 msgid "close"
 msgstr ""
 
-#: src/components/wizard-modal.tsx
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync-packages.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/actions/python-repository-sync.tsx
+#: src/components/wizard-modal.tsx
 msgid "Close"
 msgstr "Sluiten"
 
@@ -1083,11 +1168,15 @@ msgstr "YAML-editor sluiten"
 msgid "Code"
 msgstr "Code"
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
-#: src/components/collection-usedby-dependencies-list.tsx
+#: src/components/remote-form.tsx
+msgid "Collect provenance metadata"
+msgstr ""
+
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/collection-usedby-dependencies-list.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/approvals/approvals.tsx
 msgid "Collection"
 msgstr "Collectie"
 
@@ -1238,18 +1327,19 @@ msgstr "Upload collectie geannuleerd"
 #~ msgid "Collection version {0} was not found in the system. You must upload it."
 #~ msgstr "Collection version {0} was not found in the system. You must upload it."
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/components/collection-header.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/collection-header.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/debian-repository/detail.tsx
 msgid "Collection versions"
 msgstr "Collectieversies"
 
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
 msgid "Collection versions could not be displayed."
 msgstr "Collectieversies kunnen niet worden weergegeven."
 
@@ -1273,12 +1363,12 @@ msgstr "Collectieversies verschijnen zodra de collectie is gewijzigd."
 #~ msgid "Collection with id {0} not found."
 #~ msgstr "Collectie met ID {0} niet gevonden."
 
-#: src/menu.tsx
-#: src/containers/search/search.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
 #: src/containers/ansible-repository/detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/search/multi-search.tsx
+#: src/containers/search/multi-search.tsx
+#: src/containers/search/search.tsx
+#: src/menu.tsx
 msgid "Collections"
 msgstr "Collecties"
 
@@ -1287,11 +1377,15 @@ msgstr "Collecties"
 msgid "Collections sync"
 msgstr ""
 
-#: src/containers/search/search.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
 #: src/containers/approvals/approvals.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/search/search.tsx
 msgid "Collections will appear once uploaded"
 msgstr "Collecties zullen verschijnen zodra geüpload"
+
+#: src/components/remote-form.tsx
+msgid "Comma-separated values. Typical defaults: sdist, bdist_wheel."
+msgstr ""
 
 #: src/containers/execution-environment-manifest/execution-environment-manifest.tsx
 msgid "Command"
@@ -1309,8 +1403,8 @@ msgstr "Opdracht"
 msgid "Community"
 msgstr "Gemeenschap"
 
-#: src/containers/collection-detail/collection-docs.tsx
 #: src/components/collection-content-list.tsx
+#: src/containers/collection-detail/collection-docs.tsx
 msgid "Community collections do not have docs nor content counts, but all content gets synchronized"
 msgstr "Gemeenschapscollecties hebben geen documenten of tellingen van de inhoud, maar alle inhoud wordt gesynchroniseerd"
 
@@ -1334,12 +1428,16 @@ msgstr ""
 msgid "Company name"
 msgstr "Bedrijfsnaam"
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/components/status-indicator.tsx
-#: src/components/purge-task-modal.tsx
 #: src/components/import-list.tsx
+#: src/components/purge-task-modal.tsx
+#: src/components/status-indicator.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Completed"
 msgstr "Voltooid"
+
+#: src/components/remote-form.tsx
+msgid "Component"
+msgstr ""
 
 #: src/components/render-plugin-doc.tsx
 #~ msgid "Configuration"
@@ -1427,12 +1525,12 @@ msgstr "Type containerregister"
 msgid "Container repository name"
 msgstr "Naam container-repository"
 
-#: src/menu.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/execution-environment-manifest/execution-environment-manifest.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/components/execution-environment-header.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/execution-environment-manifest/execution-environment-manifest.tsx
+#: src/containers/search/multi-search.tsx
+#: src/containers/search/multi-search.tsx
+#: src/menu.tsx
 msgid "Containers"
 msgstr "Containers"
 
@@ -1440,8 +1538,8 @@ msgstr "Containers"
 msgid "Content"
 msgstr "inhoud"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Content added"
 msgstr "Inhoud toegevoegd"
 
@@ -1465,13 +1563,13 @@ msgstr "Inhoud toegevoegd"
 msgid "Content in repositories without a distribution will not be visible to clients for sync, download or search."
 msgstr "Inhoud in repository's zonder distributie is niet zichtbaar voor clients om te synchroniseren, te downloaden of te doorzoeken."
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Content not present in remote repository will be removed from the local repository"
 msgstr ""
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Content removed"
 msgstr "Inhoud verwijderd"
 
@@ -1516,8 +1614,8 @@ msgstr "CLI-configuratie kopiëren"
 #~ msgid "Copy content"
 #~ msgstr ""
 
-#: src/components/pulp-copy-button.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/components/pulp-copy-button.tsx
 msgid "Copy to clipboard"
 msgstr "Gekopieerd naar klembord"
 
@@ -1543,8 +1641,8 @@ msgstr "Kon import-log niet laden"
 #~ msgid "Could not update the certification status for {0}.{1}.{2}."
 #~ msgstr "Could not update the certification status for {0}.{1}.{2}."
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Count"
 msgstr "Aantal"
 
@@ -1552,14 +1650,14 @@ msgstr "Aantal"
 #~ msgid "CRC public key"
 #~ msgstr "CRC public key"
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/namespace-list/namespace-list.tsx
-#: src/containers/namespace-list/namespace-list.tsx
-#: src/containers/group-management/group-list.tsx
-#: src/containers/group-management/group-list.tsx
-#: src/components/namespace-modal.tsx
 #: src/components/group-modal.tsx
+#: src/components/namespace-modal.tsx
+#: src/containers/group-management/group-list.tsx
+#: src/containers/group-management/group-list.tsx
+#: src/containers/namespace-list/namespace-list.tsx
+#: src/containers/namespace-list/namespace-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Create"
 msgstr "Maken"
 
@@ -1622,42 +1720,65 @@ msgstr "Nieuwe rol maken"
 msgid "Create new user"
 msgstr "Nieuwe gebruiker maken"
 
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Create remotes & sync"
+msgstr ""
+
 #: src/utilities/translate-locked-role.ts
 msgid "Create, delete and change collection namespaces. Upload and delete collections. Sync collections from remotes. Approve and reject collections."
 msgstr "Namespaces van de collectie aanmaken, verwijderen en wijzigen. Collecties uploaden en verwijderen. Collecties van externe items synchroniseren. Collecties goedkeuren en weigeren."
 
-#: src/containers/pulp-status.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
 #: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment/registry-list.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/pulp-status.tsx
+#: src/containers/python-repository/tab-distributions.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Created"
 msgstr "Gemaakt"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "Created date"
 msgstr "Aanmaakdatum"
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-detail.tsx
 #: src/containers/signature-keys/list.tsx
+#: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Created on"
 msgstr "Gemaakt op"
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Creating distribution..."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Creating publication..."
+msgstr ""
 
 #: src/containers/ansible-repository/edit.tsx
 #~ msgid "Creation started for distribution {0}"
 #~ msgstr "Creation started for distribution {0}"
 
-#: src/containers/file-repository/edit.tsx
 #: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Creation started for distribution {distributionName}"
 msgstr "Creatie gestart voor distributie {distributionName}"
 
@@ -1677,8 +1798,8 @@ msgstr "Creatie gestart voor distributie {distributionName}"
 #~ msgid "Curate synclist repository batch"
 #~ msgstr "Batch repository-synclist cureren"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Current content"
 msgstr "Huidige inhoud"
 
@@ -1762,6 +1883,11 @@ msgstr ""
 #~ msgid "default"
 #~ msgstr ""
 
+#: src/components/repository-form.tsx
+#: src/containers/npm-repository/tab-details.tsx
+msgid "Default remote"
+msgstr ""
+
 #: src/components/render-plugin-doc.tsx
 #~ msgid "Default:"
 #~ msgstr ""
@@ -1770,22 +1896,28 @@ msgstr ""
 #~ msgid "Defaults"
 #~ msgstr ""
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-detail.tsx
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/group-management/group-list.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
-#: src/containers/execution-environment-detail/base.tsx
-#: src/containers/execution-environment/registry-list.tsx
-#: src/components/delete-modal.tsx
-#: src/actions/file-repository-delete.tsx
-#: src/actions/file-remote-delete.tsx
-#: src/actions/ansible-repository-delete.tsx
 #: src/actions/ansible-remote-delete.tsx
+#: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-remote-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-remote-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-remote-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-remote-delete.tsx
+#: src/actions/python-repository-delete.tsx
+#: src/components/delete-modal.tsx
+#: src/containers/execution-environment-detail/base.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/execution-environment/registry-list.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/containers/user-management/user-detail.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -2003,9 +2135,9 @@ msgstr "Het verwijderen van deze groep zal invloed hebben op {count} gebruikers.
 msgid "Deleting yourself is not allowed."
 msgstr "Jezelf verwijderen is niet toegestaan."
 
-#: src/containers/collection-detail/collection-dependencies.tsx
-#: src/containers/collection-detail/collection-dependencies.tsx
 #: src/components/collection-header.tsx
+#: src/containers/collection-detail/collection-dependencies.tsx
+#: src/containers/collection-detail/collection-dependencies.tsx
 msgid "Dependencies"
 msgstr "Afhankelijkheden"
 
@@ -2037,25 +2169,28 @@ msgstr "AFGESCHAFT"
 msgid "Deprecation status update starting for collection \"{name}\"."
 msgstr "Bijwerking van afschrijvingsstatus van collectie \"{name}\"."
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-detail.tsx
-#: src/containers/task-management/task-detail.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
-#: src/components/select-roles.tsx
-#: src/components/role-list-table.tsx
-#: src/components/role-form.tsx
-#: src/components/repository-form.tsx
-#: src/components/namespace-form.tsx
-#: src/components/multiple-repo-selector.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/collection-content-list.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/collection-content-list.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/multiple-repo-selector.tsx
+#: src/components/namespace-form.tsx
+#: src/components/repository-form.tsx
+#: src/components/role-form.tsx
+#: src/components/role-list-table.tsx
+#: src/components/select-roles.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Description"
 msgstr "Omschrijving"
 
@@ -2081,11 +2216,17 @@ msgstr "Pagina deselecteren ({0} items)"
 msgid "Detail"
 msgstr "Detail"
 
-#: src/containers/file-repository/detail.tsx
-#: src/containers/file-remote/detail.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/containers/ansible-remote/detail.tsx
 #: src/components/role-form.tsx
+#: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/file-remote/detail.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/npm-remote/detail.tsx
+#: src/containers/npm-repository/detail.tsx
+#: src/containers/python-remote/detail.tsx
+#: src/containers/python-repository/detail.tsx
 msgid "Details"
 msgstr "Meer informatie"
 
@@ -2103,14 +2244,21 @@ msgstr "Digest"
 #~ msgid "Digital accessibility"
 #~ msgstr ""
 
-#: src/containers/file-remote/tab-details.tsx
 #: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
-#: src/containers/ansible-repository/tab-details.tsx
-#~ msgid "Distribution"
-#~ msgstr "Distributie"
+#: src/components/remote-form.tsx
+#: src/containers/debian-remote/tab-details.tsx
+msgid "Distribution"
+msgstr "Distributie"
 
 #: src/components/repositories/local-repository-table.tsx
 #~ msgid "Distribution name"
@@ -2120,18 +2268,27 @@ msgstr "Uitgeschakeld"
 #~ msgid "Distribution URL"
 #~ msgstr "Distribution URL"
 
-#: src/containers/file-repository/tab-distributions.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/ansible-repository/tab-distributions.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/components/repository-form.tsx
 #: src/components/collection-header.tsx
+#: src/components/repository-form.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/detail.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/python-repository/detail.tsx
+#: src/containers/python-repository/tab-distributions.tsx
 msgid "Distributions"
 msgstr "Distributies"
 
-#: src/containers/file-repository/tab-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
 msgid "Distributions could not be displayed."
 msgstr ""
 
@@ -2143,10 +2300,10 @@ msgstr ""
 msgid "Docs site"
 msgstr "Locatie documenten"
 
-#: src/layout.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
-#: src/containers/collection-detail/collection-docs.tsx
 #: src/components/collection-header.tsx
+#: src/containers/collection-detail/collection-docs.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/layout.tsx
 msgid "Documentation"
 msgstr "Documentatie"
 
@@ -2166,8 +2323,12 @@ msgstr "Documentatie"
 msgid "Domain enabled"
 msgstr ""
 
-#: src/containers/task-management/task-detail.tsx
+#: src/actions/debian-repository-sync.tsx
+msgid "Don't mirror"
+msgstr ""
+
 #: src/components/import-console.tsx
+#: src/containers/task-management/task-detail.tsx
 msgid "Done"
 msgstr "Gereed"
 
@@ -2203,9 +2364,12 @@ msgstr "Certificeringsbestand client downloaden"
 #~ msgid "Download code"
 #~ msgstr ""
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "Download concurrency"
 msgstr "Gelijktijdigheid downloaden"
 
@@ -2216,6 +2380,10 @@ msgstr "Gelijktijdigheid downloaden"
 
 #: src/components/download-count.tsx
 msgid "Download count is the sum of all versions' download counts"
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Download GPG key file"
 msgstr ""
 
 #: src/containers/signature-keys/list.tsx
@@ -2263,28 +2431,45 @@ msgstr "Sleep een bestand hierheen of blader om te uploaden"
 msgid "Dropdown"
 msgstr "Dropdown"
 
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Each package remote will be created as <base>/<package>."
+msgstr ""
+
 #: src/components/ratings.tsx
 #~ msgid "Ease of use"
 #~ msgstr ""
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-edit.tsx
-#: src/containers/user-management/user-detail.tsx
-#: src/containers/settings/user-profile.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/file-repository/edit.tsx
-#: src/containers/file-remote/edit.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail.tsx
-#: src/containers/execution-environment-detail/base.tsx
-#: src/containers/execution-environment/registry-list.tsx
-#: src/containers/edit-namespace/edit-namespace.tsx
-#: src/containers/ansible-repository/edit.tsx
-#: src/containers/ansible-remote/edit.tsx
-#: src/actions/file-repository-edit.tsx
-#: src/actions/file-remote-edit.tsx
-#: src/actions/ansible-repository-edit.tsx
 #: src/actions/ansible-remote-edit.tsx
+#: src/actions/ansible-repository-edit.tsx
+#: src/actions/debian-remote-edit.tsx
+#: src/actions/debian-repository-edit.tsx
+#: src/actions/file-remote-edit.tsx
+#: src/actions/file-repository-edit.tsx
+#: src/actions/npm-remote-edit.tsx
+#: src/actions/npm-repository-edit.tsx
+#: src/actions/python-remote-edit.tsx
+#: src/actions/python-repository-edit.tsx
+#: src/containers/ansible-remote/edit.tsx
+#: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/edit-namespace/edit-namespace.tsx
+#: src/containers/execution-environment-detail/base.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/execution-environment/registry-list.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-remote/edit.tsx
+#: src/containers/python-repository/edit.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/settings/user-profile.tsx
+#: src/containers/user-management/user-detail.tsx
+#: src/containers/user-management/user-edit.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -2340,13 +2525,13 @@ msgstr "Rolmachtigingen bewerken"
 msgid "Edit user"
 msgstr "Gebruiker wijzigen"
 
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
 #: src/components/role-list-table.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
 msgid "Editable"
 msgstr "Bewerkbaar"
 
@@ -2354,16 +2539,26 @@ msgstr "Bewerkbaar"
 #~ msgid "elements"
 #~ msgstr ""
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
 #: src/components/user-form.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Email"
 msgstr "E-mail"
 
-#: src/containers/pulp-status.tsx
-#: src/containers/file-remote/tab-details.tsx
+#: src/components/remote-form.tsx
+msgid "Enable provenance"
+msgstr ""
+
 #: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/pulp-status.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
@@ -2374,6 +2569,13 @@ msgstr "Ingeschakeld"
 #: src/containers/execution-environment-manifest/execution-environment-manifest.tsx
 msgid "Environment"
 msgstr "Omgeving"
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Error"
+msgstr ""
 
 #: src/utilities/fail-alerts.tsx
 msgid "Error {statusCode} - {statusText}"
@@ -2578,6 +2780,16 @@ msgstr "Fout bij het opslaan van het register."
 msgid "Except for members of groups below."
 msgstr ""
 
+#: src/components/remote-form.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Exclude platforms"
+msgstr ""
+
+#: src/components/remote-form.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Excludes"
+msgstr ""
+
 #: src/components/publish-to-controller-modal.tsx
 #~ msgid "Execution Environment"
 #~ msgstr "Uitvoeringsomgeving"
@@ -2631,11 +2843,11 @@ msgstr ""
 #~ msgid "Extend the power of Ansible to your entire team."
 #~ msgstr ""
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/components/status-indicator.tsx
-#: src/components/purge-task-modal.tsx
-#: src/components/import-list.tsx
 #: src/components/import-console.tsx
+#: src/components/import-list.tsx
+#: src/components/purge-task-modal.tsx
+#: src/components/status-indicator.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Failed"
 msgstr "Mislukt"
 
@@ -2659,6 +2871,10 @@ msgstr "Kan collectie niet goedkeuren."
 msgid "Failed to copy collection version."
 msgstr ""
 
+#: src/actions/ansible-repository-copy.tsx
+msgid "Failed to copy to clipboard"
+msgstr ""
+
 #: src/components/role-import-form.tsx
 #: src/components/role-namespace-modal.tsx
 #~ msgid "Failed to create role namespace"
@@ -2668,18 +2884,18 @@ msgstr ""
 #~ msgid "Failed to delete remote registry {name}"
 #~ msgstr "Failed to delete remote registry {name}"
 
-#: src/utilities/repository-distro.ts
 #: src/utilities/plugin-repository-base-path.ts
+#: src/utilities/repository-distro.ts
 msgid "Failed to find a distribution for repository {name}"
 msgstr "Kan geen distributie vinden voor repository {name}"
 
-#: src/utilities/repository-distro.ts
 #: src/utilities/plugin-repository-base-path.ts
+#: src/utilities/repository-distro.ts
 msgid "Failed to find repository {name}"
 msgstr "Kan repository {name} niet vinden"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Failed to find repository version"
 msgstr "Kan geen repositoryversie vinden"
 
@@ -2695,8 +2911,11 @@ msgstr "Kan geen repositoryversie vinden"
 #~ msgid "Failed to import role"
 #~ msgstr ""
 
-#: src/actions/file-repository-delete.tsx
 #: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-repository-delete.tsx
 msgid "Failed to list distributions, removing only the repository."
 msgstr "Kan distributies niet vermelden, alleen de repository wordt verwijderd."
 
@@ -2757,6 +2976,10 @@ msgstr "Kan repository's niet laden."
 #~ msgid "Failed to load roles"
 #~ msgstr ""
 
+#: src/components/repository-form.tsx
+msgid "Failed to load signing services: {signingServicesError}"
+msgstr ""
+
 #: src/containers/pulp-status.tsx
 msgid "Failed to load status"
 msgstr ""
@@ -2781,6 +3004,12 @@ msgstr ""
 #~ msgid "Failed to opt out of Wisdom."
 #~ msgstr "Failed to opt out of Wisdom."
 
+#. placeholder {0}: item.name
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Failed to publish repository \"{0}\""
+msgstr ""
+
 #: src/components/multi-repo-modal.tsx
 msgid "Failed to query repositories."
 msgstr ""
@@ -2789,18 +3018,27 @@ msgstr ""
 msgid "Failed to remove {namespace}.{name} v{version} from repository \"{repositoryName}\"."
 msgstr "Kan {namespace}.{name} v{version} niet uit repository \"{repositoryName}\" verwijderen."
 
-#: src/actions/file-repository-delete.tsx
 #: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-repository-delete.tsx
 msgid "Failed to remove distribution {name}"
 msgstr "Kan distributie {name} niet verwijderen"
 
-#: src/actions/file-remote-delete.tsx
 #: src/actions/ansible-remote-delete.tsx
+#: src/actions/debian-remote-delete.tsx
+#: src/actions/file-remote-delete.tsx
+#: src/actions/npm-remote-delete.tsx
+#: src/actions/python-remote-delete.tsx
 msgid "Failed to remove remote {name}"
 msgstr "Kan extern item {name} niet verwijderen"
 
-#: src/actions/file-repository-delete.tsx
 #: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-repository-delete.tsx
 msgid "Failed to remove repository {name}"
 msgstr "Kan repository {name} niet verwijderen"
 
@@ -2853,8 +3091,12 @@ msgstr "Kon containerversie niet ondertekenen."
 msgid "Failed to sign the version."
 msgstr "Kon versie niet ondertekenen."
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "Failed to sync repository \"{name}\""
 msgstr "Kan repository \"{name}\" niet synchroniseren"
 
@@ -2887,8 +3129,8 @@ msgstr ""
 msgid "File upload"
 msgstr ""
 
-#. placeholder {0}: selectedFilter.id.toLowerCase()
 #. placeholder {0}: selectedFilter.id
+#. placeholder {0}: selectedFilter.id.toLowerCase()
 #. placeholder {0}: selectedFilter.title.toLowerCase()
 #: src/components/compound-filter.tsx
 #: src/components/compound-filter.tsx
@@ -2913,8 +3155,8 @@ msgstr "Filteren op {0}"
 msgid "Find containers in this registry"
 msgstr ""
 
-#: src/components/table-of-contents.tsx
 #: src/components/collection-content-list.tsx
+#: src/components/table-of-contents.tsx
 msgid "Find content"
 msgstr "Inhoud zoeken"
 
@@ -2922,13 +3164,13 @@ msgstr "Inhoud zoeken"
 #~ msgid "Find execution environments in this registry"
 #~ msgstr "Uitvoeringsomgevingen in dit register zoeken"
 
-#: src/components/table-of-contents.tsx
 #: src/components/collection-content-list.tsx
+#: src/components/table-of-contents.tsx
 msgid "find-content"
 msgstr "find-content"
 
-#: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Finished at"
 msgstr "Voltooid op"
 
@@ -2936,10 +3178,10 @@ msgstr "Voltooid op"
 msgid "Finished before:"
 msgstr ""
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
 #: src/components/user-form.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "First name"
 msgstr "Voornaam"
 
@@ -2947,9 +3189,17 @@ msgstr "Voornaam"
 msgid "Follow logs"
 msgstr "Logs volgen"
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Force a sync to happen."
+msgstr ""
+
+#: src/actions/debian-repository-sync.tsx
+msgid "Force sync"
+msgstr ""
+
+#: src/actions/debian-remote-sync.tsx
+msgid "Force sync always"
 msgstr ""
 
 #: src/components/role-import-form.tsx
@@ -3049,16 +3299,22 @@ msgstr ""
 msgid "Go to previous page"
 msgstr ""
 
-#: src/components/select-group.tsx
+#: src/components/remote-form.tsx
+msgid "GPG Key"
+msgstr ""
+
 #: src/components/access-tab.tsx
+#: src/components/select-group.tsx
 msgid "Group"
 msgstr "Groep"
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" could not be added to \"{name}\"."
 msgstr "Groep \"{0}\" kan niet worden toegevoegd aan \"{name}\"."
 
@@ -3067,18 +3323,22 @@ msgstr "Groep \"{0}\" kan niet worden toegevoegd aan \"{name}\"."
 #~ msgstr "Group \"{0}\" could not be displayed."
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" could not be removed from \"{name}\"."
 msgstr "Groep \"{0}\" kan niet worden verwijderd uit \"{name}\"."
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" has been successfully added to \"{name}\"."
 msgstr "Groep \"{0}\" is toegevoegd aan \"{name}\"."
 
@@ -3088,53 +3348,73 @@ msgid "Group \"{0}\" has been successfully deleted."
 msgstr "Groep \"{0}\" is verwijderd."
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" has been successfully removed from \"{name}\"."
 msgstr "Groep \"{0}\" is verwijderd uit \"{name}\"."
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" roles could not be update in \"{name}\"."
 msgstr "Rollen van groep \"{0}\" kunnen niet worden bijgewerkt in \"{name}\"."
 
 #. placeholder {0}: group.name
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group \"{0}\" roles successfully updated in \"{name}\"."
 msgstr "Rollen van groep \"{0}\" succesvol bijgewerkt in \"{name}\"."
 
 #: src/containers/group-management/group-detail.tsx
-msgid "Group \"{group}\" could not be deleted."
-msgstr "Groep \"{group}\" kon niet worden verwijderd."
+#~ msgid "Group \"{group}\" could not be deleted."
+#~ msgstr "Groep \"{group}\" kon niet worden verwijderd."
 
 #: src/containers/group-management/group-detail.tsx
-msgid "Group \"{group}\" has been successfully deleted."
-msgstr "Groep \"{group}\" is verwijderd."
+#~ msgid "Group \"{group}\" has been successfully deleted."
+#~ msgstr "Groep \"{group}\" is verwijderd."
+
+#: src/containers/group-management/group-detail.tsx
+msgid "Group \"{groupName}\" could not be deleted."
+msgstr ""
+
+#: src/containers/group-management/group-detail.tsx
+msgid "Group \"{groupName}\" has been successfully deleted."
+msgstr ""
 
 #. placeholder {0}: group.name
 #: src/components/access-tab.tsx
 msgid "Group {0}"
 msgstr "Groep {0}"
 
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/ansible-repository/detail.tsx
 #: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Group {group}"
 msgstr "Groep {group}"
 
@@ -3146,8 +3426,8 @@ msgstr "Groep {groupId}"
 msgid "Group could not be displayed."
 msgstr "Groep kan niet worden weergegeven."
 
-#: src/containers/group-management/group-list.tsx
 #: src/components/access-tab.tsx
+#: src/containers/group-management/group-list.tsx
 msgid "Group list"
 msgstr "Groepslijst"
 
@@ -3157,18 +3437,18 @@ msgstr "Groepslijst"
 msgid "Group name"
 msgstr "Groepsnaam"
 
-#: src/menu.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/group-management/group-list.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/components/user-form.tsx
-#: src/components/user-form.tsx
 #: src/components/access-tab.tsx
+#: src/components/user-form.tsx
+#: src/components/user-form.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/menu.tsx
 msgid "Groups"
 msgstr "Groepen"
 
-#: src/containers/group-management/group-list.tsx
 #: src/components/user-form.tsx
+#: src/containers/group-management/group-list.tsx
 msgid "Groups list could not be displayed."
 msgstr "Groepenlijst kon niet worden weergegeven."
 
@@ -3208,15 +3488,23 @@ msgstr ""
 msgid "Hide the signature"
 msgstr "Verberg de handtekening"
 
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
-#: src/components/delete-execution-environment-modal.tsx
+#: src/components/remote-form.tsx
+msgid "How many latest package versions to retain. 0 keeps all."
+msgstr ""
+
 #: src/components/delete-collection-modal.tsx
+#: src/components/delete-execution-environment-modal.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "I understand that this action cannot be undone."
 msgstr "Ik begrijp dat deze actie niet ongedaan kan worden gemaakt."
 
-#: src/actions/file-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+msgid "If selected, all content not in the remote will be removed from the local repository."
+msgstr ""
+
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "If selected, all content that is not present in the remote repository will be removed from the local repository; otherwise, sync will add missing content."
 msgstr ""
 
@@ -3254,8 +3542,8 @@ msgstr "Afbeelding \"{digest}\" is verwijderd."
 msgid "Image layers"
 msgstr "Afbeeldingslagen"
 
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 #: src/components/execution-environment-header.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 msgid "Images"
 msgstr "Afbeeldingen"
 
@@ -3280,8 +3568,8 @@ msgstr "Importeren en verplaatsen naar staging"
 msgid "Import collection"
 msgstr ""
 
-#: src/containers/collection-detail/collection-import-log.tsx
 #: src/components/collection-header.tsx
+#: src/containers/collection-detail/collection-import-log.tsx
 msgid "Import log"
 msgstr "Logboek importeren"
 
@@ -3304,9 +3592,9 @@ msgstr "Logboek importeren"
 #~ msgid "Import started"
 #~ msgstr ""
 
-#: src/menu.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
 #: src/containers/my-imports/my-imports.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/menu.tsx
 msgid "Imports"
 msgstr "Invoer"
 
@@ -3316,6 +3604,15 @@ msgstr "Laat dit veld leeg om alle versies te behouden."
 
 #: src/components/remote-form.tsx
 msgid "Include all dependencies when syncing a collection."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Include pre-releases"
+msgstr ""
+
+#: src/components/remote-form.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Includes"
 msgstr ""
 
 #: src/components/container-repository-form.tsx
@@ -3362,10 +3659,18 @@ msgstr ""
 #~ msgid "ini entries:"
 #~ msgstr ""
 
-#: src/components/collection-info.tsx
+#: src/components/remote-form.tsx
+msgid "InRelease file found. "
+msgstr ""
+
 #: src/components/collection-header.tsx
+#: src/components/collection-info.tsx
 msgid "Install"
 msgstr "Installeren"
+
+#: src/actions/python-repository-publish.tsx
+msgid "Install example:"
+msgstr ""
 
 #: src/components/collection-detail/collection-info.tsx
 #~ msgid "Install Version"
@@ -3403,8 +3708,13 @@ msgstr "Ongeldige bestandsnaam. Collecties moeten worden geformatteerd als 'name
 msgid "Invalid login credentials."
 msgstr "Ongeldige inloggegevens."
 
-#: src/containers/about-project.tsx
+#. placeholder {0}: invalidPackages.slice(0, 5).join(', ')
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Invalid package names: {0}"
+msgstr ""
+
 #: src/components/collection-header.tsx
+#: src/containers/about-project.tsx
 msgid "Issue tracker"
 msgstr "Probleem tracker"
 
@@ -3436,13 +3746,27 @@ msgstr ""
 #~ msgid "Jump-start your automation project with great content from the Ansible community. Galaxy provides pre-packaged units of work known to Ansible as roles and collections."
 #~ msgstr ""
 
+#: src/components/remote-form.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Keep latest packages"
+msgstr ""
+
 #: src/components/render-plugin-doc.tsx
 #~ msgid "Key"
 #~ msgstr ""
 
+#: src/components/remote-form.tsx
+msgid "Key detected but public key was not fetched automatically. "
+msgstr ""
+
 #: src/containers/signature-keys/list.tsx
 msgid "Key fingerprint"
 msgstr "Sleutel fingerprint"
+
+#. placeholder {0}: this.state.repoMetadata.gpgInfo.gpg_key_id
+#: src/components/remote-form.tsx
+msgid "Key ID: {0}"
+msgstr ""
 
 #: src/components/patternfly-wrappers/l10n.tsx
 #~ msgid "Keyboard Shortcuts"
@@ -3452,19 +3776,25 @@ msgstr "Sleutel fingerprint"
 msgid "keywords"
 msgstr "trefwoorden"
 
-#: src/containers/ansible-repository/tab-collection-versions.tsx
-#: src/components/multi-search-search.tsx
-#: src/components/multi-search-search.tsx
-#: src/components/collection-filter.ts
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/collection-filter.ts
+#: src/components/multi-search-search.tsx
+#: src/components/multi-search-search.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
 msgid "Keywords"
 msgstr "Trefwoorden"
 
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
 #: src/components/repository-form.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/list.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Labels"
 msgstr "Labels"
 
@@ -3473,8 +3803,8 @@ msgstr "Labels"
 msgid "Last heartbeat"
 msgstr ""
 
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/components/collection-filter.ts
+#: src/containers/execution-environment-list/execution-environment-list.tsx
 msgid "Last modified"
 msgstr "Laatste wijziging"
 
@@ -3482,10 +3812,10 @@ msgstr "Laatste wijziging"
 #~ msgid "Last Modified"
 #~ msgstr ""
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
 #: src/components/user-form.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Last name"
 msgstr "Achternaam"
 
@@ -3493,8 +3823,8 @@ msgstr "Achternaam"
 #~ msgid "Last synced"
 #~ msgstr "Laatste synchronisatie"
 
-#: src/containers/pulp-status.tsx
 #: src/containers/execution-environment/registry-list.tsx
+#: src/containers/pulp-status.tsx
 msgid "Last updated"
 msgstr "Laatst geüpdatet"
 
@@ -3502,11 +3832,17 @@ msgstr "Laatst geüpdatet"
 msgid "Last updated <0/>"
 msgstr "Laatst geüpdatet <0/>"
 
+#: src/containers/npm-repository/detail.tsx
+#: src/containers/python-repository/detail.tsx
+msgid "Last updated from registry"
+msgstr ""
+
 #. placeholder {0}: lastSynced(item)
 #. placeholder {0}: lastSynced({ last_sync_task })
-#: src/containers/file-repository/detail.tsx
-#: src/containers/ansible-repository/detail.tsx
 #: src/components/execution-environment-header.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/file-repository/detail.tsx
 msgid "Last updated from registry {0}"
 msgstr "Laatst bijgewerkt vanuit register {0}"
 
@@ -3580,8 +3916,8 @@ msgstr "Link tekst"
 msgid "Link URL"
 msgstr "Link URL"
 
-#: src/containers/search/search.tsx
 #: src/components/collection-list.tsx
+#: src/containers/search/search.tsx
 msgid "List of collections"
 msgstr ""
 
@@ -3615,8 +3951,20 @@ msgstr ""
 #~ msgid "Load token"
 #~ msgstr "Laadtoken"
 
+#: src/components/remote-form.tsx
+msgid "Loading architectures..."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Loading components..."
+msgstr ""
+
 #: src/actions/ansible-repository-copy.tsx
 msgid "Loading distribution..."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Loading distributions..."
 msgstr ""
 
 #: src/components/patternfly-wrappers/l10n.tsx
@@ -3624,8 +3972,8 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: src/containers/search/multi-search.tsx
 #: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/search/multi-search.tsx
 msgid "Local"
 msgstr "Lokaal"
 
@@ -3641,10 +3989,10 @@ msgstr ""
 #~ msgid "Log in to your account"
 #~ msgstr "Log in op uw account"
 
-#: src/menu.tsx
+#: src/components/login-link.tsx
+#: src/components/login-link.tsx
 #: src/containers/login/login.tsx
-#: src/components/login-link.tsx
-#: src/components/login-link.tsx
+#: src/menu.tsx
 msgid "Login"
 msgstr "Inloggen"
 
@@ -3677,8 +4025,8 @@ msgstr "Beheer ansible repository's."
 msgid "Manage collection remotes."
 msgstr "Beheer collectie-afstanden."
 
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 #: src/components/tag-manifest-modal.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 msgid "Manage tags"
 msgstr "Tags beheren"
 
@@ -3698,9 +4046,15 @@ msgstr "Manifestlijsten worden momenteel niet ondersteund in dit scherm, gebruik
 msgid "Message"
 msgstr "Bericht"
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Mirror"
+msgstr ""
+
+#: src/actions/debian-repository-sync.tsx
+msgid "Mirror content"
 msgstr ""
 
 #: src/constants.tsx
@@ -3731,53 +4085,59 @@ msgstr "Moet een geheel getal zijn."
 msgid "My namespaces"
 msgstr "Mijn namespaces"
 
+#: src/containers/settings/user-profile.tsx
+#: src/containers/settings/user-profile.tsx
 #: src/layout.tsx
-#: src/containers/settings/user-profile.tsx
-#: src/containers/settings/user-profile.tsx
 msgid "My profile"
 msgstr "Mijn profiel"
 
-#: src/containers/pulp-status.tsx
-#: src/containers/pulp-status.tsx
-#: src/containers/task-management/task-detail.tsx
-#: src/containers/signature-keys/list.tsx
-#: src/containers/signature-keys/list.tsx
-#: src/containers/signature-keys/list.tsx
-#: src/containers/namespace-list/namespace-list.tsx
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/containers/file-repository/tab-distributions.tsx
-#: src/containers/file-repository/tab-distributions.tsx
+#: src/components/collection-content-list.tsx
+#: src/components/collection-filter.ts
+#: src/components/collection-usedby-dependencies-list.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/group-modal.tsx
+#: src/components/import-list.tsx
+#: src/components/import-list.tsx
+#: src/components/multiple-repo-selector.tsx
+#: src/components/multiple-repo-selector.tsx
+#: src/components/namespace-form.tsx
+#: src/components/namespace-modal.tsx
+#: src/components/remote-form.tsx
+#: src/components/repository-form.tsx
+#: src/components/role-form.tsx
+#: src/components/select-group.tsx
+#: src/components/select-group.tsx
+#: src/components/select-roles.tsx
+#: src/components/select-roles.tsx
+#: src/components/select-user.tsx
+#: src/components/select-user.tsx
+#: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
 #: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment/registry-list.tsx
 #: src/containers/execution-environment/registry-list.tsx
 #: src/containers/execution-environment/registry-list.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/ansible-repository/tab-distributions.tsx
-#: src/containers/ansible-repository/tab-distributions.tsx
-#: src/components/select-user.tsx
-#: src/components/select-user.tsx
-#: src/components/select-roles.tsx
-#: src/components/select-roles.tsx
-#: src/components/select-group.tsx
-#: src/components/select-group.tsx
-#: src/components/role-form.tsx
-#: src/components/repository-form.tsx
-#: src/components/remote-form.tsx
-#: src/components/namespace-modal.tsx
-#: src/components/namespace-form.tsx
-#: src/components/multiple-repo-selector.tsx
-#: src/components/multiple-repo-selector.tsx
-#: src/components/import-list.tsx
-#: src/components/import-list.tsx
-#: src/components/group-modal.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/collection-usedby-dependencies-list.tsx
-#: src/components/collection-filter.ts
-#: src/components/collection-content-list.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/namespace-list/namespace-list.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/pulp-status.tsx
+#: src/containers/pulp-status.tsx
+#: src/containers/python-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
+#: src/containers/signature-keys/list.tsx
+#: src/containers/signature-keys/list.tsx
+#: src/containers/signature-keys/list.tsx
+#: src/containers/task-management/task-detail.tsx
 msgid "Name"
 msgstr "Naam"
 
@@ -3805,14 +4165,14 @@ msgstr "De naam mag niet leeg zijn."
 #~ msgid "namespace"
 #~ msgstr "namespace"
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
-#: src/components/import-list.tsx
-#: src/components/collection-filter.ts
-#: src/components/collection-filter.ts
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/collection-filter.ts
+#: src/components/collection-filter.ts
+#: src/components/import-list.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
 msgid "Namespace"
 msgstr "Namespace"
 
@@ -3866,23 +4226,23 @@ msgstr "Namespace-namen zijn beperkt tot alfanumerieke tekens en underscores, mo
 #~ msgid "Namespace successfully edited."
 #~ msgstr "Namespace successfully edited."
 
-#: src/menu.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/search/multi-search.tsx
-#: src/containers/namespace-list/namespace-list.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/edit-namespace/edit-namespace.tsx
-#: src/containers/collection-detail/collection-import-log.tsx
-#: src/containers/collection-detail/collection-docs.tsx
-#: src/containers/collection-detail/collection-distributions.tsx
-#: src/containers/collection-detail/collection-detail.tsx
-#: src/containers/collection-detail/collection-dependencies.tsx
 #: src/containers/collection-detail/collection-content.tsx
+#: src/containers/collection-detail/collection-dependencies.tsx
+#: src/containers/collection-detail/collection-detail.tsx
+#: src/containers/collection-detail/collection-distributions.tsx
+#: src/containers/collection-detail/collection-docs.tsx
+#: src/containers/collection-detail/collection-import-log.tsx
+#: src/containers/edit-namespace/edit-namespace.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-list/namespace-list.tsx
+#: src/containers/search/multi-search.tsx
+#: src/containers/search/multi-search.tsx
+#: src/menu.tsx
 msgid "Namespaces"
 msgstr "Namespaces"
 
-#: src/containers/namespace-list/namespace-list.tsx
 #: src/components/import-list.tsx
+#: src/containers/namespace-list/namespace-list.tsx
 msgid "Namespaces list could not be displayed."
 msgstr "Namespaces-lijst kon niet worden weergegeven."
 
@@ -3894,9 +4254,9 @@ msgstr "Namespaces zullen verschijnen zodra ze zijn aangemaakt"
 #~ msgid "Namespaces will appear once created or roles are imported"
 #~ msgstr "Namespaces verschijnen zodra ze zijn gemaakt of rollen zijn geïmporteerd"
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
 #: src/components/approval-row.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
 msgid "Needs review"
 msgstr "Vereist herziening"
 
@@ -3910,6 +4270,9 @@ msgid "Needs signature and review"
 msgstr "Moet worden bekeken en ondertekend"
 
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "never synced"
 msgstr ""
 
@@ -3930,9 +4293,11 @@ msgstr ""
 msgid "Next"
 msgstr "Volgende"
 
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
 #: src/components/tag-manifest-modal.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
 msgid "No"
 msgstr "Geen"
 
@@ -3964,14 +4329,14 @@ msgstr "Geen onderliggende taak"
 msgid "No collection versions in this repository version."
 msgstr "Geen collectieversies in deze repository-versie."
 
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-collection-versions.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/containers/ansible-repository/tab-collection-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
 msgid "No collection versions yet"
 msgstr "Nog geen collectieversies"
 
-#: src/containers/search/search.tsx
 #: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/search/search.tsx
 msgid "No collections yet"
 msgstr "Nog geen collecties"
 
@@ -3989,13 +4354,16 @@ msgstr "Nog geen containerrepository's"
 msgid "No data"
 msgstr "Geen gegevens"
 
-#: src/containers/collection-detail/collection-dependencies.tsx
 #: src/components/collection-dependencies-list.tsx
+#: src/containers/collection-detail/collection-dependencies.tsx
 msgid "No dependencies"
 msgstr "Geen afhankelijkheden"
 
-#: src/containers/file-repository/tab-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
 msgid "No distributions created"
 msgstr ""
 
@@ -4101,8 +4469,19 @@ msgstr "Geen README"
 #~ msgid "No reason specified."
 #~ msgstr ""
 
+#: src/components/remote-form.tsx
+msgid "No Release.gpg or InRelease file found. Syncing without GPG verification."
+msgstr ""
+
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "no remote"
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "No remote"
 msgstr ""
 
 #: src/containers/execution-environment/registry-list.tsx
@@ -4113,18 +4492,28 @@ msgstr "Nog geen registers op afstand"
 #~ msgid "No remote repositories yet"
 #~ msgstr "No remote repositories yet"
 
-#: src/containers/file-remote/list.tsx
+#: src/actions/debian-remote-sync.tsx
+msgid "No remotes associated with this repository."
+msgstr ""
+
 #: src/containers/ansible-remote/list.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/python-remote/list.tsx
 msgid "No remotes yet"
 msgstr "Nog geen afstanden"
 
-#: src/containers/file-repository/list.tsx
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "No repositories yet"
 msgstr "Nog geen repository's"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "No repository versions yet"
 msgstr "Nog geen repository-versies"
 
@@ -4169,8 +4558,8 @@ msgstr "Nog geen taken"
 msgid "No users will be affected."
 msgstr "Geen enkele gebruiker zal hierdoor worden getroffen."
 
-#: src/containers/user-management/user-list.tsx
 #: src/containers/group-management/group-detail.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "No users yet"
 msgstr "Nog geen gebruikers"
 
@@ -4182,29 +4571,48 @@ msgstr "Er is geen versie van {fqn} die overeenkomt met {version_range}."
 #~ msgid "No versions"
 #~ msgstr "Geen versies"
 
-#: src/containers/pulp-status.tsx
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-repository-versions.tsx
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
-#: src/containers/ansible-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
-#: src/components/repository-form.tsx
-#: src/components/pulp-labels.tsx
-#: src/components/pulp-labels.tsx
+#: src/components/container-repository-form.tsx
+#: src/components/container-repository-form.tsx
 #: src/components/copy-url.tsx
-#: src/components/container-repository-form.tsx
-#: src/components/container-repository-form.tsx
+#: src/components/pulp-labels.tsx
+#: src/components/pulp-labels.tsx
+#: src/components/repository-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/pulp-status.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-repository/list.tsx
+#: src/containers/python-repository/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "None"
 msgstr "Geen"
 
@@ -4217,9 +4625,9 @@ msgstr "Geen"
 msgid "Not enabled"
 msgstr ""
 
-#: src/containers/collection-detail/collection-docs.tsx
-#: src/components/typeahead.tsx
 #: src/components/permission-chip-selector.tsx
+#: src/components/typeahead.tsx
+#: src/containers/collection-detail/collection-docs.tsx
 msgid "Not found"
 msgstr "Niet gevonden"
 
@@ -4244,9 +4652,13 @@ msgstr "Niet vereist voor gebruik door andere collecties"
 #~ msgid "Notes"
 #~ msgstr ""
 
+#: src/containers/npm-repository/tab-distributions.tsx
+msgid "NPM configuration"
+msgstr ""
+
 #: src/components/remote-form.tsx
-msgid "Number must be greater than 0"
-msgstr "Getal moet groter zijn dan 0"
+#~ msgid "Number must be greater than 0"
+#~ msgstr "Getal moet groter zijn dan 0"
 
 #: src/components/patternfly-wrappers/l10n.tsx
 msgid "of"
@@ -4268,13 +4680,17 @@ msgstr ""
 msgid "Online workers"
 msgstr ""
 
-#: src/actions/file-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+msgid "Only add missing content"
+msgstr ""
+
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Only perform the sync if changes are reported by the remote server."
 msgstr ""
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Only perform the sync if changes are reported by the remote server. To force a sync to happen, deselect this option."
 msgstr ""
 
@@ -4286,9 +4702,25 @@ msgstr ""
 #~ msgid "Only perform the sync if no changes are reported by the remote server. To force a sync to happen, deselect this option."
 #~ msgstr ""
 
+#: src/actions/debian-repository-sync.tsx
+msgid "Only sync if changes are reported by the remote server."
+msgstr ""
+
+#: src/actions/debian-remote-sync.tsx
+msgid "Only sync if changes are reported by the remote. Disable to force sync."
+msgstr ""
+
+#: src/actions/debian-remote-sync.tsx
+msgid "Only sync if remote changed"
+msgstr ""
+
 #: src/components/ansible-role/role-import-form.tsx
 #~ msgid "Only used when a role doesn't have galaxy_info.role_name metadata, and doesn't follow the ansible-role-$name naming convention."
 #~ msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Open key URL"
+msgstr ""
 
 #: src/components/lightspeed-modal.tsx
 #: src/components/lightspeed-modal.tsx
@@ -4310,17 +4742,43 @@ msgstr ""
 #~ msgid "Opt out of Wisdom"
 #~ msgstr "Opt out of Wisdom"
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Optimize"
+msgstr ""
+
+#: src/actions/debian-repository-sync.tsx
+msgid "Optimize sync"
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Optional comma-separated package names to allow."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Optional comma-separated package names to block."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Optional comma-separated platform tags to exclude."
+msgstr ""
+
+#: src/components/repository-form.tsx
+msgid "Optional. Add more npm remotes here. Sync will include the default remote and all additional remotes."
+msgstr ""
+
+#: src/components/repository-form.tsx
+msgid "Optional. If set, Pulp will sign published APT Release metadata and generate InRelease/Release.gpg. This must be a Debian APT signing service created with class \"deb:AptReleaseSigningService\"."
 msgstr ""
 
 #: src/containers/pulp-status.tsx
 msgid "Origin"
 msgstr ""
 
-#: src/utilities/translate-task.ts
 #: src/containers/task-management/task-list-view.tsx
+#: src/utilities/translate-task.ts
 msgid "Orphan cleanup"
 msgstr ""
 
@@ -4378,6 +4836,12 @@ msgstr ""
 msgid "Package name"
 msgstr ""
 
+#: src/components/remote-form.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Package types"
+msgstr ""
+
+#: src/actions/npm-repository-sync-packages.tsx
 #: src/containers/rpm/package-list.tsx
 msgid "Packages"
 msgstr ""
@@ -4424,9 +4888,9 @@ msgstr "Bovenliggende taak"
 #~ msgid "Partners"
 #~ msgstr "Partners"
 
-#: src/components/user-form.tsx
-#: src/components/remote-form.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/components/remote-form.tsx
+#: src/components/user-form.tsx
 msgid "Password"
 msgstr "Wachtwoord"
 
@@ -4511,6 +4975,18 @@ msgstr "Machtigingen"
 msgid "Permissions for group \"{0}\" could not be displayed."
 msgstr "Rechten voor groep \"{0}\" konden niet worden weergegeven."
 
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Persist these remotes on repository"
+msgstr ""
+
+#: src/containers/python-repository/tab-distributions.tsx
+msgid "pip configuration"
+msgstr ""
+
+#: src/actions/python-repository-publish.tsx
+msgid "Pip index URL:"
+msgstr ""
+
 #: src/components/ansible-repository-form.tsx
 #: src/containers/ansible-repository/list.tsx
 #~ msgid "Pipeline"
@@ -4520,8 +4996,8 @@ msgstr "Rechten voor groep \"{0}\" konden niet worden weergegeven."
 #~ msgid "Pipeline adds repository labels with pre-defined meanings:<0><1><2>None</2> - users require permissions to modify content in this repository to upload collection.</1><3><4>Approved</4> - collections can be moved here on approval. Publishing directly to this repository is disabled.</3><5><6>Staging</6> - collections uploaded here require approval before showing up on the search page. Anyone with upload permissions for a namespace can upload collections to this repository.</5></0>"
 #~ msgstr "Pipeline voegt repository labels toe met voorgedefinieerde betekenissen:<0><1><2>Geen</2> - gebruikers hebben rechten nodig om inhoud in deze repository te wijzigen om collecties te uploaden.</1><3><4>Goedgekeurd</4> - collecties kunnen na goedkeuring hier naartoe worden verplaatst. Direct publiceren naar deze repository is uitgeschakeld.</3><5><6>Staging</6> - collecties die hier worden geüpload moeten worden goedgekeurd voordat ze op de zoekpagina verschijnen. Iedereen met uploadrechten voor een namespace kan collecties naar deze repository uploaden.</5></0>"
 
-#: src/containers/role-management/role-list.tsx
 #: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/role-management/role-list.tsx
 msgid "Please add a role by using the button below."
 msgstr "Voeg een rol toe via onderstaande knop."
 
@@ -4536,6 +5012,10 @@ msgstr ""
 #: src/components/rbac/owners-tab.tsx
 #~ msgid "Please contact the server administrator for elevated permissions."
 #~ msgstr "Please contact the server administrator for elevated permissions."
+
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Please enter at least one package."
+msgstr ""
 
 #: src/containers/group-management/group-detail.tsx
 #~ msgid "Please finish editing permissions first."
@@ -4581,11 +5061,15 @@ msgstr "Plugin"
 #~ msgid "popover example"
 #~ msgstr "popover-voorbeeld"
 
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/containers/python-remote/tab-details.tsx
+msgid "Pre-releases"
+msgstr ""
+
+#: src/components/access-tab.tsx
+#: src/components/access-tab.tsx
+#: src/components/access-tab.tsx
 #: src/components/markdown-editor.tsx
-#: src/components/access-tab.tsx
-#: src/components/access-tab.tsx
-#: src/components/access-tab.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
 msgid "Preview"
 msgstr "Voorvertoning"
 
@@ -4593,8 +5077,10 @@ msgstr "Voorvertoning"
 #~ msgid "Privacy statement"
 #~ msgstr ""
 
-#: src/containers/ansible-repository/tab-details.tsx
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
 msgid "Private"
 msgstr "Privé"
 
@@ -4609,6 +5095,10 @@ msgstr "Voortgangsberichten"
 #: src/actions/ansible-repository-delete.tsx
 #~ msgid "Protected repositories cannot be deleted."
 #~ msgstr "Beveiligde repository's kunnen niet worden verwijderd."
+
+#: src/containers/python-remote/tab-details.tsx
+msgid "Provenance"
+msgstr ""
 
 #: src/components/cards/collection-card.tsx
 #: src/components/collection-list/collection-list-item.tsx
@@ -4628,8 +5118,8 @@ msgstr "Voortgangsberichten"
 #~ msgid "Provided by <0>{name}</0>"
 #~ msgstr ""
 
-#: src/components/collection-list-item.tsx
 #: src/components/collection-card.tsx
+#: src/components/collection-list-item.tsx
 msgid "Provided by <0>{nsTitle}</0>"
 msgstr ""
 
@@ -4641,9 +5131,12 @@ msgstr ""
 msgid "Proxy password"
 msgstr "Proxy-wachtwoord"
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "Proxy URL"
 msgstr "Proxy-URL"
 
@@ -4655,9 +5148,43 @@ msgstr "Proxy-gebruikersnaam"
 msgid "Public key"
 msgstr "Openbare sleutel"
 
+#: src/components/remote-form.tsx
+msgid "Public key was fetched and will be saved on this remote when you click Save."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Publication was not created"
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Publish"
+msgstr ""
+
+#. placeholder {0}: item.name
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Publish repository \"{0}\""
+msgstr ""
+
 #: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 msgid "Published"
 msgstr "Gepubliceerd"
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Published successfully!"
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Publishing..."
+msgstr ""
 
 #: src/constants.tsx
 #~ msgid "Pull distribution"
@@ -4761,6 +5288,9 @@ msgstr ""
 #~ msgstr ""
 
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "Pulp label"
 msgstr ""
 
@@ -4776,8 +5306,8 @@ msgstr ""
 #~ msgid "Pulp Labels in the form of 'key:value'."
 #~ msgstr ""
 
-#: src/containers/about-project.tsx
 #: src/components/pulp-about-modal.tsx
+#: src/containers/about-project.tsx
 msgid "Pulp logo"
 msgstr ""
 
@@ -4785,8 +5315,8 @@ msgstr ""
 #~ msgid "Pulp Logo"
 #~ msgstr ""
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Pulp type"
 msgstr "Type pulp"
 
@@ -4943,9 +5473,12 @@ msgstr ""
 #~ msgid "Quality score"
 #~ msgstr ""
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "Rate limit"
 msgstr "Tarieflimiet"
 
@@ -4964,6 +5497,11 @@ msgstr "Readme"
 #: src/components/ratings.tsx
 #~ msgid "Ready for production"
 #~ msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Ready to publish"
+msgstr ""
 
 #. placeholder {0}: r.data.state
 #: src/components/tag-manifest-modal.tsx
@@ -4998,6 +5536,10 @@ msgstr "Registerlijst kon niet worden weergegeven."
 msgid "Registry"
 msgstr "Register"
 
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Registry base URL"
+msgstr ""
+
 #: src/utilities/translate-task.ts
 msgid "Registry sync"
 msgstr ""
@@ -5010,6 +5552,10 @@ msgstr "Status registersynchronisatie"
 msgid "Registry URL"
 msgstr "URL register"
 
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Registry URL must start with http:// or https://"
+msgstr ""
+
 #: src/components/approval-row.tsx
 msgid "Reject"
 msgstr "Weigeren"
@@ -5018,9 +5564,9 @@ msgstr "Weigeren"
 msgid "rejected"
 msgstr "afgewezen"
 
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
 #: src/components/approval-row.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
 msgid "Rejected"
 msgstr "Geweigerd"
 
@@ -5033,6 +5579,10 @@ msgstr "Geweigerd"
 #~ msgid "Rejection summary."
 #~ msgstr "Rejection summary."
 
+#: src/components/remote-form.tsx
+msgid "Release.gpg file found. "
+msgstr ""
+
 #: src/components/headers/collection-header.tsx
 #~ msgid "released {0}"
 #~ msgstr "released {0}"
@@ -5041,34 +5591,55 @@ msgstr "Geweigerd"
 #~ msgid "Released <0/>"
 #~ msgstr "Heeft <0/> vrijgegeven"
 
-#: src/containers/search/multi-search.tsx
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/execution-environment-list/execution-environment-list.tsx
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
 #: src/components/repository-form.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
+#: src/containers/python-repository/tab-details.tsx
+#: src/containers/search/multi-search.tsx
 msgid "Remote"
 msgstr "Afstand"
 
-#: src/containers/file-remote/edit.tsx
-#: src/containers/file-remote/detail.tsx
-#: src/containers/ansible-remote/edit.tsx
 #: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-remote/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/file-remote/detail.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/npm-remote/detail.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/python-remote/detail.tsx
+#: src/containers/python-remote/edit.tsx
 msgid "Remote could not be displayed."
 msgstr "Afstand kan niet worden weergegeven."
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/file-remote/list.tsx
-#: src/containers/file-remote/list.tsx
+#: src/containers/ansible-remote/list.tsx
+#: src/containers/ansible-remote/list.tsx
 #: src/containers/ansible-remote/tab-details.tsx
-#: src/containers/ansible-remote/list.tsx
-#: src/containers/ansible-remote/list.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/list.tsx
+#: src/containers/python-remote/list.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "Remote name"
 msgstr "Externe naam"
 
-#: src/menu.tsx
 #: src/containers/execution-environment/registry-list.tsx
+#: src/menu.tsx
 msgid "Remote registries"
 msgstr ""
 
@@ -5092,24 +5663,44 @@ msgstr "Extern register \"{name}\" verwijderd."
 #~ msgid "Remote repositories will appear once added"
 #~ msgstr "Remote repositories will appear once added"
 
-#: src/menu.tsx
-#: src/menu.tsx
-#: src/containers/file-remote/list.tsx
-#: src/containers/file-remote/edit.tsx
-#: src/containers/file-remote/detail.tsx
-#: src/containers/ansible-remote/list.tsx
-#: src/containers/ansible-remote/edit.tsx
 #: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-remote/edit.tsx
+#: src/containers/ansible-remote/list.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/file-remote/detail.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/npm-remote/detail.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-remote/detail.tsx
+#: src/containers/python-remote/edit.tsx
+#: src/containers/python-remote/list.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
 msgid "Remotes"
 msgstr "Externe items"
 
-#: src/containers/file-remote/list.tsx
 #: src/containers/ansible-remote/list.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/python-remote/list.tsx
 msgid "Remotes could not be displayed."
 msgstr "Afstanden kunnen niet worden weergegeven."
 
-#: src/containers/file-remote/list.tsx
 #: src/containers/ansible-remote/list.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/python-remote/list.tsx
 msgid "Remotes will appear once created."
 msgstr "Afstanden verschijnen zodra ze zijn aangemaakt."
 
@@ -5117,24 +5708,33 @@ msgstr "Afstanden verschijnen zodra ze zijn aangemaakt."
 msgid "Removal of {namespace}.{name} v{version} from repository \"{repositoryName}\" started."
 msgstr "Verwijdering van {namespace}.{name} v{version} uit repository \"{repositoryName}\" gestart."
 
-#: src/actions/file-repository-delete.tsx
 #: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-repository-delete.tsx
 msgid "Removal started for distribution {name}"
 msgstr "Verwijdering gestart voor distributie {name}"
 
-#: src/actions/file-remote-delete.tsx
 #: src/actions/ansible-remote-delete.tsx
+#: src/actions/debian-remote-delete.tsx
+#: src/actions/file-remote-delete.tsx
+#: src/actions/npm-remote-delete.tsx
+#: src/actions/python-remote-delete.tsx
 msgid "Removal started for remote {name}"
 msgstr "Verwijdering gestart voor afstand {name}"
 
-#: src/actions/file-repository-delete.tsx
 #: src/actions/ansible-repository-delete.tsx
+#: src/actions/debian-repository-delete.tsx
+#: src/actions/file-repository-delete.tsx
+#: src/actions/npm-repository-delete.tsx
+#: src/actions/python-repository-delete.tsx
 msgid "Removal started for repository {name}"
 msgstr "Verwijdering gestart voor repository {name}"
 
-#: src/containers/group-management/group-detail.tsx
-#: src/components/delete-modal.tsx
 #: src/actions/ansible-repository-collection-version-remove.tsx
+#: src/components/delete-modal.tsx
+#: src/containers/group-management/group-detail.tsx
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -5158,8 +5758,16 @@ msgstr "Groep verwijderen"
 msgid "Remove group {groupname}?"
 msgstr "Groep {groupname} verwijderen?"
 
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
+#: src/actions/debian-remote-sync.tsx
+msgid "Remove local content not in remote"
+msgstr ""
+
+#: src/actions/debian-repository-sync.tsx
+msgid "Remove local content not in the remote if enabled."
+msgstr ""
+
 #: src/components/access-tab.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
 msgid "Remove role"
 msgstr "Rol verwijderen"
 
@@ -5237,27 +5845,48 @@ msgstr "Repo"
 #~ msgid "Repo URL"
 #~ msgstr "Repo URL"
 
-#: src/menu.tsx
-#: src/menu.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/file-repository/edit.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
-#: src/containers/ansible-repository/edit.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/multiple-repo-selector.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/edit.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/npm-repository/detail.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-remote/tab-details.tsx
+#: src/containers/python-repository/detail.tsx
+#: src/containers/python-repository/edit.tsx
+#: src/containers/python-repository/list.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
+#: src/menu.tsx
 msgid "Repositories"
 msgstr "Repository's"
 
-#: src/containers/file-repository/list.tsx
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "Repositories could not be displayed."
 msgstr "Repository's kunnen niet worden weergegeven."
 
-#: src/containers/file-repository/list.tsx
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "Repositories will appear once created."
 msgstr "Repository's verschijnen zodra ze zijn aangemaakt."
 
@@ -5265,27 +5894,60 @@ msgstr "Repository's verschijnen zodra ze zijn aangemaakt."
 #~ msgid "repository"
 #~ msgstr "repository"
 
-#: src/containers/rpm/package-list.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/components/repository-badge.tsx
-#: src/components/multiple-repo-selector.tsx
-#: src/components/import-modal.tsx
+#: src/actions/ansible-repository-collection-version-add.tsx
+#: src/actions/ansible-repository-collection-version-add.tsx
 #: src/components/collection-filter.ts
-#: src/actions/ansible-repository-collection-version-add.tsx
-#: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/import-modal.tsx
+#: src/components/multiple-repo-selector.tsx
+#: src/components/repository-badge.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/rpm/package-list.tsx
 msgid "Repository"
 msgstr "Repository"
+
+#. placeholder {0}: item.name
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Repository \"{0}\" published successfully"
+msgstr ""
 
 #: src/utilities/repository-remove-collection.ts
 msgid "Repository {repoName} not found."
 msgstr "Repository {repoName} niet gevonden."
 
-#: src/containers/file-repository/edit.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/ansible-repository/edit.tsx
 #: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-repository/detail.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-repository/detail.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Repository could not be displayed."
 msgstr "Repository kan niet worden weergegeven."
+
+#: src/components/remote-form.tsx
+msgid "Repository does not appear to be signed"
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Repository has no remote attached. Please add a remote and sync first."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Repository has no remote. Cannot sync."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Repository has not been synced yet. It will be synced first."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Repository is GPG signed"
+msgstr ""
 
 #: src/components/ansible-repository-form.tsx
 #~ msgid "Repository labels can change the context in which a repository is seen.<0><1><2>Hide from search</2> (<3>hide_from_search</3>) - prevent collections in this repository from showing up on the home page</1><4>(<5>pipeline: *</5>) - see Pipeline above</4></0>"
@@ -5295,12 +5957,21 @@ msgstr "Repository kan niet worden weergegeven."
 #~ msgid "Repository Management"
 #~ msgstr "Repository Management"
 
-#: src/containers/file-repository/tab-details.tsx
-#: src/containers/file-repository/list.tsx
-#: src/containers/file-repository/list.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/list.tsx
 #: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
-#: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/list.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/list.tsx
+#: src/containers/python-repository/list.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Repository name"
 msgstr "Naam repository"
 
@@ -5308,23 +5979,26 @@ msgstr "Naam repository"
 #~ msgid "Repository name {originRepoName} not found."
 #~ msgstr "Naam repository {originRepoName} niet gevonden."
 
-#: src/containers/file-repository/tab-details.tsx
 #: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Repository URL"
 msgstr ""
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Repository versions"
 msgstr "Repository-versies"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Repository versions could not be displayed."
 msgstr "Repository-versies kunnen niet worden weergegeven."
 
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Repository versions will appear once the repository is modified."
 msgstr "Repository-versies verschijnen zodra de repository is gewijzigd."
 
@@ -5365,10 +6039,18 @@ msgstr "Hulpbronnen"
 msgid "Retained number of versions"
 msgstr "Behouden aantal versies"
 
-#: src/containers/file-repository/tab-details.tsx
 #: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/tab-details.tsx
+#: src/containers/file-repository/tab-details.tsx
+#: src/containers/npm-repository/tab-details.tsx
+#: src/containers/python-repository/tab-details.tsx
 msgid "Retained version count"
 msgstr "Aantal behouden versies"
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Retry"
+msgstr ""
 
 #: src/components/render-plugin-doc.tsx
 #: src/components/render-plugin-doc.tsx
@@ -5395,10 +6077,10 @@ msgstr "Terugzetten gestart voor repository \"{repositoryName}\"."
 msgid "Revert to this version"
 msgstr "Terugzetten naar deze versie"
 
-#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/components/select-roles.tsx
-#: src/components/role-list-table.tsx
 #: src/components/access-tab.tsx
+#: src/components/role-list-table.tsx
+#: src/components/select-roles.tsx
+#: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
 msgid "Role"
 msgstr "Rol"
 
@@ -5454,10 +6136,10 @@ msgstr "Rol {0} is toegevoegd aan {1}."
 #~ msgid "Role Imports"
 #~ msgstr ""
 
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-list.tsx
 #: src/components/role-form.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/containers/role-management/role-list.tsx
 msgid "Role name"
 msgstr "Rolnaam"
 
@@ -5489,10 +6171,10 @@ msgstr "Rolnaam"
 #~ msgid "role.github_user logo"
 #~ msgstr "role.github_user logo"
 
-#: src/menu.tsx
-#: src/containers/role-management/role-list.tsx
-#: src/containers/role-management/role-edit.tsx
 #: src/containers/role-management/role-create.tsx
+#: src/containers/role-management/role-edit.tsx
+#: src/containers/role-management/role-list.tsx
+#: src/menu.tsx
 msgid "Roles"
 msgstr "Rollen"
 
@@ -5561,9 +6243,9 @@ msgstr ""
 #~ msgid "Ruby Gems sync"
 #~ msgstr ""
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/components/status-indicator.tsx
 #: src/components/import-list.tsx
+#: src/components/status-indicator.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Running"
 msgstr "In uitvoering"
 
@@ -5571,22 +6253,22 @@ msgstr "In uitvoering"
 #~ msgid "sample:"
 #~ msgstr ""
 
-#: src/containers/execution-environment-detail/execution-environment-detail.tsx
-#: src/containers/edit-namespace/edit-namespace.tsx
-#: src/components/user-form.tsx
-#: src/components/tag-manifest-modal.tsx
-#: src/components/role-form.tsx
-#: src/components/repository-form.tsx
-#: src/components/remote-form.tsx
-#: src/components/group-modal.tsx
 #: src/components/container-repository-form.tsx
+#: src/components/group-modal.tsx
+#: src/components/remote-form.tsx
+#: src/components/repository-form.tsx
+#: src/components/role-form.tsx
+#: src/components/tag-manifest-modal.tsx
+#: src/components/user-form.tsx
+#: src/containers/edit-namespace/edit-namespace.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail.tsx
 msgid "Save"
 msgstr "Opslaan"
 
 #. placeholder {0}: form.name
 #. placeholder {0}: repo.name
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment-detail/base.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
 msgid "Saved changes to container \"{0}\"."
 msgstr ""
 
@@ -5620,9 +6302,9 @@ msgstr ""
 msgid "Scroll to end"
 msgstr "Bladeren naar het einde"
 
-#: src/menu.tsx
-#: src/containers/search/multi-search.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/containers/search/multi-search.tsx
+#: src/menu.tsx
 msgid "Search"
 msgstr ""
 
@@ -5654,14 +6336,22 @@ msgstr "Zie de <0>detailpagina</0> voor taakbeheer voor de status van deze taak.
 #~ msgid "See the task management <0>detail page</0>for the status of this task."
 #~ msgstr "See the task management <0>detail page</0>for the status of this task."
 
-#: src/components/multi-repo-modal.tsx
 #: src/actions/ansible-repository-collection-version-add.tsx
+#: src/components/multi-repo-modal.tsx
 msgid "Select"
 msgstr "Selecteren"
 
 #: src/actions/ansible-repository-collection-version-add.tsx
 msgid "Select a collection"
 msgstr "Een collectie selecteren"
+
+#: src/components/remote-form.tsx
+msgid "Select a component"
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Select a distribution"
+msgstr ""
 
 #: src/components/access-tab.tsx
 #: src/components/access-tab.tsx
@@ -5677,6 +6367,10 @@ msgstr "Een register selecteren"
 msgid "Select a remote"
 msgstr "Een afstand selecteren"
 
+#: src/components/repository-form.tsx
+msgid "Select a signing service"
+msgstr ""
+
 #: src/components/publish-to-controller-modal.tsx
 #~ msgid "Select a tag"
 #~ msgstr "Een tag selecteren"
@@ -5687,6 +6381,10 @@ msgstr "Een afstand selecteren"
 msgid "Select a user"
 msgstr ""
 
+#: src/components/repository-form.tsx
+msgid "Select additional remotes"
+msgstr ""
+
 #: src/components/repo-selector/multiple-repo-selector.tsx
 #~ msgid "Select all ({0} items)"
 #~ msgstr "Alle ({0} items) selecteren"
@@ -5694,6 +6392,10 @@ msgstr ""
 #: src/components/copy-collection-to-repository-modal/copy-collection-to-repository-modal.tsx
 #~ msgid "Select all ({itemsCount} items)"
 #~ msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Select an architecture"
+msgstr ""
 
 #: src/components/collection-header.tsx
 msgid "Select collection version"
@@ -5737,11 +6439,11 @@ msgstr "Machtigingen selecteren"
 msgid "Select repositories"
 msgstr "Repository's selecteren"
 
+#: src/components/access-tab.tsx
+#: src/components/access-tab.tsx
+#: src/components/access-tab.tsx
+#: src/components/access-tab.tsx
 #: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
-#: src/components/access-tab.tsx
-#: src/components/access-tab.tsx
-#: src/components/access-tab.tsx
-#: src/components/access-tab.tsx
 msgid "Select role(s)"
 msgstr "Rol(len) selecteren"
 
@@ -5842,9 +6544,9 @@ msgstr ""
 msgid "Show content"
 msgstr ""
 
+#: src/components/patternfly-wrappers/l10n.tsx
+#: src/components/patternfly-wrappers/l10n.tsx
 #: src/components/pulp-code-block.tsx
-#: src/components/patternfly-wrappers/l10n.tsx
-#: src/components/patternfly-wrappers/l10n.tsx
 msgid "Show less"
 msgstr ""
 
@@ -5893,8 +6595,8 @@ msgstr "Toon de handtekening"
 msgid "Showing:"
 msgstr "Tonen:"
 
-#: src/containers/execution-environment-detail/base.tsx
 #: src/components/sign-single-certificate-modal.tsx
+#: src/containers/execution-environment-detail/base.tsx
 msgid "Sign"
 msgstr "Ondertekenen"
 
@@ -5902,8 +6604,8 @@ msgstr "Ondertekenen"
 msgid "Sign all"
 msgstr "Onderteken alle"
 
-#: src/containers/namespace-detail/namespace-detail.tsx
 #: src/components/sign-all-certificates-modal.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "Sign all collections"
 msgstr "Alle collecties ondertekenen"
 
@@ -5936,8 +6638,8 @@ msgstr "Onderteken staat"
 #~ msgid "Sign version {0}"
 #~ msgstr "Sign version {0}"
 
-#: src/components/sign-single-certificate-modal.tsx
 #: src/components/collection-dropdown.tsx
+#: src/components/sign-single-certificate-modal.tsx
 msgid "Sign version {version}"
 msgstr "Onderteken versie {version}"
 
@@ -5945,9 +6647,9 @@ msgstr "Onderteken versie {version}"
 msgid "Signature"
 msgstr "Handtekening"
 
+#: src/containers/signature-keys/list.tsx
+#: src/containers/signature-keys/list.tsx
 #: src/menu.tsx
-#: src/containers/signature-keys/list.tsx
-#: src/containers/signature-keys/list.tsx
 msgid "Signature keys"
 msgstr "Handtekeningsleutels"
 
@@ -5971,8 +6673,8 @@ msgstr "Handtekeningen kunnen niet worden geladen."
 #~ msgid "signed"
 #~ msgstr "ondertekend"
 
-#: src/components/signature-badge.tsx
 #: src/components/collection-filter.ts
+#: src/components/signature-badge.tsx
 msgid "Signed"
 msgstr "Ondertekend"
 
@@ -5988,8 +6690,13 @@ msgstr "Ondertekend en goedgekeurd"
 msgid "Signed version(s)"
 msgstr "Ondertekende versie(s)"
 
-#: src/components/copy-collection-to-repository-modal.tsx
+#: src/components/repository-form.tsx
+#: src/containers/debian-repository/tab-details.tsx
+msgid "Signing service"
+msgstr ""
+
 #: src/components/approve-modal.tsx
+#: src/components/copy-collection-to-repository-modal.tsx
 msgid "Signing service {signingServiceName} not found"
 msgstr "Ondertekeningdienst {signingServiceName} niet gevonden"
 
@@ -6089,6 +6796,11 @@ msgstr "Begonnen met toevoegen van {namespace}.{name} v{version} van \"{0}\" aan
 msgid "Started at"
 msgstr "Gestart op"
 
+#. placeholder {0}: parsedPackages.length
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Started sync for {0} package(s)."
+msgstr ""
+
 #: src/containers/task-management/task-detail.tsx
 msgid "State"
 msgstr "Staat"
@@ -6097,16 +6809,16 @@ msgstr "Staat"
 msgid "States:"
 msgstr ""
 
-#: src/menu.tsx
+#: src/components/import-list.tsx
+#: src/components/import-list.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/approvals/approvals.tsx
 #: src/containers/pulp-status.tsx
 #: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-list-view.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/components/import-list.tsx
-#: src/components/import-list.tsx
+#: src/menu.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -6114,10 +6826,10 @@ msgstr "Status"
 msgid "Status:"
 msgstr "Status:"
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-detail.tsx
 #: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Stop task"
 msgstr "Taak stoppen"
 
@@ -6146,8 +6858,8 @@ msgstr ""
 #~ msgid "Successfully changed provider namespace."
 #~ msgstr ""
 
-#: src/components/pulp-copy-button.tsx
 #: src/actions/ansible-repository-copy.tsx
+#: src/components/pulp-copy-button.tsx
 msgid "Successfully copied to clipboard"
 msgstr "Succesvol gekopieerd naar klembord"
 
@@ -6156,14 +6868,21 @@ msgid "Successfully copied to clipboard!"
 msgstr "Succesvol gekopieerd naar klembord!"
 
 #. placeholder {0}: data.name
-#: src/containers/file-remote/edit.tsx
 #: src/containers/ansible-remote/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/python-remote/edit.tsx
 msgid "Successfully created remote {0}"
 msgstr "Afstand {0} succesvol gemaakt"
 
 #. placeholder {0}: data.name
-#: src/containers/file-repository/edit.tsx
 #: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Successfully created repository {0}"
 msgstr "Repository {0} succesvol gemaakt"
 
@@ -6233,20 +6952,28 @@ msgstr ""
 msgid "Switch to light mode"
 msgstr ""
 
-#: src/actions/file-repository-sync.tsx
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "Sync"
 msgstr "Synchroniseren"
 
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment-detail/base.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
 msgid "Sync failed for {name}"
 msgstr "Sync mislukt voor {name}"
 
-#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment-detail/base.tsx
+#: src/containers/execution-environment-list/execution-environment-list.tsx
 #: src/containers/execution-environment/registry-list.tsx
 msgid "Sync from registry"
 msgstr "Synchroniseren vanuit register"
@@ -6257,9 +6984,30 @@ msgstr "Synchroniseren vanuit register"
 #~ msgid "Sync initiated for {name}"
 #~ msgstr "Sync initiated for {name}"
 
-#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Sync packages"
+msgstr ""
+
+#. placeholder {0}: item.name
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Sync packages into \"{0}\""
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "Sync pre-release versions"
+msgstr ""
+
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "Sync repository \"{name}\""
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Sync required"
 msgstr ""
 
 #: src/containers/ansible-role/role-list.tsx
@@ -6284,28 +7032,69 @@ msgstr ""
 msgid "Sync started for remote registry \"{name}\"."
 msgstr "Sync gestart voor extern register \"{name}\"."
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "Sync started for repository \"{name}\"."
 msgstr "Sync gestart voor repository \"{name}\"."
 
 #: src/containers/ansible-repository/list.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
 msgid "Sync status"
 msgstr "Synchronisatiestatus"
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-remote-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync-packages.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "Sync task is already queued."
 msgstr "Synchronisatietaak is al in de wachtrij geplaatst."
 
-#: src/actions/file-repository-sync.tsx
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Sync task is already running."
+msgstr ""
+
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Sync task started."
+msgstr ""
+
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
 msgid "Sync will only add missing content"
+msgstr ""
+
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
+msgid "Sync will pull package metadata and content from the remote configured on this repository."
+msgstr ""
+
+#: src/actions/npm-repository-sync.tsx
+msgid "Sync will run once per configured remote and combine all packages into this repository."
+msgstr ""
+
+#: src/containers/debian-repository/list.tsx
+#: src/containers/npm-repository/list.tsx
+#: src/containers/python-repository/list.tsx
+msgid "synced"
 msgstr ""
 
 #: src/utilities/translate-task.ts
 #~ msgid "Synchronize"
 #~ msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Syncing repository..."
+msgstr ""
 
 #: src/containers/token/token-insights.tsx
 #~ msgid "Synclist distribution was not found."
@@ -6324,9 +7113,9 @@ msgstr ""
 #~ msgid "Synopsis"
 #~ msgstr ""
 
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 #: src/components/collection-filter.ts
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
 msgid "Tag"
 msgstr "Tag"
 
@@ -6383,9 +7172,9 @@ msgstr "Taakgroepen"
 msgid "Task list"
 msgstr "Takenlijst"
 
-#: src/menu.tsx
-#: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/menu.tsx
 msgid "Task management"
 msgstr "Taakbeheer"
 
@@ -6393,10 +7182,10 @@ msgstr "Taakbeheer"
 #~ msgid "Task Management"
 #~ msgstr "Taakbeheer"
 
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-list-view.tsx
-#: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/containers/task-management/task-list-view.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Task name"
 msgstr "Naam taak"
 
@@ -6440,6 +7229,10 @@ msgstr "Tekst: {0}"
 #: src/loaders/standalone/layout.tsx
 #~ msgid "Thanks for trying out the new and improved Galaxy, please share your feedback on <0>forum.ansible.com</0>."
 #~ msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "The architecture of the packages."
+msgstr ""
 
 #: src/loaders/insights/loader.tsx
 #~ msgid "The Automation Hub sync toggle is now only supported in AAP 2.0. Previous versions of AAP will continue automatically syncing all collections."
@@ -6497,6 +7290,18 @@ msgstr "De collectie die u hebt geselecteerd komt niet overeen met deze namespac
 #: src/components/import-modal.tsx
 msgid "The collection you have selected doesn't appear to match {0}"
 msgstr "De collectie die u hebt geselecteerd lijkt niet overeen te komen met {0}"
+
+#: src/components/remote-form.tsx
+msgid "The component represents a group of packages."
+msgstr ""
+
+#: src/components/repository-form.tsx
+msgid "The default remote. For npm, you can also attach additional remotes below and sync all of them into this repository."
+msgstr ""
+
+#: src/components/remote-form.tsx
+msgid "The distribution is the path from the repository root to the \"Release\" file you want to access."
+msgstr ""
 
 #: src/components/render-plugin-doc.tsx
 #~ msgid "The documentation object for this plugin seems to contain invalid syntax that makes it impossible for Automation Hub to parse. You can still look at the unformatted documentation object bellow if you need to."
@@ -6556,6 +7361,14 @@ msgstr ""
 #~ msgid "The selected roles will be added to this specific Container."
 #~ msgstr ""
 
+#: src/containers/debian-remote/tab-access.tsx
+msgid "The selected roles will be added to this specific Debian remote."
+msgstr ""
+
+#: src/containers/debian-repository/tab-access.tsx
+msgid "The selected roles will be added to this specific Debian repository."
+msgstr ""
+
 #: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
 #~ msgid "The selected roles will be added to this specific Execution Environment."
 #~ msgstr "De geselecteerde rollen worden toegevoegd aan deze specifieke uitvoeringsomgeving."
@@ -6586,6 +7399,10 @@ msgstr "De gebruikersnaam die moet worden gebruikt voor authenticatie bij het sy
 
 #: src/components/orphan-cleanup-task-modal.tsx
 msgid "The value is in minutes. Usually the default is a day (1440). If set to zero it will clean all orphans."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Then run:"
 msgstr ""
 
 #: src/components/access-tab.tsx
@@ -6629,8 +7446,11 @@ msgstr ""
 msgid "There are no distributions associated with this repository."
 msgstr ""
 
-#: src/actions/file-repository-sync.tsx
 #: src/actions/ansible-repository-sync.tsx
+#: src/actions/debian-repository-sync.tsx
+#: src/actions/file-repository-sync.tsx
+#: src/actions/npm-repository-sync.tsx
+#: src/actions/python-repository-sync.tsx
 msgid "There are no remotes associated with this repository."
 msgstr "Er zijn geen afstanden verbonden aan deze repository."
 
@@ -6739,13 +7559,20 @@ msgstr "Dit gebruikt dezelfde {docsAnsibleLink}-indeling als de ansible-galaxy C
 #~ msgid "This will cause the entire collection to be deleted."
 #~ msgstr ""
 
+#: src/actions/debian-repository-publish.tsx
+msgid "This will create a publication and distribution for your repository, making it available as an APT source."
+msgstr ""
+
 #: src/containers/group-management/group-detail-role-management/group-detail-role-management.tsx
 msgid "This will revoke all permissions associated with this role from the group."
 msgstr "Hiermee worden alle machtigingen van deze rol uit de groep verwijderd."
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "TLS validation"
 msgstr "TLS-validatie"
 
@@ -6821,8 +7648,8 @@ msgstr ""
 #~ msgid "Try Red Hat Ansible Automation Platform"
 #~ msgstr ""
 
-#: src/containers/task-management/task-detail.tsx
 #: src/components/collection-content-list.tsx
+#: src/containers/task-management/task-detail.tsx
 msgid "Type"
 msgstr "Type"
 
@@ -6850,12 +7677,18 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
+#: src/actions/debian-repository-publish.tsx
+#: src/actions/npm-repository-sync-packages.tsx
+#: src/actions/python-repository-publish.tsx
+msgid "Unknown error"
+msgstr ""
+
 #: src/components/collection-list/collection-filter.tsx
 #~ msgid "unsigned"
 #~ msgstr "niet ondertekend"
 
-#: src/components/signature-badge.tsx
 #: src/components/collection-filter.ts
+#: src/components/signature-badge.tsx
 msgid "Unsigned"
 msgstr "Ongetekend"
 
@@ -6876,14 +7709,21 @@ msgstr ""
 #~ msgstr "Update container information"
 
 #. placeholder {0}: data.name
-#: src/containers/file-remote/edit.tsx
 #: src/containers/ansible-remote/edit.tsx
+#: src/containers/debian-remote/add.tsx
+#: src/containers/debian-remote/edit.tsx
+#: src/containers/file-remote/edit.tsx
+#: src/containers/npm-remote/edit.tsx
+#: src/containers/python-remote/edit.tsx
 msgid "Update started for remote {0}"
 msgstr "Update gestart voor afstand {0}"
 
 #. placeholder {0}: data.name
-#: src/containers/file-repository/edit.tsx
 #: src/containers/ansible-repository/edit.tsx
+#: src/containers/debian-repository/edit.tsx
+#: src/containers/file-repository/edit.tsx
+#: src/containers/npm-repository/edit.tsx
+#: src/containers/python-repository/edit.tsx
 msgid "Update started for repository {0}"
 msgstr "Update gestart voor repository {0}"
 
@@ -6899,8 +7739,8 @@ msgstr ""
 msgid "Updated <0/>"
 msgstr "<0/> bijgewerkt"
 
-#: src/components/upload-signature-modal.tsx
 #: src/components/import-modal.tsx
+#: src/components/upload-signature-modal.tsx
 msgid "Upload"
 msgstr "Uploaden"
 
@@ -6925,14 +7765,14 @@ msgstr "Collectie uploaden"
 msgid "Upload commit"
 msgstr ""
 
-#: src/containers/search/search.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
 #: src/components/collection-dropdown.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/search/search.tsx
 msgid "Upload new version"
 msgstr "Nieuwe versie uploaden"
 
-#: src/components/upload-signature-modal.tsx
 #: src/components/approval-row.tsx
+#: src/components/upload-signature-modal.tsx
 msgid "Upload signature"
 msgstr "Handtekening uploaden"
 
@@ -6945,11 +7785,17 @@ msgstr "Handtekening uploaden"
 msgid "Upstream name"
 msgstr "Naam stroomopwaarts"
 
-#: src/containers/file-remote/tab-details.tsx
-#: src/containers/file-remote/list.tsx
-#: src/containers/ansible-remote/tab-details.tsx
-#: src/containers/ansible-remote/list.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/list.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/list.tsx
+#: src/containers/debian-remote/tab-details.tsx
+#: src/containers/file-remote/list.tsx
+#: src/containers/file-remote/tab-details.tsx
+#: src/containers/npm-remote/list.tsx
+#: src/containers/npm-remote/tab-details.tsx
+#: src/containers/python-remote/list.tsx
+#: src/containers/python-remote/tab-details.tsx
 msgid "URL"
 msgstr "URL"
 
@@ -6961,6 +7807,10 @@ msgstr "URL mag niet leeg zijn."
 #: src/components/namespace-form.tsx
 msgid "URL: {0}"
 msgstr "URL: {0}"
+
+#: src/actions/npm-repository-sync-packages.tsx
+msgid "Use comma or newline separated package names (e.g. react, react-dom, axios)."
+msgstr ""
 
 #: src/containers/execution-environment-detail/base.tsx
 #: src/containers/execution-environment-detail/execution-environment-detail-images.tsx
@@ -7040,16 +7890,18 @@ msgstr ""
 msgid "Useful links"
 msgstr "Nuttige links"
 
-#: src/components/select-user.tsx
 #: src/components/access-tab.tsx
+#: src/components/select-user.tsx
 msgid "User"
 msgstr ""
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" could not be added to \"{name}\"."
 msgstr ""
 
@@ -7066,10 +7918,12 @@ msgid "User \"{0}\" could not be deleted."
 msgstr "Gebruiker \"{0}\" kon niet worden verwijderd."
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" could not be removed from \"{name}\"."
 msgstr ""
 
@@ -7079,10 +7933,12 @@ msgid "User \"{0}\" could not be removed from group \"{name}\"."
 msgstr "Gebruiker \"{0}\" kon niet worden verwijderd uit groep \"{name}\"."
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" has been successfully added to \"{name}\"."
 msgstr ""
 
@@ -7098,10 +7954,12 @@ msgid "User \"{0}\" has been successfully deleted."
 msgstr "Gebruiker \"{0}\" is verwijderd."
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" has been successfully removed from \"{name}\"."
 msgstr ""
 
@@ -7115,26 +7973,34 @@ msgstr "Gebruiker \"{0}\" is verwijderd uit groep \"{name}\"."
 #~ msgstr "User \"{0}\" has been successfully removed group \"{name}\"."
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" roles could not be update in \"{name}\"."
 msgstr ""
 
 #. placeholder {0}: user.username
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
-#: src/containers/ansible-repository/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
 #: src/containers/ansible-remote/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/ansible-repository/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-remote/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/debian-repository/tab-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/execution-environment-detail/execution-environment-detail-access.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User \"{0}\" roles successfully updated in \"{name}\"."
 msgstr ""
 
@@ -7143,9 +8009,11 @@ msgstr ""
 msgid "User {0}"
 msgstr ""
 
-#: src/containers/namespace-detail/namespace-detail.tsx
-#: src/containers/ansible-repository/detail.tsx
 #: src/containers/ansible-remote/detail.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-remote/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/namespace-detail/namespace-detail.tsx
 msgid "User {user}"
 msgstr ""
 
@@ -7181,9 +8049,9 @@ msgstr ""
 #~ msgid "User Groups"
 #~ msgstr "Gebruikersgroepen"
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/group-management/group-detail.tsx
 #: src/components/access-tab.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "User list"
 msgstr "Gebruikerslijst"
 
@@ -7191,15 +8059,15 @@ msgstr "Gebruikerslijst"
 #~ msgid "User type"
 #~ msgstr "Type gebruiker"
 
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/components/user-form.tsx
-#: src/components/remote-form.tsx
-#: src/components/pulp-about-modal.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/components/pulp-about-modal.tsx
+#: src/components/remote-form.tsx
+#: src/components/user-form.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Username"
 msgstr "Gebruikersnaam"
 
@@ -7215,21 +8083,21 @@ msgstr ""
 #~ msgid "Username: {userName}"
 #~ msgstr ""
 
-#: src/menu.tsx
-#: src/containers/user-management/user-list.tsx
-#: src/containers/user-management/user-edit.tsx
-#: src/containers/user-management/user-detail.tsx
-#: src/containers/user-management/user-create.tsx
-#: src/containers/group-management/group-detail.tsx
 #: src/components/access-tab.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/user-management/user-create.tsx
+#: src/containers/user-management/user-detail.tsx
+#: src/containers/user-management/user-edit.tsx
+#: src/containers/user-management/user-list.tsx
+#: src/menu.tsx
 msgid "Users"
 msgstr "Gebruikers"
 
-#: src/containers/user-management/user-list.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-detail.tsx
+#: src/containers/group-management/group-detail.tsx
 #: src/containers/group-management/group-list.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/group-management/group-detail.tsx
-#: src/containers/group-management/group-detail.tsx
+#: src/containers/user-management/user-list.tsx
 msgid "Users list could not be displayed."
 msgstr "De gebruikerslijst kon niet worden weergegeven."
 
@@ -7257,22 +8125,23 @@ msgstr "Gebruikers verschijnen zodra ze zijn aangemaakt"
 msgid "Verify checksums"
 msgstr ""
 
-#: src/containers/rpm/package-list.tsx
-#: src/containers/approvals/approvals.tsx
-#: src/components/collection-header.tsx
 #: src/components/collection-filter.ts
+#: src/components/collection-header.tsx
+#: src/containers/approvals/approvals.tsx
+#: src/containers/rpm/package-list.tsx
 msgid "Version"
 msgstr "Versie"
 
-#: src/containers/file-repository/detail.tsx
 #: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/file-repository/detail.tsx
 msgid "Version {repositoryVersion}"
 msgstr "Versie {repositoryVersion}"
 
-#: src/containers/file-repository/tab-repository-versions.tsx
-#: src/containers/file-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
 #: src/containers/ansible-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
+#: src/containers/file-repository/tab-repository-versions.tsx
 msgid "Version number"
 msgstr "Versienummer"
 
@@ -7280,13 +8149,16 @@ msgstr "Versienummer"
 msgid "Version:"
 msgstr "Versie:"
 
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/ansible-repository/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/debian-repository/detail.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/file-repository/detail.tsx
+#: src/containers/file-repository/detail.tsx
 #: src/containers/pulp-status.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/file-repository/detail.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/containers/ansible-repository/detail.tsx
-#: src/containers/ansible-repository/detail.tsx
 msgid "Versions"
 msgstr "Versies"
 
@@ -7334,9 +8206,9 @@ msgstr ""
 #~ msgid "View Import Logs"
 #~ msgstr "Importlogs weergeven"
 
-#: src/components/namespace-card.tsx
-#: src/components/collection-header.tsx
 #: src/components/collection-card.tsx
+#: src/components/collection-header.tsx
+#: src/components/namespace-card.tsx
 msgid "View more"
 msgstr "Meer weergeven"
 
@@ -7380,8 +8252,8 @@ msgstr "Gebruikers bekijken, toevoegen, verwijderen en wijzigen."
 #~ msgid "View, and cancel any task."
 #~ msgstr "Een taak bekijken en annuleren."
 
-#: src/containers/task-management/task-list-view.tsx
 #: src/components/import-list.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Waiting"
 msgstr "Wachten"
 
@@ -7397,9 +8269,9 @@ msgstr "wacht op goedkeuring"
 msgid "waiting for import to finish"
 msgstr "wacht tot importeren is voltooid"
 
-#: src/containers/collection-detail/collection-docs.tsx
 #: src/components/collection-content-list.tsx
 #: src/components/patternfly-wrappers/l10n.tsx
+#: src/containers/collection-detail/collection-docs.tsx
 msgid "Warning"
 msgstr "Waarschuwing"
 
@@ -7449,8 +8321,9 @@ msgstr ""
 #~ msgid "Works without change"
 #~ msgstr ""
 
-#: src/containers/ansible-remote/tab-details.tsx
 #: src/components/remote-form.tsx
+#: src/containers/ansible-remote/tab-details.tsx
+#: src/containers/debian-remote/tab-details.tsx
 msgid "YAML requirements"
 msgstr "YAML-eisen"
 
@@ -7466,18 +8339,20 @@ msgstr ""
 msgid "YAML requirements are required to sync from Galaxy. You can <0>edit the {name} remote</0> to add requirements."
 msgstr ""
 
-#: src/containers/ansible-repository/tab-details.tsx
-#: src/containers/ansible-repository/list.tsx
-#: src/components/tag-manifest-modal.tsx
-#: src/components/repair-task-modal.tsx
-#: src/components/purge-task-modal.tsx
-#: src/components/orphan-cleanup-task-modal.tsx
 #: src/components/confirm-modal.tsx
+#: src/components/orphan-cleanup-task-modal.tsx
+#: src/components/purge-task-modal.tsx
+#: src/components/repair-task-modal.tsx
+#: src/components/tag-manifest-modal.tsx
+#: src/containers/ansible-repository/list.tsx
+#: src/containers/ansible-repository/tab-details.tsx
+#: src/containers/debian-repository/list.tsx
+#: src/containers/debian-repository/tab-details.tsx
 msgid "Yes"
 msgstr "Ja"
 
-#: src/containers/task-management/task-list-view.tsx
 #: src/containers/task-management/task-detail.tsx
+#: src/containers/task-management/task-list-view.tsx
 msgid "Yes, stop"
 msgstr "Ja, stoppen"
 
@@ -7535,8 +8410,11 @@ msgstr "U staat op het punt om <0>versie {version}</0> te ondertekenen onder <1>
 msgid "You can can customize the Resources tab on your profile by entering custom Markdown here."
 msgstr ""
 
-#: src/containers/file-repository/tab-distributions.tsx
 #: src/containers/ansible-repository/tab-distributions.tsx
+#: src/containers/debian-repository/tab-distributions.tsx
+#: src/containers/file-repository/tab-distributions.tsx
+#: src/containers/npm-repository/tab-distributions.tsx
+#: src/containers/python-repository/tab-distributions.tsx
 msgid "You can edit this repository to create a distribution."
 msgstr ""
 
@@ -7572,8 +8450,8 @@ msgstr "U hebt geen toestemming om gebruikers weer te geven."
 #~ msgid "You don't have permissions to update this namespace."
 #~ msgstr "You don't have permissions to update this namespace."
 
-#: src/containers/search/search.tsx
 #: src/components/collection-header.tsx
+#: src/containers/search/search.tsx
 msgid "You don't have rights to do this operation."
 msgstr "U hebt geen rechten om deze operatie uit te voeren."
 
@@ -7584,6 +8462,14 @@ msgstr "U hebt geen rechten om deze operatie uit te voeren."
 #: src/containers/edit-namespace/edit-namespace.tsx
 msgid "You have unsaved changes"
 msgstr "Er zijn niet-opgeslagen wijzigingen"
+
+#: src/actions/python-repository-publish.tsx
+msgid "Your repository is now available as a Python package index."
+msgstr ""
+
+#: src/actions/debian-repository-publish.tsx
+msgid "Your repository is now available as an APT source."
+msgstr ""
 
 #: src/containers/token/token-standalone.tsx
 #~ msgid "Your token will expire <0/>."
