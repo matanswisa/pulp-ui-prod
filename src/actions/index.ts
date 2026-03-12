@@ -34,6 +34,7 @@ export { npmRemoteEditAction } from './npm-remote-edit';
 export { npmRepositoryCreateAction } from './npm-repository-create';
 export { npmRepositoryDeleteAction } from './npm-repository-delete';
 export { npmRepositoryEditAction } from './npm-repository-edit';
+export { npmRepositorySyncPackagesAction } from './npm-repository-sync-packages';
 export { npmRepositorySyncAction } from './npm-repository-sync';
 // Debian addition
 export { debianRemoteCreateAction } from './debian-remote-create';

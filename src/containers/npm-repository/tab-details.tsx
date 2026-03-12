@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { type NpmRemoteType, type NpmRepositoryType } from 'src/api';
 import { CopyURL, Details, PulpLabels } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
-import { getRepoURL } from 'src/utilities';
+import { getRepoURL, NPM_SELECTED_REMOTES_LABEL } from 'src/utilities';
 
 interface TabProps {
   item: NpmRepositoryType & {
@@ -33,7 +33,15 @@ export const DetailsTab = ({ item }: TabProps) => (
       },
       {
         label: t`Labels`,
-        value: <PulpLabels labels={item?.pulp_labels} />,
+        value: (
+          <PulpLabels
+            labels={Object.fromEntries(
+              Object.entries(item?.pulp_labels || {}).filter(
+                ([key]) => key !== NPM_SELECTED_REMOTES_LABEL,
+              ),
+            )}
+          />
+        ),
       },
       {
         label: t`Default remote`,

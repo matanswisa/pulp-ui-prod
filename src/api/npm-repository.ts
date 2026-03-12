@@ -31,5 +31,7 @@ export const NpmRepositoryAPI = {
   sync: (id: string, body = {}) =>
     base.http.post(`repositories/npm/npm/${id}/sync/`, body),
 
+  partialUpdate: (id, data) => base.http.patch(`repositories/npm/npm/${id}/`, data),
+
   update: (id, data) => base.http.put(`repositories/npm/npm/${id}/`, data),
 };

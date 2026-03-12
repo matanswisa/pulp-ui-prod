@@ -2,6 +2,7 @@ import { msg, t } from '@lingui/core/macro';
 import {
   npmRepositoryDeleteAction,
   npmRepositoryEditAction,
+  npmRepositorySyncPackagesAction,
   npmRepositorySyncAction,
 } from 'src/actions';
 import {
@@ -34,6 +35,7 @@ const NpmRepositoryDetail = PageWithTabs<
   errorTitle: msg`Repository could not be displayed.`,
   headerActions: [
     npmRepositoryEditAction,
+    npmRepositorySyncPackagesAction,
     npmRepositorySyncAction,
     npmRepositoryDeleteAction,
   ],

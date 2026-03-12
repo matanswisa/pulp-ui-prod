@@ -5,6 +5,7 @@ import {
   npmRepositoryCreateAction,
   npmRepositoryDeleteAction,
   npmRepositoryEditAction,
+  npmRepositorySyncPackagesAction,
   npmRepositorySyncAction,
 } from 'src/actions';
 import {
@@ -23,11 +24,13 @@ import {
   getNpmRepositoryRemotes,
   lastSyncStatus,
   lastSynced,
+  NPM_SELECTED_REMOTES_LABEL,
   parsePulpIDFromURL,
 } from 'src/utilities';
 
 const listItemActions = [
   npmRepositoryEditAction,
+  npmRepositorySyncPackagesAction,
   npmRepositorySyncAction,
   npmRepositoryDeleteAction,
 ];
@@ -81,6 +84,11 @@ const NpmRepositoryList = ListPage<NpmRepositoryType>({
   renderTableRow(item: NpmRepositoryType, index: number, actionContext) {
     const { name, last_sync_task, pulp_created, pulp_href, pulp_labels } = item;
     const hasRemotes = getNpmRepositoryRemotes(item).length > 0;
+    const visibleLabels = Object.fromEntries(
+      Object.entries(pulp_labels || {}).filter(
+        ([key]) => key !== NPM_SELECTED_REMOTES_LABEL,
+      ),
+    );
 
     const id = parsePulpIDFromURL(pulp_href);
 
@@ -96,7 +104,7 @@ const NpmRepositoryList = ListPage<NpmRepositoryType>({
           </Link>
         </Td>
         <Td>
-          <PulpLabels labels={pulp_labels} />
+          <PulpLabels labels={visibleLabels} />
         </Td>
         <Td>
           {!hasRemotes ? (
